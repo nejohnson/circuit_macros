@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 9.2, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.2.1, copyright (c) 2020 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -181,7 +181,7 @@ define(`SIdefaults',
 define(`latexcommand',`command "ifmpost(verbatimtex) `$1' ifmpost(etex)"')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 9.2: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 9.2.1: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -1509,8 +1509,8 @@ define(`sinc',`sin(max(pi_*abs(`$1'),1e-6))/max(pi_*abs(`$1'),1e-6)')
 
                         `sinusoid(amplitude, frequency, phase,
                                         tmin,tmax, linetype )
-                         in the current direction (only with dpic) in [ ]
-                         brackets; e.g., to draw a dashed sine curve,
+                         cosine curve in the current direction (only with dpic)
+                         in [ ] brackets; e.g., to draw a dashed sine curve,
                          amplitude a, of n cycles over length 0 to x:
                          sinusoid(a,twopi_*n/x,-pi_/2,0,x,dashed) \
                            with [.Start|.End|.Origin] at position'

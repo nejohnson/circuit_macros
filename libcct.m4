@@ -1,7 +1,7 @@
 divert(-1)
   libcct.m4
 
-* Circuit_macros Version 9.2, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.2.1, copyright (c) 2020 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -621,10 +621,7 @@ define(`source',`ifelse(`$4',R,
               at rvec_( m4h/2,0) ifsvg(+(0,textht/10))}',
   `$2',v,`{line from rvec_(-m4h,0) \
           to rvec_(m4h,0)}',
-  `$2',AC,`{
-    arc rad m4h/3 cw from Here-(m4h*2/3,0) \
-        to Here with .c at Here-(m4h/3,0)
-    arc rad m4h/3 ccw from Here to Here+(m4h*2/3,0) with .c at Here+(m4h/3,0)}',
+  `$2',AC,`ACsymbol(,,,AR)',
   `$2',P,`{ line from Here+(-m4h/2,-m4h/4) \
         to Here+(-m4h/4,-m4h/4) \
             then to Here+(-m4h/4,m4h/4) \
@@ -652,13 +649,7 @@ define(`source',`ifelse(`$4',R,
   `$2',SE,`{ arc from Cintersect(Here,m4h,rvec_(0,2*m4h),1.8*m4h) \
      to Cintersect(Here,m4h,rvec_(0,2*m4h),1.8*m4h,R) \
      with .c at rvec_(0,2*m4h) }',
-  `$2',S,`{ ifgpic(
-    `arc rad m4h/3 cw from Here-(m4h*2/3,0) \
-        to Here with .c at Here-(m4h/3,0)
-     arc rad m4h/3 ccw from Here to Here+(m4h*2/3,0) with .c at Here+(m4h/3,0)',
-    `savem4dir(`m4srcstack') right_
-     sinusoid(m4h/2,twopi_/(m4h),pi_/2,-m4h/2,m4h/2) with .Origin at Here
-     restorem4dir(`m4srcstack') ') }',
+  `$2',S,`ACsymbol(,,,R)',
   `$2',T,`{ line from Here+(-m4h*3/4,-m4h/4) \
         to Here+(-m4h/4,m4h/4) \
             then to Here+(m4h/4,-m4h/4) \
@@ -3079,6 +3070,25 @@ define(`norator',`eleminit_(`$1')
           to rvec_(max(0,rp_len/2),0)}
   {[box invis ht_ m4ht wid_ m4wd] at rvec_(rp_len/2,0)}
    line to rvec_(rp_len,0) invis ')
+
+                        `ACsymbol(at position, len, ht, [A]U|D|L|R|degrees)
+                          Arg4: drawing direction (default: current direction)
+                          Arg4 contains A: use arcs instead of sinusoid
+                          A convenience for drawing a 1-cycle sinusoid,
+                          e.g.  source; ACsymbol(at last [])'
+define(`ACsymbol',`[ Origin: Here
+ define(`m4range',`ifelse(`$2',,(dimen_/3),`($2)')')dnl
+ define(`m4ACd',patsubst(`$4',A))dnl
+ setdir_(ifelse(m4ACd,,`ifdef(`m4a_',rp_ang*rtod_,0)',m4ACd))
+ Start: rvec_(-m4range/2,0)
+ End:   rvec_( m4range/2,0)
+ define(`m4amp',`ifelse(`$3',,`m4range/3',`($3)/2')')
+ ifinstr(ifgpic(A)`$4',A,
+  `{ arc ccw to Start with .c at rvec_(-m4range/4,-max(m4range/4-m4amp,0)) }
+   { arc ccw to   End with .c at rvec_( m4range/4, max(m4range/4-m4amp,0)) }',
+  `{ sinusoid(m4amp,twopi_/m4range,pi_/2,-m4range/2,m4range/2) \
+     with .Origin at Origin } ')
+ `$5'; resetdir_ ] with .Origin ifelse(`$1',,`at Here',`$1')')
 
                     `n-terminal box
                      nterm(box specs; other commands,

@@ -831,13 +831,14 @@ were added after the previously shown source:
    \end{itemize}
 
 \subsection{The two-terminal elements\label{Twoterminal:}}
-The two-terminal elements are shown in \FRS{CctTable} to~\REF{Diodes}
-and \FRS{Fuses} to~\REF{Switches}.
+The two-terminal elements are shown in \FRS{CctTable}
+% to~\REF{Diodes} and \FRS{Fuses}
+to~\REF{Switches}.
 Several elements are included more than once to illustrate
 some of their arguments, which are listed in \SR{defines}.
 \enlargethispage{\baselineskip}
 \begin{figure}[h!]
-   \input CctTable
+   \input CctTableMan
    \ifpdf\vspace*{-\baselineskip}\fi%
    \caption{Basic two-terminal elements, showing some variations.}
    \label{CctTable}
@@ -849,63 +850,57 @@ If the argument is blank,
 the element is drawn from the current position in the current drawing
 direction along a default length.
 The other arguments produce variants of the default elements.
-\begin{figure}[t!]
-   \input Sources
-   \ifpdf\vspace*{-0.5\baselineskip}\fi%
-   \caption{Sources and source-like elements.}
-   \label{Sources}
+\begin{figure}[hbt]
+   \input FusesMan
+   \caption{Variations of the macros
+     {\tt fuse(\linespec, A|dA|B|C|D|E|S|HB|HC, {\sl wid}, {\sl ht})}
+     and {\tt cbreaker(\linespec,L|R,D|T|TS)}.}
+   \label{Fuses}
    \end{figure}
-\begin{figure}[t!]
-   \input Diodes
-   \caption{The macro
-     {\tt diode(\linespec,B|CR|D|L|LE[R]|P[R]|S|T|V|v|w|Z|{\sl chars},[R][E])}.
-      Appending {\tt K} to the second argument draws an open arrowhead.}
-   \label{Diodes}
-   \end{figure}
+
+\pagebreak
 Thus, for example,
-
+\par
 {\tt resistor(up\_ 1.25,7)}
-
+\par
 \noindent%
 draws a resistor 1.25 units long up from the current position, with $7$
 vertices per side.
 The macro {\tt up\_} evaluates to {\tt up} but also resets the current
 directional parameters to point up.
 
-\FR{Emarrows} contains radiation-effect arrows for embellishing two-terminal
-and other macros.
-The arrow stems are named {\sl A1}, {\sl A2},
-and each pair is drawn in a \verb|[]| block, with
-the names {\sl Head} and {\sl Tail} defined to
-aid placement near another device.  The second argument specifies
-absolute angle in degrees (default 135 degrees).
-\begin{figure}[h!t]
-   \input Emarrows
-   \caption{Radiation arrows: {\tt em\_arrows({\sl type, angle, length})}}
-   \label{Emarrows}
+\begin{figure}[hbt]
+   \input SourcesMan
+   \ifpdf\vspace*{-0.5\baselineskip}\fi%
+   \caption{Sources and source-like elements.}
+   \label{Sources}
    \end{figure}
-The arrows are drawn relative to the diode direction by the {\tt LE}
-option in \FR{Diodes}.  For absolute arrow directions, one can
-define a wrapper (see \SR{Writing:}) for the {\tt diode} macro to draw arrows
-at 45 degrees, for example:
 
-{\tt define(`myLED',`diode(`\$1'); em\_arrows(N,45)
- with .Tail at last [].ne')}
+The {\tt AC} and {\tt S} options of the {\tt source} macro in \FR{Sources}
+illustrate the need
+to draw a single cycle of a sinusoid or approximate sinusoid.
+As a convenience,
+the macro {\tt ACsymbol(at {\sl position, length, height,}
+  [A]U|D|L|R|{\sl degrees})} is included as an interface to
+the {\tt sinusoid} macro.  For example to add the sumbol to an ebox:
+\par
+{\tt ebox; $\lbrace$\ ACsymbol(at last [],{,},dimen\_/8) $\rbrace$}
+
+\begin{figure}[hbt]
+   \input DiodesMan
+   \caption{The macro
+     {\tt diode(\linespec,B|CR|D|L|LE[R]|P[R]|S|T|V|v|w|Z|{\sl chars},[R][E])}.
+      Appending {\tt K} to the second argument draws an open arrowhead.}
+   \label{Diodes}
+   \end{figure}
 
 \begin{figure}[t!]
-   \input Fuses
-   \caption{Variations of the macros
-     {\tt fuse(\linespec, A|dA|B|C|D|E|S|HB|HC, {\sl wid}, {\sl ht})}
-     and {\tt cbreaker(\linespec,L|R,D|T|TS)}.}
-   \label{Fuses}
-   \end{figure}
-\begin{figure}[t!]
-   \input AmpTable
+   \input AmpTableMan
    \caption{Amplifier, delay, and integrator.}
    \label{AmpTable}
    \end{figure}
 \begin{figure}[t!]
-   \input Switches
+   \input SwitchesMan
    \caption{The
      {\tt switch(\linespec,L|R,{\sl chars},L|B|D)}
      macro is a wrapper for the macros 
@@ -918,38 +913,60 @@ at 45 degrees, for example:
      image with respect to the drawing direction.}
    \label{Switches}
    \end{figure}
+
 Most of the two-terminal elements are oriented; that is, they have
 a defined direction or polarity.  Several element macros include an argument
 that reverses polarity, but there is also a more general mechanism,
 as follows.
 
 The first argument of the macro
-
+\par
 {\tt reversed(`}{\sl macro name}{\tt',}{\sl macro arguments}{\tt )}
-
+\par
 \noindent
 is the name of a two-terminal element in quotes, followed by the
 element arguments.  The element is drawn with reversed direction.
 Thus,
-
+\par
 {\tt diode(right\_ 0.4); reversed(`diode',right\_ 0.4)}
-
+\par
 \noindent
 draws two diodes to the right, but the second one points left.
 
+\pagebreak
 Similarly, the macro
-
+\par
 {\tt resized(}{\sl factor},`{\sl macro name}',{\sl macro arguments}{\tt )}
-
+\par
 \noindent
 can be used to resize the body of an element by temporarily multiplying
 the {\tt dimen\_} macro by {\sl factor}. More general resizing should be
 done by redefining {\tt dimen\_} as described in \SR{Circuitscaling:}.
 These two macros can be nested; the following scales the above example
 by 1.8, for example
-
+\par
 {\tt resized(1.8,`diode',right\_ 0.4);}
 {\tt resized(1.8,`reversed',`diode',right\_ 0.4)}
+
+\begin{figure}[b!]
+   \input EmarrowsMan
+   \caption{Radiation arrows: {\tt em\_arrows({\sl type, angle, length})}}
+   \label{Emarrows}
+   \end{figure}
+\FR{Emarrows} contains radiation-effect arrows for embellishing two-terminal
+and other macros.
+The arrow stems are named {\sl A1}, {\sl A2},
+and each pair is drawn in a \verb|[]| block, with
+the names {\sl Head} and {\sl Tail} defined to
+aid placement near another device.  The second argument specifies
+absolute angle in degrees (default 135 degrees).
+The arrows are drawn relative to the diode direction by the {\tt LE}
+option in \FR{Diodes}.  For absolute arrow directions, one can
+define a wrapper (see \SR{Writing:}) for the {\tt diode} macro to draw arrows
+at 45 degrees, for example:
+\par
+{\tt define(`myLED',`diode(`\$1'); em\_arrows(N,45)
+ with .Tail at last [].ne')}
 
 \FR{Variable} shows some two-terminal elements with
 arrows or lines overlaid to indicate variability using the macro
@@ -968,7 +985,7 @@ thus, the following line draws the resistor in \FR{Variable}:
 
 \begin{figure}[h!t]
 \vspace*{-\baselineskip}
-   \input Variable
+   \input VariableMan
    \caption{Illustrating
 {\tt variable(`{\sl element}',%
 [A|P|L|[u]N][C|S],{\sl angle},{\sl length})}.
@@ -1029,14 +1046,7 @@ argument is assumed to be in math mode unless
 it begins with {\tt sprintf} or a double
 quote, in which case the argument is copied literally.  The third argument
 specifies the separation from the element.
-%\begin{figure}[hbt]
-%   \input lrarrows
-%   \caption{The {\tt larrow} and {\tt rarrow} macros draw
-%    reference-direction arrows adjacent to the element.}
-%   \label{lrarrows}
-%   \end{figure}
 
-\pagebreak%
 \subsection{Labels\label{Labels:}}
    Special macros for labeling two-terminal elements are included:
 \par
@@ -1086,33 +1096,33 @@ assumed to be in math mode.
 The length and position of a two-terminal element
 are defined by a straight-line segment and, possibly, a direction, so
 four numbers are required to place the element as in the following example:
-
+\par
 {\tt resistor(from (1,1) to (2,1))}.
 
+\enlargethispage{\baselineskip}
 \noindent
 However, \pic has a very useful concept of the current point (explicitly
 named {\tt Here}); thus,
-
+\par
 {\tt resistor(to (2,1))}
-
+\par
 \noindent
 is equivalent to
-
+\par
 {\tt resistor(from Here to (2,1)).}
 
 Any defined position can be used; for example, if {\sl C1} and {\sl L2}
 are names of previously defined two-terminal elements,
 then, for example, the following places the resistor: 
-
+\par
 {\tt resistor(from L2.end to C1.start)}
 
 A line segment starting at the current position can also be defined using
 a direction and length.
 To draw a resistor up $d$ units from the current position, for example:
-
+\par
 {\tt resistor(up\_ d)}
 
-\noindent
 \Pic stores the current drawing direction,
 the latter unfortunately limited to {\tt up, down, left, right,}
 which is assumed when necessary.
@@ -1333,8 +1343,18 @@ These two macros require the two-terminal element to be drawn either up,
 down, to the left, or to the right; they are not designed for obliquely
 drawn elements.
 
+\pagebreak
 A few composite symbols derived from two-terminal elements
 are shown in \FR{Composite}.
+
+The ground symbol is shown in \FR{Grounds}.
+The first argument specifies position; for example, the two lines shown
+have identical effect:
+\par
+{\tt move to (1.5,2); ground
+\par
+ground(at (1.5,2)) }
+
 \begin{figure}[h!t]
    \vspace*{-0.5ex}
    \input Composite
@@ -1344,15 +1364,8 @@ are shown in \FR{Composite}.
    \label{Composite}
    \end{figure}
 
-The ground symbol is shown in \FR{Grounds}.
-The first argument specifies position; for example, the two lines shown
-have identical effect:
-
-{\tt move to (1.5,2); ground
-
-ground(at (1.5,2)) }
-
-\noindent The second argument truncates
+%\noindent
+The second argument truncates
 the stem, and the third defines the symbol type.
 The fourth argument specifies the angle at which the symbol is drawn,
 with D (down) the default.
@@ -1361,7 +1374,7 @@ is set using the
  {\tt setdir\_( U|D|L|R|{\sl degrees, default} R|L|U|D|{\sl degrees} )}
 macro and reset at the end using {\tt resetdir\_}.
 \begin{figure}[ht!]
-   \input Grounds
+   \input GroundsMan
    \caption{The 
      {\tt ground( at }{\sl position}{\tt,
        T, N|F|S|L|P|E, U|D|L|R|{\sl degrees} )}
@@ -1374,7 +1387,7 @@ The arguments of the macro
   T, A|L|T|S|D|P|F, U|D|L|R|{\sl degrees} )}
 shown in \FR{Antennas} are similar to those of {\tt ground}.
 \begin{figure}[h!t]
-   \input Antennas
+   \input AntennasMan
    \caption{Antenna symbols, with macro arguments shown above and
      terminal names below.}
    \label{Antennas}
@@ -1384,7 +1397,7 @@ shown in \FR{Antennas} are similar to those of {\tt ground}.
 {\tt opamp({\sl\linespec, - label, + label, size, chars})\label{OPAMP}}.
 \begin{figure}[b!t]
    \ifpdf\vspace*{-0.5\baselineskip}\fi%
-   \input Opamp
+   \input OpampMan
    \caption{Operational amplifiers.  The {\tt P} option adds
      power connections.  The second and third arguments can be used
      to place and rotate arbitrary text at {\tt In1} and {\tt In2}.}
@@ -1438,7 +1451,7 @@ A {\tt D1} puts phase dots at the {\sl P1, S1} end, {\tt D2} at the
 {\sl P2, S2} ends, and {\tt D12} or {\tt D21} puts dots at opposite ends.
 \begin{figure}[h!t]
    \ifpdf\vspace*{-\baselineskip}\fi%
-   \input Xform
+   \input XformMan
    \vspace{-\baselineskip}
   \caption{The {\tt transformer(\linespec,L|R,{\sl np},%
 [A|P][W|L][D1|D2|D12|D21],{\sl ns})}
@@ -1452,7 +1465,7 @@ A {\tt D1} puts phase dots at the {\sl P1, S1} end, {\tt D2} at the
 with predefined internal locations as shown.
 \begin{figure}[h!t]
    \ifpdf\vspace*{-\baselineskip}\fi%
-   \input Audio
+   \input AudioMan
    \ifpdf\vspace*{-\baselineskip}\fi%
    \caption{Audio components:
    {\tt speaker(U|D|L|R|{\sl degrees},{\sl size},{\sl type}),
@@ -1475,7 +1488,7 @@ The {\tt nport({\sl box specs {\tt[;} other commands{\tt]},
 macro is shown in \FR{Nport}.
 \begin{figure}[h!t]
    \ifpdf\vspace*{-\baselineskip}\fi
-   \input Nport
+   \input NportMan
    \ifpdf\vspace*{-\baselineskip}\fi
    \caption{The {\tt nport} macro draws a sequence of pairs of named pins
      on each side of a box.  The pin names are shown.  The default is a twoport.
@@ -1525,7 +1538,7 @@ The above example and the related gyrator macro are illustrated in
 \FR{NLG}. 
    \ifpdf\vspace*{\baselineskip}\fi%
 \begin{figure}[h!t]
-   \input NLG
+   \input NLGMan
    \caption{The {\tt nullor} example and the {\tt gyrator}
     macro are customizations of the {\tt nport} macro.}
    \label{NLG}
@@ -1536,7 +1549,7 @@ current drawing direction like the two-terminal elements, but are
 composite elements that must be placed accordingly.
 \begin{figure}[h!t]
    \ifpdf\vspace*{-0.5\baselineskip}\fi%
-   \input NPDT
+   \input NPDTMan
    \ifpdf\vspace*{-0.5\baselineskip}\fi%
    \caption{Multipole double-throw switches drawn by
     {\tt NPDT({\sl npoles}, [R])}.}
@@ -1550,7 +1563,7 @@ open terminals.
 An {\tt I} in the first argument draws open circles for contacts.
 \begin{figure}[h!t]
    \ifpdf\vspace*{-\baselineskip}\else\vspace*{-0.5\baselineskip}\fi%
-   \input Contact
+   \input ContactMan
    \vspace{-1ex}
    \caption{The {\tt contact({\sl chars})}
      macro (default drawing direction right)
@@ -1562,7 +1575,7 @@ The {\tt contacts({\sl poles, chars})} macro in \FR{Contacts}
 draws multiple contacts.
 \begin{figure}[h!t]
    \ifpdf\vspace*{-\baselineskip}\else\vspace*{-0.5\baselineskip}\fi%
-   \input Contacts
+   \input ContactsMan
    \vspace{-1ex}
    \caption{The {\tt contacts({\sl poles, chars})}
      macro (drawing direction right).}
@@ -1586,7 +1599,7 @@ defines coil terminals {\sl V1, V2} and contact
 terminals {\sl P$_i$, C$_i$, O$_i$.} 
 \begin{figure}[h!t]
    \ifpdf\vspace*{-\baselineskip}\else\vspace*{-0.5\baselineskip}\fi%
-   \input Relay
+   \input RelayMan
    \vspace{-1ex}
    \caption{The {\tt relay({\sl poles, chars})}
      macro (drawing direction right).}
@@ -1597,7 +1610,7 @@ The {\tt jack} and {\tt plug} macros and their defined points are
  illustrated in \FR{Jack}.
  The first argument of both macros establishes the drawing direction.
 \begin{figure}[h!t]
-   \input Jack
+   \input JackMan
    \vspace{-1ex}
    \caption{The {\tt jack(U|D|L|R|{\sl degrees}, {\sl chars})}
  and {\tt plug(U|D|L|R|{\sl degrees},[2|3][R])} components
@@ -1624,7 +1637,7 @@ is first drawn and then blanked in appropriate places using the background
 \begin{figure}[h!t]
    \vspace*{-\baselineskip}%
 %  \ifpdf\vspace*{-2\baselineskip}\else \vspace{-\baselineskip}\fi
-   \input Windings
+   \input WindingsMan
    \ifpdf\vspace*{-\baselineskip}\else\vspace*{-1ex}\fi
    \caption{The {\tt winding(L|R, diam, pitch, turns, core wid, core color)}
      macro draws a coil with axis along the current drawing direction.
@@ -1638,14 +1651,14 @@ and some experimental connectors are shown in \FR{Conn} and \FR{Pconn}.
 The {\tt tstrip} macro allows ``{\sl key}{\tt =}{\sl value}{\tt ;}'' arguments
 \begin{figure}[h!t]
    \ifpdf\vspace*{-0.5\baselineskip}\fi%
-   \input Headers
+   \input HeadersMan
    \ifpdf{\vspace*{-0.5ex}}\fi%
    \caption{Macro {\tt Header(1|2, {\sl rows, wid, ht, type})}.}
    \label{Headers}
    \end{figure}
 for width and height.
 \begin{figure}[h!t]
-   \input Conn
+   \input ConnMan
    \ifpdf{\vspace*{-0.5ex}}\fi%
    \caption{Macros {\tt tstrip(R|L|U|D|{\sl degrees}, {\sl chars})},
      {\tt ccoax(at} {\sl location}, {\tt M|F, {\sl diameter})},
@@ -1656,7 +1669,7 @@ for width and height.
    \end{figure}
 \begin{figure}[h!t]
    \ifpdf{\vspace*{-1ex}}\fi%
-   \input Pconn
+   \input PconnMan
    \ifpdf{\vspace*{-0.5ex}}\fi%
    \caption{A small set of power connectors drawn by
     {\tt pconnex(R|L|U|D|}{\sl degrees, chars}{\tt)}. Each connector has
@@ -1673,7 +1686,7 @@ which contains predefined internal locations {\sl E},
 The first argument defines the distance and direction from {\sl E}
 \begin{figure}[h!t]
    \ifpdf\vspace*{-0.5\baselineskip}\fi%
-   \input Bip
+   \input BipMan
    \ifpdf\vspace*{-0.5\baselineskip}\fi%
    \caption{Variants of bipolar transistor {\tt bi\_tr(\linespec,L|R,P,E)}
     (current direction upward).}
@@ -1728,14 +1741,14 @@ and a thyristor macro with predefined internal locations
 Except for the {\sl G} terminal, a thyristor (the {\tt IEC} variant excluded)
 \begin{figure}[h!t]
    \ifpdf\vspace*{-\baselineskip}\else\vspace*{-0.5\baselineskip}\fi%
-   \input ujt
+   \input ujtMan
    \ifpdf\vspace*{-0.5\baselineskip}\fi%
    \caption{UJT devices, with current drawing direction {\tt up\_}. }
    \label{ujt}
    \end{figure}
 \begin{figure}[h!t]
    \ifpdf\vspace*{-\baselineskip}\else\vspace*{-0.5\baselineskip}\fi%
-   \input thyristor
+   \input thyristorMan
    \vspace*{-1ex}
    \caption{The top two rows illustrate use of the
     {\tt thyristor({\sl linespec, chars})} macro,
@@ -1762,7 +1775,7 @@ also included, with similar arguments to those of {\tt bi\_tr,} as shown in
 \FR{fet}.
 \begin{figure}[h!t]
    \ifpdf\vspace*{-\baselineskip}\fi%
-   \input fet
+   \input fetMan
    \ifpdf\vspace*{-\baselineskip}\fi%
    \caption{JFET, insulated-gate enhancement and depletion MOSFETs,
      and simplified versions.
@@ -1801,7 +1814,7 @@ Another example is the {\tt tgate} macro shown in \FR{Tgate}, which
 also shows a pass transistor.
 \begin{figure}[h!t]
    \ifpdf\vspace*{-\baselineskip}\fi%
-   \input Tgate
+   \input TgateMan
    \caption{The {\tt tgate({\sl linespec,} [B][R|L])} element, derived from
      a customized diode and {\tt ebox}, and the
      {\tt ptrans(\linespec, [R|L])} macro.
@@ -1917,7 +1930,7 @@ which have one input {\tt In1} unless they are given a
 first argument, which is treated as the line specification of a
 two-terminal element.
 \begin{figure}[h!]
-   \input Logic
+   \input LogicMan
    \caption{Basic logic gates.  The input and output locations of
       a three-input NOR gate are shown.  Inputs are negated by
       including an {\tt N} in the second argument letter sequence.  A {\tt B}
@@ -2025,13 +2038,13 @@ as follows:
  \FR{Demultiplexer} shows
 the very similar demultiplexer.
 \begin{figure}[h!t]
-   \input Multiplexer
+   \input MultiplexerMan
    \caption{The {\tt Mux({\sl input count}, {\sl label}, 
       [L][B|H|X][N[$n$]|S[$n$]][[N]OE],{\sl wid},{\sl ht})} macro.}
    \label{Multiplexer}
    \end{figure}
 \begin{figure}[h!t]
-   \input Demultiplexer
+   \input DemultiplexerMan
    \caption{The {\tt Demux({\sl input count}, {\sl label}, 
       [L][B|H|X][N[$n$]|S[$n$]][[N]OE],{\sl wid},{\sl ht})} macro.}
    \label{Demultiplexer}
@@ -2064,11 +2077,10 @@ a label, use {\tt lg\_bartxt(}{\sl label}{\tt)}.
 The {\sl pinopts} are {\tt [L|M|I|O][N][E]} as for the \verb|lg_pin| macro.
 Option argument 7 is the pin length in drawing units.
 
-\pagebreak
 Customized gates can be defined simply.
 For example, the following code defines the custom flipflops in \FR{ShiftR}.
 \begin{figure}[h!t]
-   \input ShiftR
+   \input ShiftRMan
    \caption{A 5-bit shift register.}
    \label{ShiftR}
    \end{figure}
@@ -2228,22 +2240,8 @@ A macro is defined using quoted name and replacement text as follows:
 
 {\tt define(`}{\sl name}{\tt',`}{\sl replacement text}{\tt ')}
 
-After this line is read by the \Mfour processor, then whenever {\sl name}
-is encountered as a separate string, it is replaced by its replacement
-text, which may have multiple lines.  The quotation characters are used
-to defer macro expansion.  Macro arguments are referenced inside a
-macro by number; thus {\tt \$1} refers to the first argument.
-A few examples will be given.
-
-\pagebreak
-%\enlargethispage{\baselineskip}
-%\noindent\hbox{}\\ {\bf Example 1:}
-%\par\noindent {\bf Example 1:}
-\Example{1}
-Custom two-terminal elements can often be defined by writing a wrapper
-for an existing element.  For example, an enclosed thermal switch
-can be defined as shown in \FR{Thermal}.
-\begin{figure}[h!t]
+\enlargethispage{0.5\baselineskip}
+\begin{figure}[b!]
    \parbox{4.2in}{\tt define(`thermalsw',\hfill\break
    \hbox{}\space`dswitch(`\$1',`\$2',WDdBTh)\hfill\break
    \hbox{}\space\space circle rad distance(M4T,last line.c)
@@ -2253,7 +2251,19 @@ can be defined as shown in \FR{Thermal}.
    \label{Thermal}
    \end{figure}
 
-%\par\noindent {\bf Example 2:}
+After this line is read by the \Mfour processor, then whenever {\sl name}
+is encountered as a separate string, it is replaced by its replacement
+text, which may have multiple lines.  The quotation characters are used
+to defer macro expansion.  Macro arguments are referenced inside a
+macro by number; thus {\tt \$1} refers to the first argument.
+A few examples will be given.
+
+\Example{1}
+Custom two-terminal elements can often be defined by writing a wrapper
+for an existing element.  For example, an enclosed thermal switch
+can be defined as shown in \FR{Thermal}.
+
+\pagebreak
 \Example{2}
 In the following,
 two macros are defined to simplify the repeated drawing
@@ -2268,20 +2278,12 @@ a subcircuit that is replicated several times to generate \FR{Tline}.
    \label{Tline}
    \end{figure}
 
-\pagebreak
 \Example{3}
 %\par\noindent {\bf Example 3:}
 Composite elements containing several basic elements may be
 required.  \FR{HybridPi} shows a circuit that can be drawn in
 any reference direction prespecified by {\tt Point\_({\sl degrees})},
 containing labels that always appear in their natural horizontal orientation.
-\begin{figure}[h!t]
-   \vspace*{-0.5ex}
-   \input HybridPi
-   \vspace*{-0.5ex}
-   \caption{A composite element containing several basic elements}
-   \label{HybridPi}
-   \end{figure}
 Two flags in the argument determine the circuit orientation with respect to
 the current drawing direction and whether a mirrored circuit is drawn.  
 The key to writing such a macro is to observe that the \pic language
@@ -2321,8 +2323,14 @@ define(`hybrid_PI_BJT',
  `"$\mathrm{r_o}$"' at Ro.c+vec_(hunit/4,0)
  `$2' ] ')
 \end{verbatim}
+\begin{figure}[h!t]
+   \vspace*{-0.5ex}
+   \input HybridPi
+   \vspace*{-0.5ex}
+   \caption{A composite element containing several basic elements}
+   \label{HybridPi}
+   \end{figure}
 
-\pagebreak
 \Example{4}
 %\par\noindent {\bf Example 4:}
 A number of elements have arguments meant explicitly for customization.
@@ -2362,8 +2370,9 @@ orientation as shown in \FR{Opto}.
    \label{Opto}
    \end{figure}
 
+\pagebreak
 The macro interface could be something like the following:
-
+\par
 {\tt opto( [L|R][A|B] )},
 
 \noindent where an {\tt R} in the argument string signifies a right-left
@@ -2372,7 +2381,7 @@ that is, there are two related elements that might be drawn in either
 orientation, for a total of four possibilities.
 Those who find such an interface to be too cryptic might prefer to
 invoke the macro as
-
+\par
 {\tt opto(orientation=Rightleft;type=B)},
 
 \noindent
@@ -2588,9 +2597,11 @@ define(`Q\_d',0.0pt\_\_)dnl}
 These definitions are required by the \verb|boxdim| macro
 described below.
 
+\vbox{\strut
 The \latex macro
-
+\par
 \verb|\boxdimfile{|{\sl dimension file}\verb|}|
+}
 
 \noindent is used to specify an alternative to {\sl jobname.}\verb|dim| as the
 dimension file to be written.  This simplifies cases where {\sl jobname}
@@ -2661,6 +2672,12 @@ libgen.m4}, to convert points to drawing coordinates.
 Sometimes a label needs a plain background in order to blank
 out previously drawn components overlapped by the label,
 as shown on the left of \FR{fbox}.
+\begin{figure}[h!b]
+   \input woodchips
+   \vspace{-0.5\baselineskip}
+   \caption{Illustrating the {\tt f\_box} macro.}
+   \label{fbox}
+   \end{figure}
 The technique illustrated in \FR{boxdims} is automated by the
 macro
 {\tt f\_box(}{\sl boxspecs}, {\sl label arguments}{\tt )}.
@@ -2675,15 +2692,8 @@ Otherwise, the first argument specifies the box characteristics
 \noindent%
 For example, the result of the following command
 is shown on the right of \FR{fbox}.
-
+\par
 \verb|f_box(color "lightgray" thickness 2 rad 2pt__,"\huge$n^{%g}$",4-1)|
-\begin{figure}[h!b]
-%\begin{figure}[b!]
-   \input woodchips
-   \vspace{-0.5\baselineskip}
-   \caption{Illustrating the {\tt f\_box} macro.}
-   \label{fbox}
-   \end{figure}
 
 More tricks can be played.  The example
 
@@ -2833,10 +2843,15 @@ to the desired output, whereas \dpic can generate several alternative
 formats, as shown in \FR{Workflow}.
 One of the easiest methods
 for producing web documents is to generate postscript as usual and to
-convert the result to pdf format with Adobe
-Distiller
-%\Textregistered
-or equivalent.
+convert the result to pdf format with Adobe Distiller or equivalent.
+\begin{figure}[h!b]
+%  \ifpdf\vspace*{-\baselineskip}\fi%
+   \input Workflow
+   \ifpdf\vspace*{-\baselineskip}\fi%
+   \caption{Output formats produced by \gpic {\tt -t} and \dpic.
+      SVG output can be read by Inkscape or used directly in web documents.}
+   \label{Workflow}
+   \end{figure}
 
 PDFlatex produces pdf without first creating a postscript file
 but does not handle \tpic \verb|\special|s, so \dpic must be
@@ -2849,7 +2864,6 @@ Several alternative \dpic output formats such as
 \mfpic and \MetaPost also work well.
 To test \MetaPost, create a file {\sl filename}{\tt .mp}
 containing appropriate header lines, for example:
-%\pagebreak
 \begin{verbatim}
   verbatimtex
   \documentclass[11pt]{article}
@@ -2890,14 +2904,6 @@ The \dpic processor is capable of other output formats, as illustrated in
 \FR{Workflow} and in example files included with the distribution.
 The \latex drawing commands alone or with {\tt eepic} or {\tt pict2e}
 extensions are suitable only for simple diagrams. 
-\begin{figure}[h!b]
-%  \ifpdf\vspace*{-\baselineskip}\fi%
-   \input Workflow
-   \ifpdf\vspace*{-\baselineskip}\fi%
-   \caption{Output formats produced by \gpic {\tt -t} and \dpic.
-      SVG output can be read by Inkscape or used directly in web documents.}
-   \label{Workflow}
-   \end{figure}
 
 \xection{Developer's notes\label{Developersnotes:}}
 Years ago in the course of writing a book, I took a few days off to

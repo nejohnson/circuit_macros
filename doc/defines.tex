@@ -34,6 +34,13 @@
 \macrodef{abs\_}{abs_}{({\sl number})}
   {gen}
   {absolute value function}
+\macrodef{ACsymbol}{ACsymbol}{(at {\sl position, len, ht,}
+  [A]U|D|L|R|{\sl degrees}) }
+  {cct}
+  {draw an AC symbol ( 1-cycle sine wave); If arg 4 contains A, two arcs
+   are drawn.  The current drawing direction is default, otherwise Up, Down,
+   Left, Right, or at {\sl degrees} slant; e.g., 
+   {\tt ebox; $\lbrace$ ACsymbol(at last [],{,}dimen\_/8) $\rbrace$} }
 \macrodef{adc}{adc}{({\sl width,height,nIn,nN,nOut,nS})}
   {cct}
   {ADC with defined width, height, and number of inputs {\tt In$i$},
