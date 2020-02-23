@@ -4,6 +4,10 @@ darrow_init
 
 boxwid = 1.9
 boxht = 1.0 
+linethick = 1.2
+
+ define(`dlthick',0.25)
+ define(`dfillcolor',`0.7,0.7,0.7')
 
  define rbox {box rad boxht/10}
  define offset { with .nw at last box.se+(-0.15,-0.125)}
@@ -12,9 +16,6 @@ boxht = 1.0
   { Dline(from 2nd last box.s to (2nd last box,last box),E;ends=!-)
     dleft
     darrow(to last box.w) } }
-
- define(`dlthick',0.25)
- define(`dfillcolor',`0.7,0.7,0.7')
 
  command "{\sf\huge"
 

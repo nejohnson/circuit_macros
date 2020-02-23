@@ -14,10 +14,10 @@ PICTEX = \
   GroundsMan.tex HeadersMan.tex HybridPi.tex JackMan.tex LogicMan.tex \
   Loop.tex MultiplexerMan.tex NPDTMan.tex NLGMan.tex NportMan.tex \
   Oblique.tex OpampMan.tex Opto.tex ParSeries.tex PconnMan.tex \
-  Potentiometers.tex RelayMan.tex relaycoil.tex Series.tex ShiftRMan.tex \
+  Potentiometers.tex RelayMan.tex relaycoilMan.tex Series.tex ShiftRMan.tex \
   Sinus.tex SourcesMan.tex SwitchesMan.tex Taps.tex TgateMan.tex \
   Thermal.tex Tline.tex Ttree.tex VariableMan.tex XformMan.tex \
-  WindingsMan.tex Workflow.tex bitr.tex bi_trans.tex bistable.tex \
+  WindingsMan.tex Workflow.tex bitr.tex bi_trans.tex bistableMan.tex \
   currents.tex eboxdims.tex fbfilter.tex fetMan.tex lrarrows.tex \
   mplex.tex oax.tex quick.tex stringdims.tex thyristorMan.tex ujtMan.tex \
   woodchips.tex
