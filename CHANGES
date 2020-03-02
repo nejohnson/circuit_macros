@@ -1,7 +1,8 @@
 CHANGES
 
 Version 9.2.x: New macro ACsymbol.  Removed compression of the manual
-  to restore broken internal links.
+  to restore broken internal links. Bugfix for the source macro. Tweaked
+  examples.
 Version 9.2: New options for macros contact, dswitch, FlipFlop,
   FlipFlopX. New macros pvcell, contacts, relaycoil. Modified cbreaker
   and relay.  New file Licence.txt. Change from siunits to siunitx.sty.

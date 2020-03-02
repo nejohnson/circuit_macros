@@ -25,6 +25,7 @@ FIGS = Adder.eps Alogix.eps ABlogix.eps Antennas.eps Audio.eps AmpTable.eps \
   Bip.eps Btree.eps Byte.eps Buttons.eps \
   CanLogic.eps CctTable.eps Conn.eps Counting.eps Crossbar.eps Crow.eps \
   Decoder.eps Demultiplexer.eps Dini.eps Diodes.eps Drive.eps \
+  Contact.eps Contacts.eps \
   Csource.eps \
   Emarrows.eps Flow.eps Fuses.eps \
   GrayCode.eps Grounds.eps Headers.eps Heathkit.eps Jack.eps \

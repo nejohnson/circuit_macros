@@ -4,7 +4,7 @@
 cct_init
 include(tubedefs.m4)
 
-iflatex(`command "{\sf"')
+iflatex(`latexcommand({\sf)')
 
 Overall:[
 
@@ -366,5 +366,5 @@ PO: dot
 #showbox_
 #print last [].wid,last [].ht
 
-iflatex(command "}")
+iflatex(latexcommand(}))
 .PE

@@ -1,7 +1,7 @@
 divert(-1)
   libcct.m4
 
-* Circuit_macros Version 9.2.1, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.2.3, copyright (c) 2020 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -621,7 +621,7 @@ define(`source',`ifelse(`$4',R,
               at rvec_( m4h/2,0) ifsvg(+(0,textht/10))}',
   `$2',v,`{line from rvec_(-m4h,0) \
           to rvec_(m4h,0)}',
-  `$2',AC,`ACsymbol(,,,AR)',
+  `$2',AC,`{ACsymbol(,,,AR)}',
   `$2',P,`{ line from Here+(-m4h/2,-m4h/4) \
         to Here+(-m4h/4,-m4h/4) \
             then to Here+(-m4h/4,m4h/4) \
@@ -649,7 +649,7 @@ define(`source',`ifelse(`$4',R,
   `$2',SE,`{ arc from Cintersect(Here,m4h,rvec_(0,2*m4h),1.8*m4h) \
      to Cintersect(Here,m4h,rvec_(0,2*m4h),1.8*m4h,R) \
      with .c at rvec_(0,2*m4h) }',
-  `$2',S,`ACsymbol(,,,R)',
+  `$2',S,`{ACsymbol(,,,R)}',
   `$2',T,`{ line from Here+(-m4h*3/4,-m4h/4) \
         to Here+(-m4h/4,m4h/4) \
             then to Here+(m4h/4,-m4h/4) \
@@ -697,33 +697,74 @@ define(`ttmotor',`eleminit_(`$1')
   { [box invis ht_ m4r*2 wid_ (m4r+m4w)*2] at last circle.c }
   line to rvec_(rp_len,0) invis ')
 
-                                `Controlled source
-                                 consource( linespec ,V|I|v|i, R )
+                                `consource( linespec ,V|I|v|i|P, R )
+                                 Controlled source
+                                 Arg3:
+                                  V= voltage
+                                  I= current
+                                  v= voltage type 2
+                                  i= current type 2
+                                  P= proximity sensor
                                  arg 4 can be used to modify the body with e.g.
                                    color or fill'
 define(`consource',`ifelse(`$3',R,
  `reversed(`consource',`$1',`$2',,shift(shift(shift($@))))',
  `eleminit_(`$1')
   {line to rvec_(rp_len/2-csdim_,0)
-      {line to rvec_(csdim_,csdim_) \
-       then to rvec_(2*csdim_,0)\
-       then to rvec_(csdim_,-csdim_) \
-       then to Here `$4' }
+   M4CSN: rvec_(csdim_,csdim_)
+   M4CSS: rvec_(csdim_,-csdim_)
+   M4CSE: rvec_(2*csdim_,0)
+   M4CSW: Here 
+   {line to M4CSN then to M4CSE then to M4CSS then to Here `$4'}
    ifelse(`$2',I,
     `{arrow from rvec_(csdim_/4,0) \
           to rvec_(csdim_*7/4,0)}',
    `$2',i,
-    `{line from rvec_(csdim_,csdim_) \
-          to rvec_(csdim_,-csdim_)}',
+    `{line from M4CSN to M4CSS}',
    `$2',V,
-    `{"ifsvg(-,`$-$')" at rvec_(csdim_*0.5,0) ifsvg(+(0,textht/10))}
-     {"ifsvg(+,`$+$')" at rvec_(csdim_*1.5,0) ifsvg(+(0,textht/10))}',
+    `{"iflatex(`$-$',-)" at rvec_(csdim_*0.5,0) ifsvg(+(0,textht/10))}
+     {"iflatex(`$+$',+)" at rvec_(csdim_*1.5,0) ifsvg(+(0,textht/10))}',
    `$2',v,
-    `{line to rvec_(2*csdim_,0)} ')
-   line from rvec_(2*csdim_,0) \
-          to rvec_(rp_len/2+csdim_,0) }
+    `{line to M4CSE} ',
+   `$2',P,
+    `{ Proxim(2*csdim_) at rvec_(csdim_,0) }')
+   line from M4CSE to rvec_(rp_len/2+csdim_,0) }
   {[box invis ht_ 2*csdim_ wid_ 2*csdim_] at rvec_(rp_len/2,0)}
   line to rvec_(rp_len,0) invis ')')
+
+                        `Proxim(size, U|D|L|R|degrees)
+                          Proximity symbol
+                          Arg2 default: current direction'
+define(`Proxim',`[
+ define(`m4prwid',`ifelse(`$1',,(dimen_/2),`($1)')')dnl
+ setdir_(ifelse(`$2',,`ifdef(`m4a_',rp_ang*rtod_,0)',`$2'))
+ M4PRN: rvec_(0, m4prwid/2)
+ M4PRE: rvec_(m4prwid/2,0)
+ M4PRS: rvec_(0,-m4prwid/2)
+ M4PRW: rvec_(-m4prwid/2,0)
+ { line from 1/2 between M4PRN and M4PRE to M4PRE then to M4PRS \
+    then to M4PRW then to M4PRN then to 1/2 between M4PRN and M4PRE }
+ { line from 1/4 between M4PRW and M4PRN to 1/4 between M4PRE and M4PRN }
+ { line from 1/4 between M4PRW and M4PRS to 1/4 between M4PRE and M4PRS }
+ `$3'; resetdir_ ]')
+
+                        `Magn(len, ht, U|D|L|R|degrees)
+                          Magnetic relay action symbol'
+define(`Magn',`[
+ define(`m4mawi2',`ifelse(`$1',,(dimen_/4),`(($1)/2)')')dnl
+ define(`m4mah2',`ifelse(`$2',,(dimen_/8),`(($2)/2)')')dnl
+ setdir_(ifelse(`$3',,`ifdef(`m4a_',rp_ang*rtod_,0)',`$3'))
+ m4fshade(0, line from vec_( 0, m4mah2) \
+                    to vec_( m4mawi2, m4mah2) \
+               then to vec_( m4mawi2,-m4mah2) \
+               then to vec_( m4mawi2/2,-m4mah2) \
+               then to vec_( m4mawi2/2,0) \
+               then to vec_(-m4mawi2/2,0) \
+               then to vec_(-m4mawi2/2,-m4mah2) \
+               then to vec_(-m4mawi2,-m4mah2) \
+               then to vec_(-m4mawi2, m4mah2) \
+               then to vec_( 0, m4mah2))
+ `$4'; resetdir_ ]')
 
                                 `battery( linespec, n, R )
                                  Arg 3: reversed polarity'
@@ -756,7 +797,7 @@ define(`ebox',`eleminit_(`$1')
    line to rvec_(rp_len,0) invis ')
 
                                 `fuse( linespec, chars, wid, ht )
-                                 chars A|B|C|D|S|HB|HC or dA (=D)'
+                                 chars dA|B|C|D|S|SB|HB|HC or dA (=D)'
 define(`fuse',`eleminit_(`$1')
   define(`m4fusetype',`ifelse(`$2',,A,`$2',D,dA,`$2')')dnl
   define(`m4ht',ifelse(`$4',,`dimen_/5'ifinstr(`$2',H,*5/3),`($4)'))dnl
@@ -766,7 +807,7 @@ define(`fuse',`eleminit_(`$1')
   sc_draw(`m4fusetype',HB,
    `{move to rvec_(m4d,0); lbox(m4wd-2*m4d,m4ht-2*m4d)}
     {lbox(m4wd,m4ht)}
-    line to rvec_(m4wd+max(0,rp_len/2-m4wd/2),0)}')
+    line to rvec_(m4wd+max(0,rp_len/2-m4wd/2),0)')
   sc_draw(`m4fusetype',HC,
    `{move to rvec_(m4d,0); {lbox(m4wd-2*m4d,m4ht-2*m4d)}
     {line from rvec_((m4wd-2*m4d)/5,m4ht/2-m4d) \
@@ -774,29 +815,86 @@ define(`fuse',`eleminit_(`$1')
     line from rvec_((m4wd-2*m4d)*4/5,m4ht/2-m4d) \
             to rvec_((m4wd-2*m4d)*4/5,-m4ht/2+m4d) }
     {lbox(m4wd,m4ht)}
-    move to rvec_(m4wd,0); line to rvec_(max(0,rp_len/2-m4wd/2),0)}')
+    move to rvec_(m4wd,0); line to rvec_(max(0,rp_len/2-m4wd/2),0)')
   sc_draw(`m4fusetype',A,
    `arc  cw to rvec_(m4ht,0) rad m4ht/2 with .c at rvec_(m4ht/2,0)dnl
     ifelse(m4a,d,`; {dot(at last arc.start,,1)}')
     arc ccw to rvec_(m4ht,0) rad m4ht/2 with .c at rvec_(m4ht/2,0)
     line to rvec_(max(0,rp_len/2-m4wd/2),0)dnl
-    ifelse(m4a,d,`; dot(at last line.start,,1)') }')
+    ifelse(m4a,d,`; dot(at last line.start,,1)')')
+  sc_draw(`m4fusetype',SB,
+   `{lbox(m4wd,m4ht)}
+    {line to rvec_(m4wd+max(0,rp_len/2-m4wd/2),0)}
+    {m4fshade(m4fill,lbox(m4wd/5,m4ht))}
+    move to rvec_(m4wd,0); line to rvec_(max(0,rp_len/2-m4wd/2),0)')
   sc_draw(`m4fusetype',B,
    `{lbox(m4wd,m4ht)}
-    line to rvec_(m4wd+max(0,rp_len/2-m4wd/2),0)}')
+    line to rvec_(m4wd+max(0,rp_len/2-m4wd/2),0)')
   sc_draw(`m4fusetype',C,
    `{lbox(m4wd,m4ht)}
     {line from rvec_(m4wd/5,-m4ht/2) \
           to rvec_(m4wd/5,m4ht/2)}
     {line from rvec_(m4wd*4/5,-m4ht/2) \
           to rvec_(m4wd*4/5,m4ht/2)}
-    move to rvec_(m4wd,0); line to rvec_(max(0,rp_len/2-m4wd/2),0)}')
+    move to rvec_(m4wd,0); line to rvec_(max(0,rp_len/2-m4wd/2),0)')
   sc_draw(`m4fusetype',S,
    `{lbox(m4wd,m4ht)}
     {m4fshade(m4fill,lbox(m4wd/5,m4ht))}
-    move to rvec_(m4wd,0); line to rvec_(max(0,rp_len/2-m4wd/2),0)}')
+    move to rvec_(m4wd,0); line to rvec_(max(0,rp_len/2-m4wd/2),0)')
+  }
   {[box invis ht_ m4ht wid_ m4wd] at rvec_(rp_len/2,0)}
    line to rvec_(rp_len,0) invis ')
+
+                                `arrester( linespec, [G|E|S][D[L]], len, ht )
+                                 G= spark gap (default)
+                                 E= gas discharge
+                                 S= surge
+                                 D= double (creates 3-terminal element)
+                                 DL= double, left orientation'
+define(`arrester',
+ `define(`m4wd',ifelse(`$3',,`dimen_/2',`($3)'))dnl
+  define(`m4ht',ifelse(`$4',,`dimen_/5',`($4)'))dnl
+  define(`m4arm',ifinstr(`$2',L,,-))dnl
+  define(`m4ardna',`patsubst(patsubst(`$2',L),D)')dnl
+  define(`m4awd',arrowwid*4/3)define(`m4aht',arrowht*2/3)dnl
+  define(`m4len',`ifinstr(`$2',D,`ifelse(`$1',,dimen_)',`$1')')dnl
+  ifinstr(`$2',D,[)eleminit_(m4len)ifinstr(`$2',D,,`;{')dnl
+  ifinstr( m4ardna,S,
+   `line to rvec_(max(0,rp_len/2-m4wd/2),0)
+     {lbox(m4wd,m4ht)}
+     {arrow to rvec_(m4wd*0.4,0) wid m4awd ht m4aht}
+     ifinstr(`$2',D,
+      `A: 3rd last line.start; B: last line.end; C: 1/2 between A and B
+       move to rvec_(m4wd/2,m4arm`'(-m4ht/2))
+       Gb: line to rvec_(0,m4arm`'(m4ht*2))
+       G: Here]',
+      `line from rvec_(m4wd,0) to rvec_(max(0,rp_len/2+m4wd/2),0)}
+       {[box invis ht_ m4ht wid_ m4wd] at rvec_(rp_len/2,0)}
+       line to rvec_(rp_len,0) invis ') ',
+  m4ardna,E,
+    `arrow to rvec_(max(0,rp_len/2-m4wd/8),0) wid m4awd ht m4aht
+     {dot(at rvec_(-m4aht/4,-m4wd/4),dotrad_*2/3)}
+     {move to rvec_(m4wd/4,0)
+      arrow <- to rvec_(max(0,rp_len/2-m4wd/8),0) wid m4awd ht m4aht }
+     {circle diam m4wd at rvec_(m4wd/8,0)}
+     ifinstr(`$2',D,
+      `A: 2nd last arrow.start; B: last arrow.end; C: last circle.c
+       move to rvec_(m4wd/8,m4arm`'(-m4ht/2))
+       Gb: line to rvec_(0,m4arm`'ifelse(`$3',,`dimen_/2',`($3)'))
+       G: Here]',
+      `}; {[box invis ht_ m4wd wid_ m4wd] at rvec_(rp_len/2,0)}
+      line to rvec_(rp_len,0) invis ')',
+ `define(`m4wd',ifelse(`$3',,`dimen_/8',`($3)'))dnl
+  arrow to rvec_(max(0,rp_len/2-m4wd/2),0) wid m4awd ht m4aht
+  { move to rvec_(m4wd,0)
+    arrow <- to rvec_(max(0,rp_len/2-m4wd/2),0) wid m4awd ht m4aht }
+  ifinstr(`$2',D,
+   `A: 2nd last arrow.start; B: last arrow.end; C: 1/2 between A and B
+    move to rvec_(m4wd/2,m4arm`'(-m4awd))
+    Gb: line to rvec_(0,m4arm`'ifelse(`$3',,`dimen_/2',`($3)'))
+    G: Here]',
+   `}; {[box invis ht_ m4ht wid_ m4wd+2*m4aht] at rvec_(rp_len/2,0)}
+    line to rvec_(rp_len,0) invis ')')')
 
                                 `memristor( linespec, wid, ht )'
 define(`memristor',`eleminit_(`$1')
@@ -1137,7 +1235,6 @@ define(`lswitch',`eleminit_(`$1') dnl
  arrowht = m4t1 ; arrowwid = m4t2;  ifelse(`$4',,,`{`$4'}')
  line to rvec_(rp_len,0) invis ')
 
-
                                 `dswitch(linespec,R,W[ud]B[K] chars)
                                  Comprehensive IEEE-IEC single-pole switch:
                                  arg2=R: orient to the right of drawing dir
@@ -1171,6 +1268,8 @@ define(`lswitch',`eleminit_(`$1') dnl
                                    MMR = momentary contact on make and release
                                    O = hand operation button
                                    P = pushbutton
+                                   Pr[T|M] = proximity [touch-sensitive or
+                                       magnetically controlled]
                                    R = time-delay operating arm
                                    Sd = Switch-disconnector
                                    Th = thermal control linkage
@@ -1272,6 +1371,10 @@ define(`m4R',`ifelse(`$2',R,-)')define(`m4sc',`dimen_/24')dnl
     move to M4dT1+vec_(0,m4c`'m4dTr/2)
     m4fshade(0,lbox(m4dTr,m4dTr))
     point_(m4angtmp) ')
+  sc_draw(`dna_',PrM,
+   `M4T: Proxim(dimen_/3) at M4B.c+ta_xy(0,ifelse(m4a,d,-)8)
+    line dashed dimen_/16 from M4B.c to M4T chop 0 chop dimen_/6
+    Magn(dimen_/3,dimen_/6) at M4T+vec_(0,ifelse(m4a,d,-)dimen_/4)')
   sc_draw(`dna_',M,
    `define(`m4t',ifelse(m4a,d,-))dnl
     M4T: M4B.c+ta_xy(0,m4t`'12)
@@ -1285,6 +1388,13 @@ define(`m4R',`ifelse(`$2',R,-)')define(`m4sc',`dimen_/24')dnl
   sc_draw(`dna_',O,
    `line from M4T + ta_xy(-2.5,0) \
         to M4T + ta_xy(2.5,0) ')
+  sc_draw(`dna_',PrT,
+   `M4T: Proxim(dimen_/3) at M4B.c+ta_xy(0,ifelse(m4a,d,-)8)
+    line dashed dimen_/16 from M4B.c to M4T chop 0 chop dimen_/6
+    line to rvec_(dimen_/4,0) with .c at M4T+vec_(0,ifelse(m4a,d,-)dimen_/6)')
+  sc_draw(`dna_',Pr,
+   `M4T: Proxim(dimen_/3) at M4B.c+ta_xy(0,ifelse(m4a,d,-)8)
+    line dashed dimen_/16 from M4B.c to M4T chop 0 chop dimen_/6 ')
   sc_draw(`dna_',P,
    `line from M4T + ta_xy(-2.5,-2.5) \
         to M4T + ta_xy(-2.5,0) \
@@ -2660,7 +2770,6 @@ define(`contact',`[ dnl
     ')
  `$3'] ')
 
-
                             `relaycoil( chars, wid, ht, U|D|L|R|degrees )
                              chars:
                               X or default: external lines from A2 and B2
@@ -2670,8 +2779,8 @@ define(`contact',`[ dnl
                               SO slow operating
                               SOR slow operating and release
                               SR slow release
-                              HS hight speed
-                              HS hight speed
+                              HS high speed
+                              HS high speed
                               NAC unaffected by AC current
                               AC AC current
                               ML mechanically latched

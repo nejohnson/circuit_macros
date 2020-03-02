@@ -111,7 +111,7 @@ BS = tr '|' '\134'
 	make $*.tex
 	printf "|documentclass[11pt]{article}\n\
 |usepackage{times,pstricks,boxdims,graphicx,pst-grad,pst-slpe}\n\
-|usepackage[amssymb,Gray,thinqspace,textstyle]{SIunits}\n\
+|usepackage{siunitx}\n\
 |setlength{|textwidth}{28cm}|setlength{|textheight}{28cm}\n\
 |setlength{|oddsidemargin}{0pt}|setlength{|evensidemargin}{0pt}\n\
 |setlength{|hoffset}{-1cm}\n\

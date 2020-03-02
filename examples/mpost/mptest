@@ -18,7 +18,7 @@ m4 $LIBS $1.m4 > $1.pic
 ( echo 'verbatimtex
 =documentclass[11pt]{article}
 =usepackage{times,boxdims}=usepackage{graphicx}
-=usepackage[amssymb,Gray,thinqspace,textstyle]{SIunits}
+=usepackage{siunitx}
 =begin{document} etex
 ') | tr '=' '\134' > $1.mp
 

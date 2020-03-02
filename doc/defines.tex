@@ -637,6 +637,7 @@ B|CR|D|G|L|LE[R]|P[R]|S|Sh|T|V|v|w|Z|chars,%
          MMR = momentary contact on make and release,
          O = hand operation button,
          P = pushbutton,
+         Pr{\tt [T|M]} = proximity (touch-sensitive or magnetically controlled),
          Th = thermal control linkage,
          Tr = tripping,
          Y = pull switch,
@@ -776,7 +777,7 @@ B|CR|D|G|L|LE[R]|P[R]|S|Sh|T|V|v|w|Z|chars,%
 \macrodef{fuse}{fuse}{({\sl linespec, type, wid, ht})}
   {cct}
   {fuse symbol, type$=$
-  {\tt  A|B|C|D|S|HB|HC} or {\tt dA=D}\seesect{Twoterminal:}}
+  {\tt  A|B|C|D|S|HB|HC|SB} or {\tt dA=D}\seesect{Twoterminal:}}
 \macrodef{g\_}{g_}{}
   {gen}
   {green color value}
