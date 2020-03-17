@@ -101,6 +101,15 @@ movewid = 0.25
     dswitch(,,WBRHH); {"svg_tt(`(,,WBRHH)')" at (last [],S)}
     }
 # Row 7
+  move down moveht*5/4; right_; {
+    move down 2bp__; right_
+    dswitch(,,WBPr); {S: "svg_tt(`(,,WBPr)')" at last [].s+(0,-10bp__)}
+    move right_
+    dswitch(,,WBPrT); {S: "svg_tt(`(,,WBPrT)')" at last [].s+(0,-10bp__)}
+    move down_ 6bp__ then right_
+    dswitch(,,WBPrM); {S: "svg_tt(`(,,WBPrM)')" at last [].s+(0,-10bp__)}
+    }
+# Row 8
   move down; right_; {
     dswitch(,,WBMMR); {S: "svg_tt(`(,,WBMMR)')" at last [].s+(0,-10bp__)}
     move right_

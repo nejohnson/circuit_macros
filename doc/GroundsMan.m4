@@ -8,15 +8,18 @@ Ground: ground
 GT: ground(,T)
    move right sep
 GF: ground(,,F)
+sep = 0.55
    move right sep
 GE: ground(,,E)
    move right sep
 
-B: Here+(0,-0.5) ; {
-   "{\tt `ground'}" wid 32bp__ at (Ground,B)
-   "{\tt `ground'(,T)}" at (GT,B)+(0,7bp__)
+B: Here+(0,-0.5)
+D: B+(0,11bp__)
+
+ { "{\tt `ground'}" wid 32bp__ at (Ground,B)
+   "{\tt `ground'(,T)}" at (GT,B)+(0,11bp__)
    "{\tt (,{,}F)}" at (GF,B)
-   "{\tt (,{,}E)}" at (GE,B)}
+   "{\tt (,{,}E)}" at (GE,D)}
 
 
 GS: ground(,,S)
@@ -28,12 +31,16 @@ GQ: ground(,,Q)
 GL: ground(,,L)
    move right sep
 GP: ground(,,P)
+   move right sep
+GPA: ground(,T,PA)
 
 C: Here+(0,-0.5)
+E: C+(0,11bp__)
    "{\tt (,{,}S)}" at (GS,C)
-   "{\tt (,{,}S,90)}" at (GS90,C)
+   "{\tt (,{,}S,90)}" at (GS90,E)
    "{\tt (,{,}Q)}" at (GQ,C)
-   "{\tt (,{,}L)}" at (GL,C)
+   "{\tt (,{,}L)}" at (GL,E)
    "{\tt (,{,}P)}" at (GP,C)
+   "{\tt (,T,PA)}" at (GPA,E)
 
 .PE

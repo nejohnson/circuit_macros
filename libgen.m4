@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 9.2.3, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.2.4, copyright (c) 2020 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -110,7 +110,7 @@ ifgpic(`    if (rp_len == 0) then { rp_ang=0 } else {')dnl
 dnl                             Insert customizations as desired,
 dnl                             e.g.  ifmpost(`  ...  ')  etc
 ifdef(`local_init',`
-`# local'_init start
+`# local'_init begin
 local_init
 `# local'_init end
 ') `$1' dnl                     Customizations in arg1
@@ -181,7 +181,7 @@ define(`SIdefaults',
 define(`latexcommand',`command "ifmpost(verbatimtex) `$1' ifmpost(etex)"')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 9.2.3: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 9.2.4: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -773,6 +773,15 @@ ifelse(index(`$1',"),0,`substr(`$1',1,eval(len(`$1')-2))',`$1')}dnl
  wid s_wd(,`textwid') ht s_ht(,`textht')+s_dp')')
 
 define(`text_ang',90)
+                                `r_text(text,degrees)
+                                 (requires PSTricks, pgf, or svg)'
+define(`r_text',`define(`m4txt',
+`ifelse(index(`$1',"),0,`substr(`$1',1,eval(len(`$1')-2))',`$1')')dnl
+define(`m4rtang',`ifelse(`$2',,90,`$2')')dnl
+ifsvg(`svg_rot(m4rtang,"m4txt")')dnl
+ifpstricks(`"\rput[c]{m4rtang}(0,0){m4txt}"')dnl
+ifpgf(`"\pgftext[rotate=m4rtang]{m4txt}"')')
+
                                 `Like s_box but text is rotated text_ang degrees
                                  (requires PSTricks or pgf)'
 define(`rs_box',

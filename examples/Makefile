@@ -61,8 +61,9 @@ DOC = examples
 PICS = \
   ABlogix.tex Adder.tex Alogix.tex AmpTable.tex Antennas.tex \
   AntiqueClock.tex Audio.tex Bip.tex Btree.tex Buttons.tex Byte.tex \
-  CanLogic.tex CctTable.tex Conn.tex Contacts.tex Contact.tex control.tex \
-  Counting.tex Crossbar.tex Crow.tex csc.tex Csource.tex Decoder.tex \
+  CanLogic.tex CctTable.tex Conn.tex Connectors.tex \
+  Contacts.tex Contact.tex control.tex Counting.tex Crossbar.tex Crow.tex \
+  csc.tex Csource.tex Decoder.tex \
   Demultiplexer.tex diamond.tex Dini.tex Diodes.tex Drive.tex Emarrows.tex \
   ex00.tex ex01.tex ex02.tex ex03.tex ex04.tex ex05.tex ex06.tex ex08.tex \
   ex09.tex ex10.tex ex11.tex ex12.tex ex15.tex ex16.tex ex17.tex ex18.tex \

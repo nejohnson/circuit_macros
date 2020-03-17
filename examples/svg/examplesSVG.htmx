@@ -131,6 +131,13 @@ There are a number of other issues:
         subscript
     <li>m4tt svg_sup(</g>text, size percent, y displ, x displ`'m4tt)</g>:
         superscript
+    <li>m4tt svg_rot(</g>degrees, "text" [at position]`'m4tt)</g>:
+        Rotate text degrees (default 90) ccw.
+        Requires m4tt`'svg_rot_init(</g>filename`'m4tt)</g> and the source
+        must be processed twice.
+    <li>m4tt svg_rot_init(</g>filename`'m4tt)</g>:
+        filename is the basename of the output of
+        m4tt`'dpic -v filename.pic > filename.svg`'m4tt
     <li>m4tt svg_symbol(</g>text`'m4tt)</g>: allow quoted pound sign in text,
           e.g., m4tt`'svg_symbol(10&&#96;&#35;&#39;176;)</g> produces 10&#176;
     <li>m4tt svgLink(</g>URL, drawing object, m4tt[B])</g>:
@@ -237,6 +244,8 @@ There are a number of other issues:
  <td align="left"> |changecom(,)&`#'8201;changecom(`#')|
 <td width="7%"> m4tt svg_backsl</g>
  <td align="left"> changecom(,)&`#'92;changecom(`#')
+<td width="7%"> m4tt svg_pound</g>
+ <td align="left"> changecom(,)&`#'35;changecom(`#')
 </table>
 
   </ul>
@@ -277,6 +286,7 @@ cfig(JackSVG)
 cfig(ConnSVG)
 cfig(PconnSVG)
 cfig(HeadersSVG)
+cfig(ConnectorsSVG)
 cfig(fetSVG)
 cfig(ujtSVG)
 cfig(thyristorSVG)
@@ -285,7 +295,7 @@ cfig(TgateSVG)
 cfig(NportSVG)
 cfig(NLGSVG)
 cfig(WindingsSVG)
-cfig(ex01.m4)
+cfig(ex01SVG)
 cfig(TimerSVG)
 cfig(OptoisoSVG)
 cfig(MixerSVG)
@@ -328,6 +338,7 @@ cfig(CanLogicSVG)
 cfig(AlogixSVG)
 cfig(ABlogixSVG)
 cfig(XORSVG)
+cfig(paletteSVG)
 cfig(ex00SVG)
 cfig(controlSVG)
 cfig(GrayCodeSVG)
@@ -355,6 +366,11 @@ cfig(ex15SVG)
 cfig(CountingSVG)
 cfig(CrowSVG)
 cfig(FlowSVG)
+ <!-- <p>
+   More flow-chart examples? Try
+   <a href="https://buraphakit.sourceforge.io/EFI/EFI_2019_S2_W13.shtml"
+    TARGET="_blank">here.</a>
+   </p> -->
 cfig(BtreeSVG)
 cfig(TtreeSVG)
 cfig(InclepsSVG)

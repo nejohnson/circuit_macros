@@ -809,12 +809,14 @@ B|CR|D|G|L|LE[R]|P[R]|S|Sh|T|V|v|w|Z|chars,%
 \macrodef{grid\_}{grid_}{({\sl x},{\sl y})}
   {log}
   {absolute grid location}
-\macrodef{ground}{ground}{(at {\sl location}, T, N|F|S|L|P|E, U|D|L|R|{\sl
+\macrodef{ground}{ground}{(at {\sl location}, T, N|F|S|L|P[A]|E, U|D|L|R|{\sl
     degrees})}
   {cct}
   { ground, without stem for nonblank 2nd arg;
     {\tt N}=normal, {\tt F}=frame, {\tt S}=signal, {\tt L}=low-noise,
-    {\tt P}=protective, {\tt E}=European; up, down, left, right, or angle
+    {\tt P}=protective,
+    {\tt PA}=protective alternate,
+    {\tt E}=European; up, down, left, right, or angle
     from horizontal (default -90) 
    \seesect{Composite:}}
 \macrodef{gshade}{gshade}{({\sl gray value},A,B,...,Z,A,B)}
@@ -989,13 +991,19 @@ n|e|s|w,{\sl length})}
 \macrodef{lg\_bartxt}{lg_bartxt}{}
   {log}
   {draws an overline over logic-pin text (except for xfig)}
-\macrodef{lg\_pin}{lg_pin}{({\sl location, logical name, pin label},
+\macrodef{lg\_pin}{lg_pin}{({\sl location, label, Picname},
   n|e|s|w[L|M|I|O][N][E], {\sl pinno, optlen})}
   {log}
-  {comprehensive logic pin; {\tt n|e|s|w}=direction,
-    {\tt L}=active low out, {\tt M}=active low in,
-    {\tt I}=inward arrow, {\tt O}=outward arrow,
-    {\tt N}=negated, {\tt E}=edge trigger}
+  {comprehensive logic pin;
+   {\sl label}= text (indicating logical pin function, usually),
+   {\sl Picname}= pic label for referring to the pin (line),
+   {\tt n|e|s|w}=orientation (north, south, east, west),
+   {\tt L}=active low out,
+   {\tt M}=active low in,
+   {\tt I}=inward arrow,
+   {\tt O}=outward arrow,
+   {\tt N}=negated,
+   {\tt E}=edge trigger}
 \macrodef{lg\_pintxt}{lg_pintxt}{}
   {log}
   {reduced-size text for logic pins}
@@ -1038,7 +1046,8 @@ n|e|s|w,{\sl length})}
    value2, $\ldots$})}
   {gen}
   {Repeat {\sl actions} with {\sl variable} set successively to
-   {\sl value1, value2, $\ldots$}, setting macro {\tt m4Lx} to 1, 2, $\ldots$}
+   {\sl value1, value2, $\ldots$}, setting macro {\tt m4Lx} to 1, 2, $\ldots$,
+   terminating if {\sl variable} is nul}
 \macrodef{lp\_xy}{lp_xy}{}
   {log}
   {coordinates used by {\tt lg\_pin}}
@@ -1085,9 +1094,11 @@ n|e|s|w,{\sl length})}
 \macrodef{memristor}{memristor}{({\sl linespec, wid, ht})}
   {cct}
   {memristor element\seesect{Twoterminal:}}
-\macrodef{microphone}{microphone}{( U|D|L|R|{\sl degrees, size})}
+\macrodef{microphone}{microphone}{( A|U|D|L|R|{\sl degrees, size})}
   {cct}
-  {microphone, {\sl In1} to {\sl In3} defined
+  {microphone; if arg1 = A: upright mic, otherwise arg1 sets direction
+   of standard microphone with
+   {\sl In1} to {\sl In3} defined
    \seesect{Composite:}}
 \macrodef{Min}{Min}{({\sl arg, arg, $\ldots$})}
   {gen}
@@ -1122,6 +1133,7 @@ n|e|s|w,{\sl length})}
       {\tt L:} G pin to channel (obsolete);
       {\tt [u][d]M:} G pin to channel; u: at drain end; d: at source end
       {\tt [u][d]M{\sl n}:} multiple gates G0 to G{\sl n}
+      {\tt Py:} parallel diode;
       {\tt Pz:} parallel zener diode;
       {\tt Q:} connect B pin to S pin;
       {\tt R:} thick channel;
@@ -1286,6 +1298,9 @@ nw,nn,ne,ns,pin lgth,style, other commands})}
 %\macrodef{par\_}{par_}{({\sl element},{\sl element},{\sl separation})}
 %  {cct}
 %  {two same-direction, same-length elements in parallel}
+\macrodef{proximity}{proximity}{(\sl linespec)}
+  {cct}
+  {proximity detector (= {\tt consource(,P)})}
 \macrodef{pc\_\_}{pc__}{}
   {gen}
   {absolute points}

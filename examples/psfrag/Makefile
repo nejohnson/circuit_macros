@@ -23,7 +23,8 @@ DOC = examplespsfrag
 FIGS = Adder.eps Alogix.eps ABlogix.eps Antennas.eps Audio.eps AmpTable.eps \
   AntiqueClock.eps \
   Bip.eps Btree.eps Byte.eps Buttons.eps \
-  CanLogic.eps CctTable.eps Conn.eps Counting.eps Crossbar.eps Crow.eps \
+  CanLogic.eps CctTable.eps Conn.eps Connectors.eps \
+  Counting.eps Crossbar.eps Crow.eps \
   Decoder.eps Demultiplexer.eps Dini.eps Diodes.eps Drive.eps \
   Contact.eps Contacts.eps \
   Csource.eps \

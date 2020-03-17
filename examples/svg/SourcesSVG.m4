@@ -15,7 +15,8 @@ define(`NL',`; move down $1; right_')
    {source(,X) ; move ; "`source(,X)'" ljust} NL
    {source(,F) ; move ; "`source(,F)'" ljust} NL
    {source(,G) ; move ; "`source(,G)'" ljust} NL
-   {source(,Q) ; move ; "`source(,Q)'" ljust}
+   {source(,Q) ; move ; "`source(,Q)'" ljust} NL(0.3)
+   {proximity ; move ;  "`proximity" ljust "= consource(,P)'" ljust}
 }
    move right_ 2.0
 {
@@ -27,8 +28,8 @@ define(`NL',`; move down $1; right_')
    {source(,S) ; move ; "`source(,S)'" ljust} NL
    {source(,T) ; move ; "`source(,T)'" ljust} NL
    {source(,L) ; move ; "`source(,L)'" ljust} NL
-   {source(,B) ; move ; "`source(,B)'" ljust} NL(moveht*0.8)
-   {nullator   ; move ; "`nullator'" ljust} NL(moveht*0.6)
+   {source(,B) ; move ; "`source(,B)'" ljust} NL
+   {nullator   ; move ; "`nullator'" ljust} NL(moveht*0.8)
    {norator    ; move ; "`norator'" ljust}
 }
    move right_ 2.0

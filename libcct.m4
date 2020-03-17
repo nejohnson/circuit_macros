@@ -1,7 +1,7 @@
 divert(-1)
   libcct.m4
 
-* Circuit_macros Version 9.2.3, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.2.4, copyright (c) 2020 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -1038,10 +1038,11 @@ define(`arrowline',`line ifelse(`$1',,`to rvec_(elen_,0)',`$1')
       chop lin_leng(last line)/2-arrowht/2
    [box invis ht_ arrowwid wid_ arrowht] at last line.c }')
 
-                          `ground( at position, T, N|F|S|L|P|E, D|U|L|R|degrees)
+                          `ground( at position, T, N|F|S|L|P[A]|E,
+                                     D|U|L|R|degrees)
                                  T=truncated stem; N=normal ground,
                                  F=frame, S=signal, L=low-noise, P=protective,
-                                 E=European;
+                                 E=European; PA=protective alternate
                                  down (default), up, left, right, angle (deg)'
 define(`ground',`box invis ht 0 wid 0 with .c ifelse(`$1',,`at Here',`$1')
   define(`m4v',`dimen_/6')define(`m4h',`dimen_/16')dnl
@@ -1068,6 +1069,12 @@ define(`ground',`box invis ht 0 wid 0 with .c ifelse(`$1',,`at Here',`$1')
       arc cw rad m4v*3/2 from rvec_(Rect_(m4v*3/2,-60)) \
         to rvec_(Rect_(m4v*3/2,60)) with .c at Here}
      ground(,T,,`$4')',
+  `$3',PA,
+    `{Grnd_T: line to rvec_(0,m4v*1.6) \
+       then to rvec_(5.5*m4h,0) \
+       then to rvec_(0,-m4v*1.6) \
+       then to Here}
+     ground(at rvec_(m4h,0),T,,`$4')',
   `$3',P,
     `{Grnd_C: circle rad m4v*3/2 at rvec_(m4h,0)}
      ground(,T,,`$4')',
@@ -2219,6 +2226,7 @@ define(`c_fet',`mosfet(`$1',`$2',`ZSDF'ifelse(`$3',P,d)T,,`$4')')
                                udM: G pin to channel center or
                                     u: pin at drain end, d: pin at source end
                                udMn: gates G0 to Gn as above
+                                Py: parallel diode
                                 Pz: parallel zener diode
                                  Q: connect B pin to S pin
                                  R: thick channel
@@ -2301,15 +2309,18 @@ define(`mosfet',
            Gl: line from tr_xy(2,(m4s+1)) \
           to tr_xy(-2,(m4s+1)) \
           then to G')')
-  sc_draw(`dna_',Pz,
+  sc_draw(`dna_',Py,`pushdef(`m4pdd_mosfet')')
+  sc_draw(`dna_',Pz,`pushdef(`m4pdd_mosfet',Z)')
+  ifdef(`m4pdd_mosfet',
    `define(`m4q',m4a)dnl
     Diode: diode(ifelse(m4q,d,to,from) tr_xy(-2,-2) \
-                 ifelse(m4q,d,from,to) tr_xy( 2,-2),Z)
+                 ifelse(m4q,d,from,to) tr_xy( 2,-2),m4pdd_mosfet)
     ifelse(m4q,d,rp_ang = rp_ang + pi_)
     line from tr_xy(-2,0) \
           to tr_xy(-2,-2) \
       then to tr_xy(2,-2) \
-      then to tr_xy(2,0)')
+      then to tr_xy(2,0)
+    popdef(`m4pdd_mosfet')')
   sc_draw(`dna_',Q,
    `Ql: line from tr_xy(0,0)+vec_(0,m4R`'linethick pt__) \
           to tr_xy(0,0) \
@@ -3141,7 +3152,8 @@ define(`gyrator',
         down Box.ht/4 then right N1b.x-N1a.x then up Box.ht/4
         arcd(Box+(0,Box.ht/4),(N1b.x-N1a.x)/3,90+90,90+270)
      `$5')') ')
-
+                                `proximity(linespec)'
+define(`proximity',`consource(`$1',P)')
                                 `nullator(linespec, wid, ht)'
 define(`nullator',`eleminit_(`$1')
    define(`m4wd',ifelse(`$2',,`dimen_/2',`($2)'))dnl
@@ -3275,16 +3287,37 @@ define(`bell',`[setdir_($1,R)
   In2: Here
   In3: rvec_(0,-m4h/4)
   `$3'; resetdir_ ]')
-                                `microphone(U|D|L|R|degrees, vert size)'
-define(`microphone',`[setdir_($1,R)
-  define(`m4h',`ifelse(`$2',,`dimen_/2',`($2)')')dnl
- {L1: line from rvec_(m4h,-m4h/2) \
-          to rvec_(m4h,m4h/2)}
- {Circle: circle diameter m4h at rvec_(m4h/2,0)}
-  In1: rvec_(m4h*(2-sqrt(3))/4,m4h/4)
-  In2: Here
-  In3: rvec_(m4h*(2-sqrt(3))/4,-m4h/4)
-  `$3'; resetdir_ ]')
+                                `microphone(A|U|D|L|R|degrees, vert size)
+                                  Arg1= A, upright mic
+                                  Thanks to Arnold Knott'
+define(`microphone',`ifinstr(`$1',A,
+ `[ define(`m4sfact',`(ifelse(`$2',,dimen_,(`$2'))*8/5)')
+  circlerad = m4sfact/1000
+  cspace = m4sfact/100
+  bwd = m4sfact/10
+  bht = m4sfact/4+bwd
+  Stand: line up m4sfact/5
+  { arc from Here+(-bwd,bwd) to Here+(bwd,bwd) with .c at Here+(0,bwd)
+    line up m4sfact/4-bwd from last arc.start
+    line up m4sfact/4-bwd from last arc.end }
+  Head: box rad bwd/2 ht bht wid bwd with .s at Here+(0,bwd/2)
+  Inner: box rad bwd/2 ht bht/2+bwd/2 wid bwd with .n at Head.n
+  move to Inner.s+(0,bwd/2)
+  for i=1 to 4 do {
+    for j=-1 to 1 do {
+      { circle at Here+(3*j*cspace,(abs(j)-3)*cspace) }
+      if j != 0 then {{ circle at Here+(j*3/2*cspace,0) }} }
+    move up 5*cspace } ]',
+ `[setdir_($1,R)
+   define(`m4h',`ifelse(`$2',,`dimen_/2',`($2)')')dnl
+  {L1: line from rvec_(m4h,-m4h/2) \
+           to rvec_(m4h,m4h/2)}
+  {Circle: circle diameter m4h at rvec_(m4h/2,0)}
+   In1: rvec_(m4h*(2-sqrt(3))/4,m4h/4)
+   In2: Here
+   In3: rvec_(m4h*(2-sqrt(3))/4,-m4h/4)
+   `$3'; resetdir_ ]')')
+
                                 `buzzer(U|D|L|R|degrees, vert size,[C])'
 define(`buzzer',`[setdir_($1,R)
  ifelse(`$3',,

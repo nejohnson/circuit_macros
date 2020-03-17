@@ -19,27 +19,23 @@ P1: [
    arrow from G.w to C1.G.e
    arrow from G.e to C2.G.w
    `"\tt (,AF)"' at last [].s below
-  C03: pconnex(,AC) with .w at C2.e+(0.2,0)
+  C03: pconnex(,AC) with .w at C2.e+(0.25,0)
    `"\tt (,AC)"' at last [].s below
   C3: pconnex(,ACF) with .w at last [].e+(0.2,0)
    `"\tt (,ACF)"' at last [].s below
 
-  C5: pconnex(U,D) with .w at last [].e+(0.2,0)
+  C5: pconnex(U,D) with .w at last [].e+(0.25,0)
    `"\tt (U,D)"' at last [].s below
-  C6: pconnex(U,DF) with .w at last [].e+(0.2,0)
+  C6: pconnex(U,DF) with .w at last [].e+(0.25,0)
    `"\tt (U,DF)"' at last [].s below
-  C7: pconnex(U,J) with .w at last [].e+(0.2,0)
+  C7: pconnex(U,J) with .w at last [].e+(0.25,0)
    `"\tt (U,J)"' at last [].s below
-  C8: pconnex(U,JF) with .w at last [].e+(0.2,0)
+  C8: pconnex(U,JF) with .w at last [].e+(0.25,0)
    `"\tt (U,JF)"' at last [].s below
   ]
 
 P2: [ 
-  C4: pconnex(,P)
-   `"\tt (,P)"' at last [].s below
-  C11: pconnex(,PF) with .w at last [].e+(0.2,0)
-   `"\tt (,PF)"' at (C11,last "") below
-  C9: pconnex(,G) with .w at last [].e+(0.2,0)
+  C9: pconnex(,G) #with .w at last [].e+(0.2,0)
    `"\tt (,G)"' at last [].s below
   C91: pconnex(,GF) with .w at last [].e+(0.2,0)
    `"\tt (,GF)"' at last [].s below
@@ -47,6 +43,15 @@ P2: [
    `"\tt (L,GF)"' at last [].s below
   C10: pconnex(,GC) with .w at last [].e + (0.2,0)
    `"\tt (,GC)"' ht 11pt__ at last [].s below
-] with .nw at P1.C1.sw + (0,-0.25)
+  C10: pconnex(,GCF) with .w at last [].e + (0.2,0)
+   `"\tt (,GCF)"' ht 11pt__ at last [].s below
+] with .nw at P1.C1.sw + (0,-0.35)
+
+P3: [ 
+  C4: pconnex(,P)
+   `"\tt (,P)"' at last [].s below
+  C11: pconnex(,PF) with .w at last [].e+(0.2,0)
+   `"\tt (,PF)"' at (C11,last "") below
+] with .nw at P2.C9.sw + (0,-0.35)
 
 .PE

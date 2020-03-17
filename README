@@ -1,5 +1,5 @@
 
-* Circuit_macros Version 9.2.3, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.2.4, copyright (c) 2020 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -144,10 +144,6 @@ SOURCES AND MANUALS:
   (Do not read this manual first). Autoconf uses quote characters [ and ]
   instead of the default ` and ' which work well with the pic language.
 
-  A video "Drawing Circuit Diagrams with Circuits Macros" by James Green
-  showing how to use Circuit_macros with his setup is at 
-  https://www.youtube.com/watch?time_continue=53&v=pFRIBvUJHS4
-
   Gpic is part of the GNU groff distribution, for which the source
   and documentation is available from http://ftp.gnu.org/gnu/groff/
   but there are mirror sites as well. The original AT&T pic manual
@@ -191,26 +187,32 @@ EXAMPLES
 INTEGRATION WITH OTHER TOOLS:
   Installation and usage of the macros have evolved smewhat since the
   beginning, so archived instructions on the net may be slightly more
-  complicated than currently necessary.  However, a number of people
-  have developed tools that simplify workflow for their circumstances,
-  of which the details are beyond the scope of this document. The
-  following are representative but keep in mind that systems and
+  complicated than currently necessary. Because I was producing books,
+  I simply added commands to the appropriate Makefiles. However, others
+  have developed tools that simplify workflow for their circumstances.
+  The following are representative but keep in mind that systems and
   installations evolve ovr time:
 
-  A Python-based GUI called PyCirkuit is at
-  https://pypi.org/project/pycirkuit/ and
-  https://github.com/orestesmas/pycirkuit.
-  For an introduction, look at the FOSDEM video by Orestes Mas:
+  A Python-based GUI called PyCirkuit is
+  at https://pypi.org/project/pycirkuit/ and
+  https://github.com/orestesmas/pycirkuit.  For an
+  introduction, look at the FOSDEM video by Orestes Mas:
   https://ftp.osuosl.org/pub/fosdem/2020/H.2215/pycirkuit.webm
+
+  A python build-automation tool, m4cm, by Peter Jan Randewijk is at
+  https://m4cmpy.wordpress.com/
+  with very clear instructions about getting started with Circuit_macros at
+  https://m4cmpy.wordpress.com/2020/02/23/getting-started-with-m4-circuit-macros/
 
   Fabrice Salvaire has a blog and a useful bash script at
   https://www.fabrice-salvaire.fr/en/blog/electronic-circuit-diagrams/
 
-  A python build-automation tool, m4cm, by Peter Jan Randewijk is at
-  https://m4cmpy.wordpress.com/
-
   A set of examples and hints intended for his colleagues has been
   produced by Alan Robert Clark at http://ytdp.ee.wits.ac.za/cct.html
+
+  A video "Drawing Circuit Diagrams with Circuits Macros" by James Green
+  showing how to use Circuit_macros with his setup is at 
+  https://www.youtube.com/watch?time_continue=53&v=pFRIBvUJHS4
 
   A KDE interface created by Matteo Agostinelli can be found
   at http://wwwu.uni-klu.ac.at/magostin/cirkuit.html.  A git

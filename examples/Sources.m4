@@ -21,7 +21,8 @@ define(`NL',`; move down $1; right_')
    {source(,X) ; move ; "`source(,X)'" ljust} NL
    {source(,F) ; move ; "`source(,F)'" ljust} NL
    {source(,G) ; move ; "`source(,G)'" ljust} NL
-   {source(,Q) ; move ; "`source(,Q)'" ljust}
+   {source(,Q) ; move ; "`source(,Q)'" ljust} NL(0.3)
+   {proximity ; move ;  "`\shortstack[l]{proximity\\ = consource(,P)}'" ljust}
 }
    move right_ 2.0
 {
@@ -34,8 +35,8 @@ define(`NL',`; move down $1; right_')
    {source(,SCr) ; move ; "`source(,SCr)'" ljust} NL
    {source(,T) ; move ; "`source(,T)'" ljust} NL
    {source(,L) ; move ; "`source(,L)'" ljust} NL
-   {source(,B) ; move ; "`source(,B)'" ljust} NL(moveht*0.8)
-   {nullator   ; move ; "`nullator'" ljust} NL(moveht*0.6)
+   {source(,B) ; move ; "`source(,B)'" ljust} NL
+   {nullator   ; move ; "`nullator'" ljust} NL(moveht*0.8)
    {norator    ; move ; "`norator'" ljust}
 }
    move right_ 2.0
@@ -49,7 +50,7 @@ define(`NL',`; move down $1; right_')
    {source(,SE) ; move ; "`source(,SE)'" ljust} NL
    {consource(,V) ; move ;  "`consource(,V)'" ljust} NL(0.32)
    {consource(,v) ; move ;  "`consource(,v)'" ljust} NL(0.3)
-   {battery       ; move ;  "`battery'" ljust}       NL
+   {battery       ; move ;  "`battery'" ljust}       NL(0.3)
    {battery(,3,R) ; move ;  "`battery(,3,R)'" ljust}
 
 iflatex(`ifpsfrag(,`latexcommand(})')')

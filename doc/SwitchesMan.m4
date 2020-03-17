@@ -2,10 +2,12 @@
 # Switches.m4
 cct_init
 
+define(`Below',`at last [].s+(0,-10bp__)')
+
 movewid = 0.25
 # Row 1
   right_; {
-    lswitch; {S:"\tt ls{}witch" at last [].s+(0,-10bp__)}
+    lswitch; {S:"\tt ls{}witch" Below}
     move right_
     lswitch(,,O); {"\tt (,,O)" at (last [],S)}
     move right_
@@ -19,7 +21,7 @@ movewid = 0.25
     }
 # Row 2
   move down; right_; {
-    lswitch(,,K); {S:"\tt (,,K)" at last [].s+(0,-10bp__)}
+    lswitch(,,K); {S:"\tt (,,K)" Below}
     move right_
     lswitch(,,KD); {"\tt (,,KD)" at (last [],S)}
     move right_
@@ -33,7 +35,7 @@ movewid = 0.25
     }
 # Row 3
   move down; right_; {
-    D: dswitch(,,); {S: "\tt ds{}witch(,{},)" at last [].s+(0,-10bp__)}
+    D: dswitch(,,); {S: "\tt ds{}witch(,{},)" Below}
     thinlines_
     { spline <- from 0.25 along_(D) up 0.1 then up 0.05 left 0.1
       {"\tt W" rjust}
@@ -59,7 +61,7 @@ movewid = 0.25
     }
 # Row 4
   move down; right_; {
-    dswitch(,,WBKCo); {S: "\tt (,,WBKCo)" at last [].s+(0,-10bp__)}
+    dswitch(,,WBKCo); {S: "\tt (,,WBKCo)" Below}
     move right_
     dswitch(,,WBCb); {"\tt (,,WBCb)" at (last [],S)}
     move right_
@@ -73,7 +75,7 @@ movewid = 0.25
     }
 # Row 5
   move down moveht*5/4; right_; {
-    dswitch(,,WBTh); {S: "\tt (,,WBTh)" at last [].s+(0,-10bp__)}
+    dswitch(,,WBTh); {S: "\tt (,,WBTh)" Below}
     move right_
     dswitch(,,WBKC); {"\tt (,,WBKC)" at (last [],S)}
     move right_
@@ -87,7 +89,7 @@ movewid = 0.25
     }
 # Row 6
   move down moveht*5/4; right_; {
-    dswitch(,,WBCY); {S: "\tt (,,WBCY)" at last [].s+(0,-10bp__)}
+    dswitch(,,WBCY); {S: "\tt (,,WBCY)" Below}
     move right_
     dswitch(,,WBCZ); {"\tt (,,WBCZ)" at (last [],S)}
     move right_
@@ -100,8 +102,21 @@ movewid = 0.25
     dswitch(,,WBRHH); {"\tt (,,WBRHH)" at (last [],S)}
     }
 # Row 7
+  move down moveht; right_; {
+    move down_ 2bp__; right_
+    dswitch(,,WBPr); {S: "\tt (,,WBPr)" Below}
+    move right_
+    dswitch(,,WBPrT); {S: "\tt (,,WBPrT)" Below}
+#   move right_
+#   Proxim; {S: "\tt Pro{}xim" Below}
+#   move right_
+#   Magn; {S: "\tt Mag{}n" Below}
+    move down_ 6bp__ then right_
+    dswitch(,,WBPrM); {S: "\tt (,,WBPrM)" Below}
+    }
+# Row 8
   move down; right_; {
-    dswitch(,,WBMMR); {S: "\tt (,,WBMMR)" at last [].s+(0,-10bp__)}
+    dswitch(,,WBMMR); {S: "\tt (,,WBMMR)" Below}
     move right_
     dswitch(,,WBMM); {"\tt (,,WBMM)" at (last [],S)}
     move right_
@@ -113,5 +128,4 @@ movewid = 0.25
     move right_
     dswitch(,,WBoKEL); {"\tt (,,WBoKEL)" at (last [],S)}
     }
-
 .PE

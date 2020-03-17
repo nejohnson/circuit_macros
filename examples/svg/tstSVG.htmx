@@ -84,6 +84,13 @@ more basic.
         subscript
     <li>m4tt svg_sup(</g>text, size percent, y displ, x displ`'m4tt)</g>:
         superscript
+    <li>m4tt svg_rot(</g>degrees, "text" [at position]`'m4tt)</g>:
+        Rotate text degrees (default 90) ccw.
+        Requires m4tt`'svg_rot_init(</g>filename`'m4tt)</g> and the source
+        must be processed twice.
+    <li>m4tt svg_rot_init(</g>filename`'m4tt)</g>:
+        filename is the basename of the output of
+        m4tt`'dpic -v filename.pic > filename.svg`'m4tt
     <li>m4tt svg_symbol(</g>text`'m4tt)</g>: allow quoted pound sign in text,
           e.g., m4tt`'svg_symbol(10&&#96;&#35;&#39;176;)</g> produces 10&#176;
     <li>m4tt svgLink(</g>URL, drawing object, m4tt[B])</g>:
@@ -191,6 +198,8 @@ more basic.
  <td align="left"> |changecom(,)&`#'8201;changecom(`#')|
 <td width="7%"> m4tt svg_backsl</g>
  <td align="left"> changecom(,)&`#'92;changecom(`#')
+<td width="7%"> m4tt svg_pound</g>
+ <td align="left"> changecom(,)&`#'35;changecom(`#')
 </table>
   </ul>
   <li> Inkscape: It may be efficient to define elements by macro and to

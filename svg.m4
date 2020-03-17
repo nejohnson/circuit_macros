@@ -1,7 +1,7 @@
 divert(-1)
    svg.m4                       Initialization for SVG output.
 
-* Circuit_macros Version 9.2.3, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.2.4, copyright (c) 2020 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -136,6 +136,7 @@ define(`svg_ensp',`svg_symbol(&`#'8194;)')
 define(`svg_emsp',`svg_symbol(&`#'8195;)')
 define(`svg_thinsp',`svg_symbol(&`#'8201;)')
 define(`svg_backsl',`svg_symbol(&`#'92;)')
+define(`svg_pound',`svg_symbol(&`#'35;)')
 ')
 
 define(`svgcolor',`sprintf("rgb(%g,%g,%g)",\
@@ -156,35 +157,41 @@ define(`svgLinkString',`"<a xlink:href=\"`$1'\"dnl
  `$2' dnl
   </a>"')
 
-#                           svgrot_init(filename)
+#                           svg_rot_init(filename)
 #                           filename is the basename of the output
 #                           produced by dpic -v filename.pic > filename.svg
-define(`svgrot_init',`NeedDpicTools
+define(`svg_rot_init',`
+`# svg_rot'_init begin
+ NeedDpicTools
  define(`_file_',ifelse(`$1',,patsubst(__file__,.m4),`$1'))
  syscmd(touch _file_.svg _file_.cor; cp _file_.svg _file_.tmp)
- sh "grep \"^ x=.*\/text>\" _file_.tmp | sed -e dnl
-   \"s/x=\\"\([0-9.]*\)\\" y=\\"\([0-9.]*\)\\".*/\1 \2/\" > _file_.cor" 
- svgrot_k = 0; svg_rotz = 0
- define svg_rotcoords { svgrot_k += 1
-  if "$`'1" != "" then { x[svgrot_k] = $`'1; y[svgrot_k] = $`'2; svg_rotz = 1 }
+ sh "awk -e \"/transform=\\"rotate/{r=1};/x=\".*y=\"/{if(r==1){print;r=0}}\" dnl
+  _file_.tmp dnl
+  | sed -e \"s/x=\\"\([0-9.]*\)\\" y=\\"\([0-9.]*\)\\".*/\1 \2/\" dnl
+  > _file_.cor" 
+ svgrot_k = 0
+ define svg_rotcoords { if "$`'1" != "" then { svgrot_k += 1
+   svg_rx[svgrot_k] = $`'1; svg_ry[svgrot_k] = $`'2 }
   }
  copythru(svg_rotcoords, _file_.cor)
  sh "rm -f _file_.tmp _file_.cor"
- svg_rotk = 0
+ svgrot_i = 0
 
  ifdef(`svg_rot_',,`
-#                          `svg_rot(deg clockwise rotation,text or object) 
-#                           Requires svgrot_init(filename)
-#                           Rotation of svg text is a can of worms because
-#                           the final coordinates of the text are required;
-#                           this forward reference has to be extracted from
-#                           the output file and the source processed twice.'
- define svg_rot { if svg_rotz then { svg_rotk += 1; command \
-   sprintf("<g transform=\"rotate(%g %g %g)\">",$`'1,x[svg_rotk],y[svg_rotk]) }\
-   else { command sprintf("<g transform=\"rotate(%g)\">",$`'1) }
+#                          `svg_rot(degrees,"text" [at position]) 
+#                           Rotate text degrees ccw
+#                           Requires svg_rot_init(filename)
+#                           and the source must be processed twice.'
+ define svg_rot {
+  if "$`'1" != "" then { svg_rang = -($`'1) } else { svg_rang = -90 }
+  if svgrot_k != 0 then { svgrot_i +=1
+    command sprintf("<g transform=\"rotate(%g %g %g)\">",svg_rang,\
+      svg_rx[svgrot_i],svg_ry[svgrot_i]) }\
+  else { command sprintf("<g transform=\"rotate(%g)\">",svg_rang) }
 $`'2
  command "</g>" }
  define(`svg_rot_') ')
+`# svg_rot'_init end
  ')
 
 # ---------------------------------------------------------------------------#
