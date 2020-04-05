@@ -5,7 +5,11 @@ log_init(svg_font(sans-serif,10bp__))
   Header
   {"svg_it(P1)" wid 15bp__ at last [].P1 rjust
   `"Header"' wid 45bp__ at last [].s+(0,-10pt__)
-   "svg_it(P2)" at last [].P2 rjust}
+   "svg_it(P2)" at last [].P2 rjust
+   thinlines_
+   arrow <- from last [].Block.ne-(0,0.1) up 0.15 right 0.15
+   "svg_it(Block)" ljust
+   thicklines_ }
 
   Header(2,3,8mm__,10mm__) with .nw at last [].ne+(0.75,-0.05)
   {"svg_it(P1)" at last [].P1 rjust

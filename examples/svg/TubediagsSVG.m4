@@ -1,7 +1,7 @@
 .PS
 # TubediagsSVG.m4
 
-cct_init(svg_font(sans-serif,11bp__,2bp__))
+cct_init(svg_font(sans-serif,10bp__,2bp__))
 include(../tubedefs.m4)
 
 # Some base diagrams

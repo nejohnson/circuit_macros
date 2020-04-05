@@ -21,8 +21,8 @@ define(`customFF',`FlipFlopX(wid 10*L_unit ht FF_ht*L_unit,,
     line from T to (T,F0.W3) then to F0.W3.end
 
   NCLR: NOT_gate(right T.x-Serial.x from (Serial,F0.S1.end),N)
-    "CLEAR" at NCLR.start rjust 
-    line left textht*5 from last ""+(-textoffset,0.8*textht)
+    "CLEAR" wid 33bp__ at NCLR.start rjust 
+    line left last "".wid with .c at last "".n+(0,1.5bp__)
 
   CLK: NOT_gate(right T.x-Serial.x from NCLR.start+(0,-BUF_ht*3/2*L_unit))
     "CLOCK" at CLK.start rjust

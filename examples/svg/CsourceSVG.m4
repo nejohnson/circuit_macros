@@ -4,7 +4,7 @@ cct_init(svg_font(sans-serif,11bp__,2bp__))
 
 # The default line separation is a bit small if the top line contains
 # subscripts, so we space stacked lines explicitly:
-define(`stbelow',`at last ""-(0,textht*1.3)')
+define(`stbelow',`at last ""-(0,textht*1.5)')
 
 define(`loffset',`+(textoffset,0)')
 define(`roffset',`-(textoffset,0)')

@@ -1,7 +1,7 @@
 .PS
 # lcctSVG.m4
 maxpswid = 10
-log_init(svg_font(sans-serif,11bp__,1bp__))
+log_init(svg_font(sans-serif,11bp__,2bp__))
 include(icsSVG.m4)
 
   textht = textht * 0.9

@@ -1,7 +1,7 @@
 divert(-1)
    svg.m4                       Initialization for SVG output.
 
-* Circuit_macros Version 9.2.4, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.2.5, copyright (c) 2020 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -41,24 +41,58 @@ define(`svg_gt',`$1')
 ',
 `define(`svg_tspan',`patsubst(<tspan `$1'
 >`$2'</tspan>,",\\")')
-define(`svg_font',`
+divert(-1)
+                           `svg_font(fontname,nominal ht:dptextratio,textoffset)
+                         or svg_font(fontname,nominal ht:dptextratio,textoffset,
+                            text)
+                            Note: nominal ht = text height in drawing units,
+                              e.g. 12bp__ for 12pt text
+                              actual height = nominal ht * dptextratio '
+define(`svg_font',`ifinstr(`$2',:,
+   `stacksplit_(`m4svgf',`$2',:)
+    ifelse(m4svgf,,,dptextratio = m4svgf; )popdef(`m4svgf')dnl
+    ifelse(m4svgf,,,`textht=(m4svgf)*dptextratio; ')undefine(`m4svgf')',
+   `dptextratio=svgfontratio(`$1'); dnl
+    ifelse(`$2',,,textht=(`$2')*dptextratio; )')dnl
+  ifelse(`$3',,,`textoffset=`$3'; ')
 command "<g patsubst(ifelse(`$1',,,
 index(`$1',font),0,`$1',
 index(`$1',style),0,`$1',
 style="font-family:`$1'")
 ,",\\")>"
-  ifelse(`$2',,,`textht=(`$2')*dptextratio; ')dnl
-  ifelse(`$3',,,`textoffset=`$3'; ')dnl
   `$4'
   ifelse(`$4',,,`command "</g>"')')
+
 `e.g. svg_font(Times) 
+      svg_font(Times,12bp__:0.66) 
       svg_font(Times,11bp__,1bp__,"text" at A) 
       svg_font(font-family="Times")
       svg_font(font-family="Times" font-style="italic")
       svg_font(style="font-family:Times; font-style:italic")
+
 Some fairly safe choices: Arial, Helvetica, Times, Courier, Verdana, Georgia,
   Palatino, Garamond, Bookman, Cursive, Trebuchet MS, Arial Black, Impact.
 '
+                          `svgfontratio(fontname)
+                           reasonable dptextratio values for common fonts'
+define(`svgfontratio',`ifinstr(
+`$1',Times,0.66,
+`$1',sans-serif,0.71,
+`$1',Arial,0.71,
+`$1',Helvetica,0.71,
+`$1',Courier,0.57,
+`$1',Cursive,0.7,
+`$1',Verdana,0.72,
+`$1',Georgia,0.70,
+`$1',Palatino,0.66,
+`$1',Garamond,0.62,
+`$1',Bookman,0.66,
+`$1',Comic Sans MS,0.75,
+`$1',Trebuchet MS,0.71,
+`$1',Arial Black,0.71,
+`$1',Impact,0.79,
+dptextratio)')
+
 `see http://www.ascii.cl/htmlcodes.htm
  and http://webdesign.about.com/od/localization/l/blhtmlcodes-gr.htm'
 define(`svg_symbol',`changecom(,)`$1'changecom(`#',)')

@@ -831,9 +831,13 @@ B|CR|D|G|L|LE[R]|P[R]|S|Sh|T|V|v|w|Z|chars,%
 \macrodef{H\_ht}{H_ht}{}
   {log}
   {hysteresis symbol dimension in {\tt L\_unit}s}
-\macrodef{Header}{Header}{(1|2,{\sl rows,wid,ht,type})}
+\macrodef{Header}{Header}{(1|2,{\sl rows,wid,ht,box attributes})}
   {log}
-  {Header block with 1 or 2 columns and square Pin 1 
+  {Header block with 1 or 2 columns and square Pin 1:
+   arg1 = number of columns;
+   arg2 = pins per column;
+   arg3,4 = custom wid, ht;
+   arg5 = e.g., {\tt fill\_(0.9)}
     \seesect{Composite:}}
 \macrodef{HeaderPin}{HeaderPin}{({\sl location, type, Picname},%
 n|e|s|w,{\sl length})}
@@ -1682,15 +1686,22 @@ nw,nn,ne,ns,pin lgth,style, other commands})}
    e.g., to draw a dashed sine curve, amplitude {\sl a}, of {\sl n} cycles
    of length {\sl x} from {\sl A},
    {\tt sinusoid(a,twopi\_*n/x,-pi\_/2,0,x,dashed) with .Start at A}}
-\macrodef{source}{source}{(\linespec,V|v|I|i|AC|B|F|G|H|Q|L|N|P|S|T|X|U|{\sl
-   other},{\sl diameter},R)}
+\macrodef{source}{source}{(\linespec,
+   V|v|I|i|AC|B|F|G|H|J|Q|L|N|P|S[C[r]]|E[r]]|T|X|U|{\sl other},
+   {\sl diameter},R)}
   {cct}
-  {source, blank or voltage (2 types), current (2 types), AC,
-   or type F, G, Q, B, L, N, X or labelled, 
-   H = step (Heaviside),
-   P = pulse, U = square, R = ramp,
-   S = sinusoid, T = triangle; other = custom interior label or waveform,
-   R = reversed polarity \seesect{Twoterminal:}}
+  {source, blank or:
+                     V = voltage source; v = alternate voltage source;
+                     I = current source; i = alternate current source;
+                     AC = AC source; B = bulb; F = fluorescent; G =
+                     generator; H = step function; L = lamp;
+                     N = neon; P = pulse; Q = charge; R = ramp; r = right
+                     orientation; S = sinusoid; SC = quarter arc; SE =
+                     arc; T = triangle; U = square-wave; X = interior X;
+                     other = custom interior label or waveform;
+                     arg 4: R = reversed polarity;
+                     arg 5 modifies the circle with e.g., color or fill
+   \seesect{Twoterminal:}}
 \macrodef{sourcerad\_}{sourcerad_}{}
   {cct}
   {default source radius}
@@ -1904,11 +1915,14 @@ nw,nn,ne,ns,pin lgth,style, other commands})}
   {gen}
   {set current direction up \seesect{Placing:}}
 \macrodef{variable}{variable}{(`{\sl element}',
-  {\tt [A|P|L|[u]N][C|S]},{\sl angle},{\sl length})}
+  {\tt [A|P|L|[u]N|[u]NN][C|S]},{\sl angle},{\sl length})}
   {cct}
   {overlaid arrow or line to indicate variable 2-terminal element:
     {\tt A}=arrow, {\tt P}=preset,
-    {\tt L}=linear, {\tt N}=nonlinear, {\tt C}=continuous, {\tt S}=setpwise
+    {\tt L}=linear,
+    {\tt N}= symmetric nonlinear,
+    {\tt C}=continuous, {\tt S}=setpwise; {\tt u} changes the
+    nonlinearity direction
    \seesect{Twoterminal:}}
 \macrodef{Vcoords\_}{Vcoords_}{({\sl position})}
   {gen}

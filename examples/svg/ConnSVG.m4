@@ -1,6 +1,6 @@
 .PS
 # `ConnSVG.m4'
-cct_init(svg_font(sans-serif,11.5bp__))
+cct_init(svg_font(sans-serif,10.5bp__))
 
 T:[
  S1: tstrip(U)

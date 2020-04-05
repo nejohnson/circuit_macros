@@ -1,7 +1,7 @@
 divert(-1)
   libcct.m4
 
-* Circuit_macros Version 9.2.4, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.2.5, copyright (c) 2020 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -551,15 +551,15 @@ define(`xtal',`eleminit_(`$1')
                   `source( linespec,
                      V|v|I|i|AC|B|F|G|H|Q|L|N|P|R|S[C[r]|E[r]]]|T|X|U|other,
                      diameter, R, fill)
-                     V = voltage source; v=alternate voltage source;
+                     V = voltage source; v = alternate voltage source;
                      I = current source; i = alternate current source;
-                     AC = AC source, B = bulb, F = fluorescent, G = generator,
-                     Q = charge, L = lamp, N = neon, P = pulse, R = ramp,
-                     SC = quarter arc, SE = arc; r = right orientation,
-                     S = sinusoid,
-                     T = triangle, X = interior X, U = square-wave,
-                     other = custom interior label or waveform,
-                     R = reversed polarity
+                     AC = AC source; B = bulb; F = fluorescent; G =
+                     generator; H = step function; L = lamp;
+                     N = neon; P = pulse; Q = charge; R = ramp; r = right
+                     orientation; S = sinusoid; SC = quarter arc; SE =
+                     arc; T = triangle; U = square-wave; X = interior X;
+                     other = custom interior label or waveform;
+                     arg 4: R = reversed polarity; 
                      arg 5 modifies the circle with e.g., color or fill'
 define(`source',`ifelse(`$4',R,
  `reversed(`source',`$1',`$2',`$3',,shift(shift(shift(shift($@)))))',
@@ -2576,8 +2576,10 @@ define(`resized',`define(`m4resiztmp',dimen_)define(`dimen_',(dimen_)*(`$1'))dnl
 
                                 `variable(`element', type, angle, length)
                                  overlaid arrow or line on two-terminal element
-                                 to show variablility: type = [A|P|L|[u]N][C|S]
+                                 to show variablility:
+                                 type = [A|P|L|[u]N|[u]NN][C|S]
                                  A=arrow, P=preset, L=linear, N=nonlinear,
+                                 NN=symmetric nonlinear, u changes direction,
                                  C=continuous, S=setpwise'
 define(`variable',`$1
  {[ define(`dna_',`ifelse($2,,A,$2)') ang = ifelse(`$3',,45,`$3')
@@ -2585,6 +2587,11 @@ define(`variable',`$1
    sc_draw(`dna_',P,`Line: line to M4_T
      [line to (Rect_(dimen_/6,ang-90))] at Line.end')
    sc_draw(`dna_',L,`Line: line to M4_T')
+   sc_draw(`dna_',NN,`Line: ifelse(m4a,u,
+    `line from Here-(dimen_/6,0) to Here \
+       then to M4_T then to M4_T+(dimen_/6,0)',
+    `line from Here-(0,dimen_/6) to Here \
+       then to M4_T then to M4_T+(0,dimen_/6)') ')
    sc_draw(`dna_',N,`Line: line to M4_T
      ifelse(m4a,u,`line up dimen_/6 from Line.end',
                   `line left dimen_/6 from Line.start')')
@@ -3062,7 +3069,7 @@ define(`m4pcrpin',`[ifinstr(`$2',F,`circle diam `$1'',
                           `Header(1|2,rows,wid,ht,type)
                             arg1: number of columns
                             arg2: pins per column
-                            arg3,4: custom sizes
+                            arg3,4: custom wid, ht
                             arg5: eg fill_(0.9)'
 define(`Header',
 `[define(`m4Hm',`ifelse(`$2',,2,`$2')')define(`m4Hn',`ifelse(`$1',,1,`$1')')dnl

@@ -3,11 +3,11 @@
 cct_init
 
 define(`elen_',dimen_); down_
-[ { variable(`capacitor') }; move right
-  { variable(`resistor',uN) }; move right
-  { variable(`capacitor(,C)') }; move right
-  { variable(`inductor') }; move right
-  { variable(`inductor(,W)') }
+[ { variable(`resistor',A) }; {"A" at last line.end below}; move right
+  { variable(`resistor',N) }; {"N" at last line.end below}; move right
+  { variable(`resistor',uN) }; {"uN" at last line.end below}; move right
+  { variable(`resistor',NN) }; {"uN" at last line.end below}; move right
+  { variable(`resistor',uNN) }; {"uNN" at last line.end below}; #; move right
   ]
 [
   skp = 0.4

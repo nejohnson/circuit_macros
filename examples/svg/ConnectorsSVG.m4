@@ -3,7 +3,8 @@
 log_init
 include(icsSVG.m4)
 
-svg_font(sans-serif,9.5bp__,2bp__)
+svg_font(sans-serif,8.5bp__)
+#vg_rot_init(test)
 svg_rot_init(ConnectorsSVG)
 
 # ArduinoUno

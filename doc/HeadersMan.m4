@@ -5,7 +5,11 @@ log_init
   Header
   {"\sl P1" at last [].P1 rjust
   `"\tt Header"' at last [].s+(0,-10pt__)
-   "\sl P2" at last [].P2 rjust}
+   "\sl P2" at last [].P2 rjust
+   thinlines_
+   arrow <- from last [].Block.ne-(0,0.1) up 0.15 right 0.15
+   "\sl Block" ljust
+   thicklines_ }
 
   Header(2,3,8mm__,10mm__) with .nw at last [].ne+(0.75,-0.05)
   {"\sl P1" at last [].P1 rjust

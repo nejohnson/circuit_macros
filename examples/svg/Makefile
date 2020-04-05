@@ -1,14 +1,16 @@
 LIBDIR = $$HOME/lib
 M4LIBS = svg.m4 SVGconfig.m4
+M4LIBS = svg.m4
 
 # To process a single file, copy it to test.m4 and type "make tst"
 # to produce tstSVG.html
 
 DPIC = dpic
 #DPIC = $$HOME/dpic/bu*/p2c/ftp/dpic
-#DPIC = $$HOME/dpic/bu*/test/dpic
-#DPIC = $$HOME/dpic/dev/p2c/ftp/dpic
+#DPIC = ../../../dpic/bu*/test/dpic
+#DPIC = ../../../dpic/build/p2c/ftp/dpic
 #DPIC = ../../../dpic/bison/dpic
+#DPIC = ../../../dpic/bdev/dpic
 
 .SUFFIXES: .pic .svg .m4
 .pic.svg:

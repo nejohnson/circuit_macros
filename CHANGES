@@ -1,9 +1,10 @@
 CHANGES
 
 Version 9.2.x: New macro ACsymbol, Proxim, Magn, options for mosfet, ground,
-  microphone, consource.  Removed compression of the manual to restore
-  broken internal links. Bugfix for the source macro. Tweaked examples.
-  Added a discussion of integrated circuits and connectors.
+  microphone, consource.  Bugfix for the source macro.  Tweaked examples,
+  macro svg_font.  Added a short discussion of integrated circuits
+  and connectors.  Removed compression of the manual to restore broken
+  internal links.
 Version 9.2: New options for macros contact, dswitch, FlipFlop,
   FlipFlopX. New macros pvcell, contacts, relaycoil. Modified cbreaker
   and relay.  New file Licence.txt. Change from siunits to siunitx.sty.

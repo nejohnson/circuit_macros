@@ -966,17 +966,17 @@ at 45 degrees, for example:
 
 \FR{Variable} shows some two-terminal elements with
 arrows or lines overlaid to indicate variability using the macro
-
+\par
 {\tt variable(`}{\sl element}{\tt',{\sl type},{\sl angle},{\sl length})},
 
 \noindent
-where {\sl type} is one of {\tt A, P, L, N,} with {\tt C} or {\tt S}
+where {\sl type} is one of {\tt A, P, L, N, NN} with {\tt C} or {\tt S}
 optionally appended to indicate continuous or stepwise variation.
 Alternatively, this macro
 can be invoked similarly to the label macros in
 \SR{Labels:} by specifying an empty first argument;
 thus, the following line draws the resistor in \FR{Variable}:
-
+\par
    {\tt resistor(down\_ dimen\_); variable(,uN)}
 
 \begin{figure}[h!t]
@@ -984,10 +984,10 @@ thus, the following line draws the resistor in \FR{Variable}:
    \input VariableMan
    \caption{Illustrating
 {\tt variable(`{\sl element}',%
-[A|P|L|[u]N][C|S],{\sl angle},{\sl length})}.
-   For example,\break {\tt variable(`capacitor(down\_ dimen\_)')} draws
-   the leftmost capacitor shown above, and {\tt variable(`resistor(down\_
-   dimen\_)',uN)} draws the resistor.  The default angle is
+[A|P|L|[u]N]|[u]NN]][C|S],{\sl angle},{\sl length})}.
+   For example,\break {\tt variable(`resistor(down\_ dimen\_)',A)} draws
+   the leftmost resistor shown above, and {\tt variable(`resistor(down\_
+   dimen\_)',uN)} draws the third resistor.  The default angle is
    45${}^{\circ}$, regardless of the direction of the element.  The array
    on the right shows the effect of the second argument.}
    \label{Variable}

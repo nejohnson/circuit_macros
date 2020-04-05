@@ -1,7 +1,7 @@
 divert(-1)
    liblog.m4                    Logic gates
 
-* Circuit_macros Version 9.2.4, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.2.5, copyright (c) 2020 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -740,16 +740,6 @@ define(`m4ifboolvar_',
                               Empty a stack while nonblank, executing arg2
 define(`m4stackdump',`ifdef(`$1',`ifelse($1,,`popdef(`$1')',
 `$2`'popdef(`$1')m4stackdump(`$1',`$2')')')')dnl
-
-# ****Obsolete                `Define positions In1, In2, ... equal to
-#                              positions stacked in `arg2', prefixed by arg1.
-#                              If arg3 is not null then In is replaced by arg3.
-#                            eg H:And(x,y); stackpromote_(H,`AutoInNames',In_)'
-#define(`stackpromote_',`define(`m4nct',0)
-#`#' Promoting stack `$2':
-#stackexec_(`$2',`m4R_',`ifelse($2,,,`define(`m4nct',incr(m4nct))
-#ifelse(`$3',,In,$3)`'m4nct: ifelse(`$1',,,$1.)$2')')
-#stackexec_(`m4R_',`$2')')
 
 define(`DrawIn',`
 #                             Draw and label input $1
