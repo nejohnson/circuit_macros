@@ -1,6 +1,6 @@
 .PS
 # TimerSVG.m4
-cct_init(svg_font(sans-serif,11bp__,1bp__))
+cct_init(svg_font(sans-serif,10.5bp__))
 
 define(`ic555',`[Chip: box ht boxwid wid boxwid "555"
   P7: "7" ljust at 1/6<Chip.sw,Chip.nw>

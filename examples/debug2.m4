@@ -20,9 +20,9 @@
 % If boxdims.sty is not found, then either it has not been copied to
 % where latex can find it or the latex filename database has not been
 % updated correctly.  Instructions for the latter depend on the operating
-% system and may invlove commands texhash, mktexlsr, tlmgr, possibly preceded
-% by sudo, or (for MiKTeX) clicking on the Refresh FNDB button.  See steps 3
-% and 4 (ignore 1 and 2) at
+% system and may involve commands texhash, mktexlsr, tlmgr, possibly preceded
+% by sudo, or (for MiKTeX) clicking on the Refresh FNDB button.
+% See Manual Installation, steps 3 and 4 (ignore 1 and 2) at
 % https://en.wikibooks.org/wiki/LaTeX/Installing_Extra_Packages
 %
 % On my Ubuntu machine, boxdims.sty is in

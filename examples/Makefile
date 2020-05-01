@@ -27,18 +27,15 @@ LIBDIR = ..
 
 # The dpic processor:
 PIC = dpic -p
-#PIC = $$HOME/dpic/bu*/p2c/ftp/dpic -p
-#PIC = /cygdrive/d/Dwight/dpic/p2c/Windows/dpic -p
-#PIC = dpic -1 -p
-#PIC = $$HOME/dpic/build/test/dpic -p
+#PIC = $$HOME/dpic/build/p2c/ftp/dpic -p
 #PIC = $$HOME/dpic/dev/p2c/ftp/dpic -p
-#PIC = $$HOME/tmp/dpic -p
 #PIC = $$HOME/dpic/bison/dpic -p
 #PIC = $$HOME/dpic/bdev/dpic -p
 
 CONFIGFILE = pstricks.m4
 
-# This is for testing the mingw version of dpic:
+# Testing the mingw version of dpic:
+#PIC = $$HOME/dpic/bison/distsrc/Windows/dpic -p
 #CUSTOM=windows.m4
 
 # Uncomment for gpic.  Use gpic or pic as applicable on your machine:
@@ -175,10 +172,10 @@ BS = tr '|' '\134'
 $(DOC).pdf: clean pdfmode $(DOC).frp
 	touch $(DOC).dim
 	rm -f $(BOXDIMS) $(BOXPICS)
-	make PIC="dpic -g" CONFIGFILE=pgf.m4 DIMFILE=$(DOC).dim pics
+	make PIC="$(PIC) -g" CONFIGFILE=pgf.m4 DIMFILE=$(DOC).dim pics
 	pdflatex $(DOC)
 	rm -f $(BOXDIMS) $(BOXPICS)
-	make PIC="dpic -g" CONFIGFILE=pgf.m4 DIMFILE=$(DOC).dim pics
+	make PIC="$(PIC) -g" CONFIGFILE=pgf.m4 DIMFILE=$(DOC).dim pics
 	pdflatex $(DOC)
 	optpdf $(DOC).pdf
 
@@ -203,14 +200,14 @@ $(DOC).dvi: $(DOC).frs
 	latex $(DOC)
 
 $(DOC).frs: $(DOC).tex files.tex header.tex psmode
-	make PIC="dpic -p" CONFIGFILE=pstricks.m4 DIMFILE=$(DOC).dim pics
+	make PIC="$(PIC) -p" CONFIGFILE=pstricks.m4 DIMFILE=$(DOC).dim pics
 	cp $(LIBDIR)/doc/Version.tex .
 	latex $(DOC)
 	rm -f $(DOC).dvi
 	touch $(DOC).frs
 
 $(DOC).frp: $(DOC).tex files.tex header.tex pdfmode
-	make PIC="dpic -g" CONFIGFILE=pgf.m4 DIMFILE=$(DOC).dim pics
+	make PIC="$(PIC) -g" CONFIGFILE=pgf.m4 DIMFILE=$(DOC).dim pics
 	cp $(LIBDIR)/doc/Version.tex .
 	pdflatex $(DOC)
 	rm -f $(DOC).pdf
@@ -236,7 +233,7 @@ echopics:
 
 clobber:	clean
 	rm -f *.ps
-	-@for dir in mf mpost pdflatex xfig psfrag pgf svg dev test; \
+	-@for dir in mf mpost pdflatex xfig psfrag svg dev test; \
       do (if test -d $$dir ; then cd $$dir; make clobber; fi) ; done
 	rm -f *.warn
 	rm -f examples.pdf

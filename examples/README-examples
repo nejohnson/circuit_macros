@@ -8,7 +8,8 @@ of unix, linux, cygwin, djgpp, ...):
 2.  In this directory, type "make".  If your installed dpic is the
     Mingw version included in the dpic distribution, (a) edit the
     file windows.m4 to point to your installation folder, and (b) uncomment
-    the CUSTOM= line in the Makefile, or type "make CUSTOM=windows.m4".
+    the CUSTOM=windows.m4 line in the Makefile, or type
+    "make CUSTOM=windows.m4".
 
 To test one of the diagrams, say ex01.m4, type one of the following
 (and have a look at the comments at the top of the Makefile):

@@ -1,6 +1,6 @@
 .PS
 # ex01.m4
-cct_init(svg_font(sans-serif,11bp__))
+cct_init(svg_font(sans-serif,10.5bp__))
 
 linewid = linewid*1.5     # let's make the circuit elements bigger than usual
 define(`elen_',linewid)   # but not longer

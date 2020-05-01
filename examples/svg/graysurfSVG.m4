@@ -1,7 +1,7 @@
 .PS
 # graysurfSVG.m4
 threeD_init
-copy "HOMELIB_/dpictools.pic"
+NeedDpicTools
 
 Overall: [
 []

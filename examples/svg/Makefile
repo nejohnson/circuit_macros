@@ -6,11 +6,16 @@ M4LIBS = svg.m4
 # to produce tstSVG.html
 
 DPIC = dpic
-#DPIC = $$HOME/dpic/bu*/p2c/ftp/dpic
-#DPIC = ../../../dpic/bu*/test/dpic
+#DPIC = $$HOME/dpic/build/p2c/ftp/dpic
 #DPIC = ../../../dpic/build/p2c/ftp/dpic
 #DPIC = ../../../dpic/bison/dpic
 #DPIC = ../../../dpic/bdev/dpic
+
+# To test the Windows executable.  Change these as needed for the operating
+# system.  NOTE: AntiqueClockSVG.m4 and Connectors.m4 use awk and sed which
+# do not work at present with the Windows version.
+# M4LIBS = svg.m4 windows.m4
+# DPIC = ../../../dpic/bison/distsrc/Windows/dpic
 
 .SUFFIXES: .pic .svg .m4
 .pic.svg:
@@ -82,7 +87,14 @@ tstSVG.html: tstSVG.htmx $(TEST).svg
 
 xst: Incleps.png
 
-AntiqueClockSVG.svg:
+AntiqueClockSVG.svg ConnectorsSVG.svg:
+	m4 $(M4LIBS) $*.m4 | sed -e '/^\%/d' > $*.pic
+	$(DPIC) -v $*.pic > $*.svg
+	m4 $(M4LIBS) $*.m4 | sed -e '/^\%/d' > $*.pic
+	$(DPIC) -v $*.pic > $*.svg
+	grep '<\!-- width' $*.svg | sed -e 's%<\!-- *%%' -e 's% *-->%%' > $*.siz
+
+xntiqueClockSVG.svg:
 	m4 $(M4LIBS) AntiqueClockSVG.m4 | sed -e '/^\%/d' > AntiqueClockSVG.pic
 	$(DPIC) -v AntiqueClockSVG.pic > AntiqueClockSVG.svg
 	m4 $(M4LIBS) AntiqueClockSVG.m4 | sed -e '/^\%/d' > AntiqueClockSVG.pic
@@ -100,8 +112,9 @@ Incleps.png:
 clean:
 	@printf "\n svg clean:\n"
 	rm -f *.svg *.dim *.ps *log *.siz *.pic examplesSVG.html Incleps.png
-	rm -f tstSVG.html
+	rm -f tstSVG.html copy_tmp__
 	@printf "\n"
 
 clobber: clean
+	(cd dev; make clobber)
 	rm -f test.m4

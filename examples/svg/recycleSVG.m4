@@ -1,7 +1,7 @@
 .PS
 # recycle.m4
 gen_init
-copy "HOMELIB_`'dpictools.pic"
+NeedDpicTools
 [
 #                                    Gradient fill and clipping are simply
 #                                    done with PStricks or Tikz but the other

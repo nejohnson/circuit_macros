@@ -58,7 +58,7 @@ SFX = dvi
 
 M4LIBS = $(MODE).m4
 .SUFFIXES: .tex .m4
-.m4.tex: $*.m4
+.m4.tex:
 	touch $(DOC).dim
 	$(M4) $(M4LIBS) $(DOC).dim $*.m4 > $*.pic
 	($(PRE) $(PIC) $*.pic $(POST)) > $*.tex

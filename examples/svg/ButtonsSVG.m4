@@ -1,7 +1,7 @@
 .PS
 # ButtonsSVG.m4
 gen_init(svg_font(sans-serif,11bp__))
-copy "HOMELIB_/dpictools.pic"
+NeedDpicTools
 
 divert(-1)
 #################################################################

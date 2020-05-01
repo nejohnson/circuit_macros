@@ -1,6 +1,6 @@
 divert(-1)
 
-   Macros defining some integrated circuits
+   Macros defining some integrated circuits and connectors
 
                      `DIP_chip_outline( pin count, wid )'
 define(`DIP_chip_outline',

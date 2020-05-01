@@ -1,7 +1,7 @@
 .PS
 #`MixerSVG.m4
 # Showing VMOS mosfet and custom transformer'
-cct_init(svg_font(sans-serif,11bp__,1bp__))
+cct_init(svg_font(sans-serif,10.5bp__,1bp__))
 
 define(`dimen_',0.6)
 define(`elen_',0.75)

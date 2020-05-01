@@ -1,6 +1,6 @@
 divert(-1)
 
-   Macros defining some integrated circuits
+   Macros defining some integrated circuits and connectors
 
 define(`lg_pinsep',3*L_unit)  logic pin separation in logic units
 define(`lg_chipwd',18*L_unit) default chip width

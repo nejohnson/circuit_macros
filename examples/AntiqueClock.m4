@@ -4,7 +4,7 @@ gen_init
 NeedDpicTools
 
 # PSTricks or tikz only:
-ifelse(ifpstricks(T)ifpgf(T),T,`
+ifelse(ifpstricks(T)`'ifpgf(T),T,`
 
 iflatex(`latexcommand({\sf)')
 
