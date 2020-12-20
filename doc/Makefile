@@ -5,11 +5,12 @@ DOC = Circuit_macros
 DOCSRC = Circuit_macros.tex body.tex defines.tex
 
 PICTEX = \
-  AmpTableMan.tex AntennasMan.tex AudioMan.tex Axes.tex \
+  ACsymbol.tex \
+  AmpTableMan.tex AntennasMan.tex ArrestersMan.tex AudioMan.tex Axes.tex \
   Buffer.tex BigResistor.tex BipMan.tex \
   CctTableMan.tex Composite.tex ConfigA.tex ConfigB.tex ConfigC.tex \
   ConnMan.tex Corners.tex ContactMan.tex ContactsMan.tex \
-  Dac.tex Darlington.tex DemultiplexerMan.tex DiodesMan.tex \
+  Dac.tex Darlington.tex DCsymbol.tex DemultiplexerMan.tex DiodesMan.tex \
   EmarrowsMan.tex FF.tex FlipFlop.tex Flowdiag.tex FusesMan.tex \
   GroundsMan.tex HeadersMan.tex HybridPi.tex JackMan.tex LogicMan.tex \
   Loop.tex MultiplexerMan.tex NPDTMan.tex NLGMan.tex NportMan.tex \
@@ -88,6 +89,11 @@ $(DOC).$(SFX): mode.tex citations $(PICTEX)
          elif test ! -f $(DOC).$(SFX) ; then\
            @printf "\n No file $(DOC).$(SFX)\n\n" ; \
            $(LATEX) $(DOC) ; bibtex $(DOC) ; fi
+
+ACsymbol.tex DCsymbol.tex:
+	touch $(DOC).dim
+	$(M4) $(M4LIBS) $(DOC).dim $*.m4 > $*.pic
+	$(PRE) $(PIC) $*.pic | sed -e '/end{tikzpicture}/s/$$/%/' > $*.tex
 
 citations: mode.tex $(DOC).bbl $(PICTEX)
 	@printf "\n citations:\n\n"

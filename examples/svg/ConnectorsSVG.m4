@@ -16,7 +16,7 @@ svg_rot_init(ConnectorsSVG)
   "Raspberry Pi 4 GPIO" at last [].GPIO.s below
 
  HD: HDMI_micro with .nw at last [].ne+(0.25,0.5)
-  "Micro" rjust at HD.Base.sw+(0,10bp__) "HDMI" rjust
+  "Micro" rjust at HD.Base.sw "HDMI" rjust
 
  S: USB_C_Socket with .sw at (HD.e.x+0.25,RPI.s.y)
  "USB-C Socket" at S.Base.s below

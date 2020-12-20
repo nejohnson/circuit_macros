@@ -59,9 +59,9 @@ Y: [
 B: [
   tbox(V_2)
   { `"\tt tbox(V\_2)"' at last [].sw below ljust }
-  tbox(V_1,,,<) with .sw at last [].se+(0.75,0)
+  tbox(V_1,,,<) with .sw at last [].se+(1.25,0)
   { `"\tt tbox(V\_1,{,},<)"' at last [].s below }
-  tbox(V_1,,,<>) with .sw at last [].se+(0.75,0)
+  tbox(V_1,,,<>) with .sw at last [].se+(1.25,0)
   { `"\tt tbox(V\_1,{,},<>)"' at last [].s below }
 ] with .nw at T.sw+(0,-0.2)
 

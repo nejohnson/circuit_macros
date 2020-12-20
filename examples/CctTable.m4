@@ -85,6 +85,9 @@ vm = 0.28
 }
    move down 0.25; right_
 { {pvcell ; move;"`{\tt pvcell}'" ljust}
+   move right_ hm
+   {arrester ; move ;"`{\tt arrester}'" ljust}
 }
+
 
 .PE

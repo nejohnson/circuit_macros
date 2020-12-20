@@ -1,5 +1,5 @@
 .PS
-# `Grounds.m4'
+# GroundsMan.m4
 cct_init
 
 sep = 0.65
@@ -22,7 +22,7 @@ D: B+(0,11bp__)
    "{\tt (,{,}E)}" at (GE,D)}
 
 
-GS: ground(,,S)
+GS: ground(,dimen_/2,S)
    move right sep
 GS90: [ground(,,S,90) ] with .n at Here
    move right sep from GS90.n
@@ -36,7 +36,7 @@ GPA: ground(,T,PA)
 
 C: Here+(0,-0.5)
 E: C+(0,11bp__)
-   "{\tt (,{,}S)}" at (GS,C)
+   "{\tt (,dimen\_/2,S)}" at (GS,C)
    "{\tt (,{,}S,90)}" at (GS90,E)
    "{\tt (,{,}Q)}" at (GQ,C)
    "{\tt (,{,}L)}" at (GL,E)

@@ -21,13 +21,13 @@ define(`Xform21',
   T1: Xform21
   line left_ del from T1.L3.end; corner; ground(,,F)
   line left_ 2*del from T1.L3.start
-  In: dot(,,1); { "RF" wid 12bp__ at In.n above }
+  In: dot(,,1); { "\small RF" wid 12bp__ at In.n above }
   up_
   Q1: mosfet(,,dBSDFQM1,E) with .G0 at T1.T+(2*dimen_+del/2,dimen_)
-  { "3N200" at last [].n above }
+  { "\small 3N200" at last [].n above }
   line from T1.L2.end to (T1.L2.end,Q1.G0) then to Q1.G0
   Q2: mosfet(,,dBSDFQM1,E) with .G0 at (Q1.G0.x,T1.T.y-dimen_)
-  { "3N200" at last [].n above }
+  { "\small 3N200" at last [].n above }
   line from T1.L1.start to (T1.L1.start,Q2.G0) then to Q2.G0
 
   resistor(right_ dimen_ from T1.T); llabel(,\SI{330}{\Omega}); Tx:dot
@@ -63,7 +63,7 @@ define(`Xform21',
   line right_ del from T2.L3.start; corner
   capacitor(down_ dimen_,C); llabel(\SI{1000}{pF}); ground(,T,F)
   line right_ 2*del from T2.L3.end
-  Out: dot(,,1); { "IF" wid 12bp__ at Out.n above }; move right_ 0.3
+  Out: dot(,,1); { "\small IF" wid 12bp__ at Out.n above }; move right_ 0.3
 
   line from T2.L1.start to (T2.L1,Q1.D) then to Q1.D
   line from T2.L2.end to (T2.L2.end,Q2.D) then to Q2.D
@@ -83,7 +83,7 @@ define(`Xform21',
   dot(at Q3.B+(del,0))
   line up_ (TL.y+Q3.C.y)/2 - Here.y+del/4 then left_ Here.x-TL.x
   reversed(`capacitor',left_ dimen_,C); llabel(,\SI{1500}{pF})
-  Osc: dot(,,1); { "Osc" above at Osc.n }
+  Osc: dot(,,1); { "\small Osc" above at Osc.n }
 
   line from Q3.B to (Vc,Q3.B)
   line from Q3.C to (Q3.C,TL); dot

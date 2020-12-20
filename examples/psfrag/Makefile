@@ -31,7 +31,8 @@ FIGS = Adder.eps Alogix.eps ABlogix.eps Antennas.eps Audio.eps AmpTable.eps \
   Emarrows.eps Flow.eps Fuses.eps \
   GrayCode.eps Grounds.eps Headers.eps Heathkit.eps Jack.eps \
   I2L.eps Inclpdf.eps \
-  Logic.eps Loglog.eps MC.eps Mixer.eps MotorControl.eps Multiplexer.eps \
+  Lyap.eps Logic.eps Loglog.eps \
+  MC.eps Mixer.eps MotorControl.eps Multiplexer.eps \
   NLG.eps NPDT.eps Nport.eps \
   Opamp.eps Optoiso.eps Pconn.eps PushPull.eps Quantum.eps \
   Rectifiers.eps Relay.eps Rotbox.eps \

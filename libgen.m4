@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 9.3, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.4, copyright (c) 2020 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -41,8 +41,13 @@ ifdef(`__file__',
                                 the installation folder, e.g.
 dnl define(`HOMELIB_',`D:\Dwight\lib')
 
+                               `NeedDpicTools( path )
+                                If path is empty then HOMELIB_ is used
+                                e.g. NeedDpicTools or NeedDpicTools(/home/lib/)'
 define(`NeedDpicTools',`if "dpictools" != "1" then {
-  copy "HOMELIB_`'dpictools.pic" } define(`dfitpoints__') define(`dfitcurve__') ') 
+  ifelse(`$1',,`copy "HOMELIB_`'dpictools.pic"',`copy "`$1'dpictools.pic"')
+  define(`dfitpoints__') define(`dfitcurve__')}') 
+
                                 Processor shortcuts
 define(`ifdpic',`ifelse(m4picprocessor,dpic,`$1',`$2')')
 define(`ifgpic',`ifelse(m4picprocessor,gpic,`$1',`$2')')
@@ -56,7 +61,6 @@ define(`ifpstricks',`ifelse(m4postprocessor,pstricks,`$1',`$2')')
 define(`ifsvg',`ifelse(m4postprocessor,svg,`$1',`$2')')
 define(`iftpic',`ifelse(m4postprocessor,tpic,`$1',`$2')')
 define(`ifxfig',`ifelse(m4postprocessor,xfig,`$1',`$2')')
-#efine(`ifpsfrag',ifinstr(ifdef(`psfrag',T)`'ifdef(`psfrag_',T),T,`$1',`$2'))
 define(`ifpsfrag',ifelse(ifdef(`psfrag',T,`ifdef(`psfrag_',T)'),T,`$1',`$2'))
 
                                `iflatex(latextrue,latexfalse)
@@ -181,7 +185,7 @@ define(`SIdefaults',
 define(`latexcommand',`command "ifmpost(verbatimtex) `$1' ifmpost(etex)"')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 9.3: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 9.4: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -423,6 +427,14 @@ define(`stacksplit_',`define(`m4sep',`ifelse(`$3',,.,`$3')')dnl
 ifinstr(`$2',m4sep,`pushdef(`$1',substr(`$2',0,index(`$2',m4sep)))dnl
 stacksplit_(`$1',substr(`$2',incr(index(`$2',m4sep))),m4sep)',
 `pushdef(`$1',`$2')')')
+
+                               `m4Leftstr(str,default) leftmost substring
+                                to the left of : (arg2 if blank)'
+define(`m4Leftstr',`ifelse(patsubst(`$1',:.*),,`$2',patsubst(`$1',:.*))')
+                               `m4Rightstr(str,default) rightmost substring
+                                to the right of : (arg2 if blank)'
+define(`m4Rightstr',`ifinstr(`$1',:,
+ `ifelse(patsubst(`$1',.*:),,`$2',`patsubst(`$1',.*:)')',`$2')')
 
                                `basename_(path,sep)
                                 Extract rightmost name from arg2-separated
@@ -743,10 +755,11 @@ define(`m4Delch',
 `ifelse(substr(`$1',0,1),ifelse(`$2',,_,`$2'),`substr(`$1',1)',`$1')')
 
                                 `setkey_(string,key,default,[N])
-                                 pushdef macro m4key equal to val when
-                                 string contains key=val;
-                                 default if not in string
-                                 arg4= blank defines m4key as (val)'
+                                 string contains semicolon-separated
+                                 terms of the form key=val
+                                 If string contains key=val; then
+                                 pushdef(`m4key',(val)) otherwise use default.
+                                 Nonblank arg4 omits the parentheses.'
 define(`setkey_',
  `pushdef(`m4xt',index(`$1',`$2'=))ifelse(m4xt,-1,
    `pushdef(`m4'$2,`ifelse(`$3',,,ifelse(`$4',,(`$3'),`$3'))')',
@@ -777,10 +790,11 @@ define(`text_ang',90)
                                  (requires PSTricks, pgf, or svg)'
 define(`r_text',`define(`m4txt',
 `ifelse(index(`$1',"),0,`substr(`$1',1,eval(len(`$1')-2))',`$1')')dnl
-define(`m4rtang',`ifelse(`$2',,90,`$2')')dnl
+ifelse(ifpstricks(T)`'ifpgf(T)`'ifsvg(T),T,
+`define(`m4rtang',`ifelse(`$2',,90,`$2')')dnl
 ifsvg(`svg_rot(m4rtang,"m4txt")')dnl
 ifpstricks(`"\rput[c]{m4rtang}(0,0){m4txt}"')dnl
-ifpgf(`"\pgftext[rotate=m4rtang]{m4txt}"')')
+ifpgf(`"\pgftext[rotate=m4rtang]{m4txt}"')',"m4txt")')
 
                                 `Like s_box but text is rotated text_ang degrees
                                  (requires PSTricks or pgf)'
@@ -824,12 +838,12 @@ define(`dot',`[define(`m4ft',`ifelse(`$3',,0,(`$3'))')dnl
    `circle rad ifelse(`$2',,`dotrad_',`$2') fill_(m4ft)')') dnl
   `$4'] with .c ifelse(`$1',,`at Here',`$1')
   move to last [].c')
-                                `cross(at location); assumes that a
+                                `cross(at location,size); assumes that a
                                  cross always has manhattan directions'
-define(`crosswd_',(0.05*scale))
+define(`crosswd_',`ifelse(`$2',,`(0.05*scale)',`($2)')')
 define(`cross',`[{line from Here+(0,neg_(crosswd_)) to Here+(0,crosswd_)}
                   line from Here+(neg_(crosswd_),0) to Here+(crosswd_,0)
-  `$2'] with .c ifelse(`$1',,`at Here',`$1'); move to last [].c')
+  `$3'] with .c ifelse(`$1',,`at Here',`$1'); move to last [].c')
 
                                 `boxcoord(name,xfraction,yfraction)
                                  internal position in a named planar object'
@@ -954,6 +968,7 @@ define(`rotellipse',
  `[define(`m4ehw',(ifelse(`$1',,ellipsewid,`($1)')/2))dnl
   define(`m4ehh',(ifelse(`$2',,ellipseht,`($2)')/2))dnl
   N: vec_(0,m4ehh); E: vec_(m4ehw,0); S: vec_(0,-m4ehh); W: vec_(-m4ehw,0)
+  C: (0,0)
   spline ifdpic(
    `ctension_ from S to vec_(m4ehw,-m4ehh) \
       then to vec_(m4ehw,m4ehh) then to vec_(-m4ehw,m4ehh) \
@@ -1006,7 +1021,8 @@ define(`m4lstring',`ifelse(
                            D: blank width is the diagonal length of arg3
                            H: blank width is height of arg3 + textoffset*2
                            W: blank width is width of arg3 + textoffset*2
-                        otherwise: arg4 is absolute blank width '
+                        otherwise: arg4 is absolute blank width
+                        If arg 3 begins with [ it is copied verbatim '
 define(`dimension_',`rpoint_(`$1') ; {
   define(`m4g',ifelse(`$4',,0,
    `$4',W,(s_wd + ifdpic(textoffset,`2 bp__')*2),
@@ -1015,18 +1031,23 @@ define(`dimension_',`rpoint_(`$1') ; {
   define(`m4h',`(rp_len ifelse((`$4'),(),,neg_(m4g)))')dnl
   ifelse((`$2'),(),,`if (`$2') != 0 then {
      m4toff = sign(`$2')*ifelse(`$5',,`3.6bp__',(`$5'))
-     {move to rvec_(0,     m4toff); line to rvec_(0,`$2')}
-     {move to rvec_(rp_len,m4toff); line to rvec_(0,`$2')}
-     move to rvec_(0,`$2') }')
+     {move to rvec_(0,     m4toff)
+    S_dimen_: line to rvec_(0,`$2')}
+     {move to rvec_(rp_len,m4toff)
+    E_dimen_: line to rvec_(0,`$2')}
+     move to rvec_(0,`$2')
+    AS_C: rvec_(rp_len/2,0) }')
   if m4h > 2*arrowht then {
-      { line ifelse(`$6',,<-,index($6,<),0,<-) to rvec_(m4h/2,0)
+      { AS_dimen_: line ifelse(`$6',,<-,index($6,<),0,<-) to rvec_(m4h/2,0)
         ifelse((`$4'),(),,`move to rvec_(m4g,0)')
-        line ifelse(`$6',,->,eval(index($6,>)>0),1,->) to rvec_(m4h/2,0) }
+        AE_dimen_: line ifelse(`$6',,->,eval(index($6,>)>0),1,->) \
+          to rvec_(m4h/2,0) }
     } else {
-      { arrow from rvec_(-arrowht*1.5,0) to Here
-        arrow from rvec_(rp_len+arrowht*1.5,0) to rvec_(rp_len,0) }
+      { AS_dimen_: arrow from rvec_(-arrowht*1.5,0) to Here
+        AE_dimen_: arrow from rvec_(rp_len+arrowht*1.5,0) to rvec_(rp_len,0) }
     }
   ifelse(`$3',,,
+    index(`$3',[),0,``$3' at rvec_(rp_len/2,0)',
     `m4lstring(`$3',"`$3'") at rvec_(rp_len/2,0)')
   }')
                        `Dimensioning for arcs:
@@ -1093,7 +1114,7 @@ define(`shade',`beginshade(`$1')
 #
 #                              `ShadedPolygon(vertexseq,line attributes,
 #                                 sweep angle (degrees),colorseq)
-#                               arg1 is a colon (:) separated sequence of
+#                               arg1 is a colon (:)-separated sequence of
 #                               positions or position names, the vertices in
 #                               order (cw or ccw) of the polygon.  Colored
 #                               shade lines are drawn perpendicular to the
@@ -1275,12 +1296,13 @@ define(`Vperp',
   define(`m4pdy',`(`$2'.y-`$1'.y)')dnl
   define(`m4pdl',`ifelse(`$3',,`/vlength(m4pdx,m4pdy)',`$3',0,,
    `*(`$3')/vlength(m4pdx,m4pdy)')')dnl
-  ifinstr(`$4',R,,-)m4pdy`'m4pdl,\
-   m4pdx`'m4pdl')
+ ifinstr(`$4',R,
+  `(m4pdy`'m4pdl),(-m4pdx`'m4pdl)',`(-m4pdy`'m4pdl),(m4pdx`'m4pdl)')')
 
-                                `Equidist3(Pos1,Pos2,Pos3,Result)
+                                `Equidist3(Pos1,Pos2,Pos3,Result,distance)
                                  Result is the name of the point equidistant
                                  from named Pos1, Pos2, Pos3
+                                 arg4 nonblank: the common distance
                                  eg Equidist3(A,B,C,D)
                                     arc from A to C with .c at D'
 define(`Equidist3',`
@@ -1289,7 +1311,8 @@ define(`Equidist3',`
   M4tmp_P2: 0.5 between `$2' and `$3'
   M4tmp_T2: M4tmp_P2+(Vperp(`$2',`$3'))
   `$4': intersect_(M4tmp_P1,M4tmp_T1,M4tmp_P2,M4tmp_T2)
-  ')
+  ifelse(`$5',,,`$5 = distance(`$4',`$1');') ')
+
                                 `Cintersect(Pos1,rad1,Pos2,rad2,[R])
                                  Upper (lower if arg5=R) intersection of
                                  circles at Pos1 and Pos2, radius rad1 and rad2
@@ -1359,6 +1382,38 @@ define(`m4LEtb',`(ifelse(`$4',,ellipseht, `($4)')/2)')dnl
 define(`M4LP',`($1-($2))')dnl
 define(`M4LET',`LCtangent((M4LP.x/m4LEta,M4LP.y/m4LEtb),`(0,0)',1,`$5')')dnl
 (`$2'+(M4LET.x*m4LEta,M4LET.y*m4LEtb))')
+
+                                `langle(Start,End)
+                                 Angle relative to horizontal of a line
+                                   between two points'
+define(`langle',
+`atan2(M4Pos(`$2').y-M4Pos(`$1').y,M4Pos(`$2').x-M4Pos(`$1').x)')
+
+                                `ArcAngle(Pos1,Pos2,Pos3,radius,attributes)
+                                 arc angle symbol drawn ccw at Pos2
+                                 arg4: radius from Pos2
+                                 arg5: line attributes, e.g. thick linethick/2'
+define(`ArcAngle',`arcr(`$2',ifelse(`$4',,arcrad,`$4'),
+ langle(`$2',`$1'),langle(`$2',`$3'),`$5') ')
+
+                                `RightAngle(Pos1,Pos2,Pos3,linelen,attributes)
+                                 Draw a right angle symbol at Pos2
+                                 arg4: size
+                                 arg5: line attributes, e.g. outlined "gray"'
+define(`RightAngle',
+ `RightA_C: `$1'; RightA_N: `$2'; RightA_B: `$3'
+define(`m4AngleLen',`ifelse(`$4',,linewid/5,`$4')')
+ angleCNB = atan2(RightA_C.y-RightA_N.y,RightA_C.x-RightA_N.x)
+ M4AB0: (RightA_B-RightA_N)/distance(RightA_B,RightA_N)
+ M4CN0: (RightA_N-RightA_C)/distance(RightA_N,RightA_C)
+ move to RightA_N - M4CN0*m4AngleLen
+ line to Here + M4AB0*m4AngleLen then to RightA_N + M4AB0*m4AngleLen `$5'
+')
+                                `PerpTo(Pos,Line,Point)
+                                 The point on Line of the perpendicular to Pos'
+define(`PerpTo',
+`PerpTo_T: move from `$1' to `$1'-(vperp(`$2'))
+ ifelse(`$3',,PerpTo_P,`$3'): Intersect_(PerpTo_T,`$2') ')
 
                                 `Convenience fraction along a linear obj'
 define(`along_',`between `$1'.start and `$1'.end')

@@ -118,7 +118,6 @@ define(`ArduinoUno',`[
  define(`m4bwid',`ifelse(`$1',,`24*L_unit',`$1')')dnl
  define(`m4bht',`ifelse(`$2',,`20*lg_pinsep',`$2')')dnl
 #
- command "{\small\sf"
  Connector: box wid m4bwid ht m4bht
 #
  plen = ifelse(`$4',,`2*L_unit',`$4')
@@ -135,7 +134,6 @@ Loopover_(`x',`ifelse(x,nul,,
  SCL, SDA, AREF, GND, D13, D12, \char126 D11, \char126 D10, \char126 D9, D8,
  nul, D7, \char126 D6, \char126 D5, D4, \char126 D3, D2, TX D1, RX D0)
 #
- command "}"
  `$4'] ')
 
                            `ArduinoLeonardo( wid,ht,pinlen )'
@@ -143,7 +141,6 @@ define(`ArduinoLeonardo',`[
  define(`m4bwid',`ifelse(`$1',,`24*L_unit',`$1')')dnl
  define(`m4bht',`ifelse(`$2',,`20*lg_pinsep',`$2')')dnl
 #
- command "{\small\sf"
  Connector: box wid m4bwid ht m4bht
 #
  plen = ifelse(`$4',,`2*L_unit',`$4')
@@ -161,7 +158,6 @@ Loopover_(`x',`ifelse(x,nul,,
  \char126 D13, D12, \char126 D11, \char126 D10, \char126 D9, D8,
  nul, D7, \char126 D6, \char126 D5, D4, \char126 D3, D2, TX D1, RX D0)
 #
- command "}"
  `$4'] ')
 
                            `RPi( wid,ht,pinlen )'
@@ -169,7 +165,6 @@ define(`RPi',`[
  define(`m4bwid',`ifelse(`$1',,`34*L_unit',`$1')')dnl
  define(`m4bht',`ifelse(`$2',,`21*lg_pinsep',`$2')')dnl
 #
- command "{\small\sf"
  GPIO: box wid m4bwid ht m4bht
  plen = ifelse(`$4',,`6*L_unit',`$4')
 #
@@ -212,14 +207,12 @@ Loopover_(`x',`ifelse(x,nul,,`A_RightGPIO(m4Lx,patsubst(x,;,`,'))')',
   ;GND,
   16;, 20;, 21; ) 
 #
- command "}"
  `$4'] ')
 
                            `USB_C_Socket( wid, ht, pinlen )'
 define(`USB_C_Socket',`[
  define(`m4bwid',`ifelse(`$1',,`18*L_unit',`$1')')dnl
  define(`m4bht',`ifelse(`$2',,`14*lg_pinsep',`$2')')dnl
- command "{\small\sf"
 #
  Base: box wid m4bwid ht m4bht rad 5/3*lg_pinsep
  plen = ifelse(`$4',,`6*L_unit',`$4')
@@ -235,14 +228,12 @@ define(`USB_C_Socket',`[
    {"x" rjust at last line.start}',
   GND, TX1$+$, TX1$-$, VBUS, CC1, D$+$, D$-$, SBU1, VBUS, RX2$-$, RX2$+$, GND)
 #
- command "}"
  `$4']')
 
                            `HDMI_micro( wid, ht, pinlen )'
 define(`HDMI_micro',`[
  define(`m4bwid',`ifelse(`$1',,`16*L_unit',`$1')')dnl
  define(`m4bht',`ifelse(`$2',,`20*lg_pinsep+m4bwid*2/3',`$2')')dnl
- command "{\small\sf"
 #
  Base:[line up m4bht/2 then right m4bwid*2/3 \
   then right m4bwid/3 down m4bwid/3 \
@@ -269,7 +260,6 @@ define(`HDMI_micro',`[
  r_text(22) at last line.c+(-5bp__,0)
  r_text(SH3) at last line.start + (0, 10bp__)
 #
- command "}"
  `$4']')
 
 divert(0)dnl

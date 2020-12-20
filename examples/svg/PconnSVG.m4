@@ -31,7 +31,7 @@ P1: [
   C7: pconnex(U,J) with .w at last [].e+(0.25,0)
    `"(U,J)"' at last [].s below
   C8: pconnex(U,JF) with .w at last [].e+(0.25,0)
-   `"(U,JF)"' wid 21bp__ at last [].s below
+   `"(U,JF)"' wid 28bp__ at last [].s below
   ]
 
 P2: [ 

@@ -38,6 +38,10 @@ INSTALLATION:
   In case of difficulty, go to the examples directory, look at debug1.tex
   and debug2.m4, and follow instructions.
 
+Installation on a Mac:
+  For a nice outline of how to install on a Mac, go to
+  https://www.hamish.science/2020/06/24/circuitmacros
+
 TESTING:
   To test your installation, go to the examples directory (or copy the
   files Makefile, tst.tex, and any .m4 sources you might like to test

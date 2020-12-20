@@ -1,6 +1,10 @@
 CHANGES
 
-Version 9.2.x: New macro ACsymbol, Proxim, Magn, options for mosfet, ground,
+Version 9.4: Changes to examples and additional SVG examples. New
+  macros RightAngle, PerpTo, langle, ArcAngle, DCsymbol.  Rewritten
+  arrester macro. Tweaked Equidist3, ground, antenna, NeedDpicTools.
+  Modified List of Macros.
+Version 9.3: New macro ACsymbol, Proxim, Magn, options for mosfet, ground,
   microphone, consource.  Bugfix for the source macro.  Tweaked examples,
   macro svg_font.  Added a short discussion of integrated circuits
   and connectors.  Removed compression of the manual to restore broken

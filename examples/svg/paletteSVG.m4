@@ -333,8 +333,8 @@ A:Gridbox( FlipFlop(D)
 
  ] with .nw at (0,0)
 
-"A draft palette of a few elements for Inkscape using a 1 mm grid" \
-  ljust below at last [].sw
+#"A draft palette of a few elements for Inkscape using a 1 mm grid" \
+#  ljust below at last [].sw
 
  command "</g>" # end font
 .PE

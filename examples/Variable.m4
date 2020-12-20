@@ -3,11 +3,11 @@
 cct_init
 
 define(`elen_',dimen_); down_
-[ { variable(`resistor',A) }; {"A" at last line.end below}; move right
-  { variable(`resistor',N) }; {"N" at last line.end below}; move right
-  { variable(`resistor',uN) }; {"uN" at last line.end below}; move right
-  { variable(`resistor',NN) }; {"uN" at last line.end below}; move right
-  { variable(`resistor',uNN) }; {"uNN" at last line.end below}; #; move right
+[ { variable(`resistor',A) }; {"\tt A" at last line.end below}; move right
+  { variable(`resistor',N) }; {"\tt N" at last line.end below}; move right
+  { variable(`resistor',uN) }; {"\tt uN" at last line.end below}; move right
+  { variable(`resistor',NN) }; {"\tt NN" at last line.end below}; move right
+  { variable(`resistor',uNN) }; {"\tt uNN" at last line.end below};
   ]
 [
   skp = 0.4

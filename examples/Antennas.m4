@@ -31,9 +31,9 @@ sinclude(Circuit_macros.dim)
        s_box(T1) below rjust at A.T1
        s_box(T2) below ljust at A.T2
        s_box(`\tt (,{,}D)') at A.n above
-  A: antenna(at A.T+(elen_,0),,P)
+  A: antenna(at A.T+(elen_,0),dimen_*3/4,P)
        s_box(T) below at A.T
-       s_box(`\tt (,{,}P)') at A.n above
+       s_box(`\tt (,dimen\_*3/4,P)') at A.n above
   A: antenna(at A.T+(elen_,0),,F)
        s_box(T) below at A.T
        s_box(`\tt (,{,}F)') at A.n above

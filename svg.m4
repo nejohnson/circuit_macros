@@ -1,7 +1,7 @@
 divert(-1)
    svg.m4                       Initialization for SVG output.
 
-* Circuit_macros Version 9.3, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.4, copyright (c) 2020 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -95,6 +95,7 @@ dptextratio)')
 
 `see http://www.ascii.cl/htmlcodes.htm
  and http://webdesign.about.com/od/localization/l/blhtmlcodes-gr.htm'
+`These macros are used in strings so the double quote is entered as \". '
 define(`svg_symbol',`changecom(,)`$1'changecom(`#',)')
 define(`svg_it',`<tspan font-style=\"italic\">`$1'</tspan>')
 define(`svg_tt',`<tspan font-family=\"Courier\">`$1'</tspan>')
@@ -171,6 +172,8 @@ define(`svg_emsp',`svg_symbol(&`#'8195;)')
 define(`svg_thinsp',`svg_symbol(&`#'8201;)')
 define(`svg_backsl',`svg_symbol(&`#'92;)')
 define(`svg_pound',`svg_symbol(&`#'35;)')
+define(`svg_circ',`svg_symbol(&`#'710;)')
+define(`svg_deg',`svg_symbol(&`#'176;)')
 ')
 
 define(`svgcolor',`sprintf("rgb(%g,%g,%g)",\

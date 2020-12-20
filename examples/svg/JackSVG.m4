@@ -1,6 +1,6 @@
 .PS
 # `Jack.m4'
-cct_init(svg_font(sans-serif,11bp__))
+cct_init(svg_font(sans-serif,10bp__))
 
 P: [
   P1: plug

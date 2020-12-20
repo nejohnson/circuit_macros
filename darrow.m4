@@ -1,7 +1,7 @@
 divert(-1)
   darrow.m4                     Macros for double lines and arrows
 
-* Circuit_macros Version 9.3, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.4, copyright (c) 2020 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -276,7 +276,6 @@ define(`darc',`[ C: (0,0)
     line thick linethick/2 \
       from C+(rect_(r+dlthick/2-lthick/4,ae))-(X.x,X.y) to \
            C+(rect_(r-dlthick/2+lthick/4,ae))-(X.x,X.y)')
-# { "S" at S; "E" at E; "C" at C; "TS" at TS; "TE" at TE }
   rp_ang := ae+pi__/2
   ] with ifelse(`$1',,.S at Here,.C at `$1')
   move to last [].E

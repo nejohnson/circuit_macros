@@ -29,7 +29,7 @@ cct_init(svg_font(sans-serif,11bp__))
        "`Point_(90); opamp'" at C.s-(0,0.25)
      right_
   D: opamp(,,,,T) with .sw at C.se+(0.65,0)
-       "`opamp(,,,,T)'" wid 0.75 at D.s-(0,0.25)
+       "`opamp(,,,,T)'" wid 0.85 at D.s-(0,0.25)
 
  command "</g>" # end font
 .PE
