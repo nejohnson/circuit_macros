@@ -58,6 +58,8 @@
 \let\@@tmp\@svsec\def\@svsec{\llap{\@@tmp}}%
 }}
 
+\renewcommand\contentsname{Contents, \Version}
+
 \makeatother
 
 \hypersetup{
@@ -70,11 +72,17 @@
 \begin{document}
 \title{M4 Macros for Electric Circuit Diagrams in \LaTeX\ Documents}
 \author{Dwight Aplevich}
+\enlargethispage{\baselineskip}
 \date{%
-\input Version
+%\input Version
 \vspace*{-\baselineskip}
 }
 \maketitle
+% \pdfbookmark[section]{\contentsname}{toc}
+  \pdfbookmark[section]{Contents}{toc}
+\begin{multicols}{2}
+  \tableofcontents
+\end{multicols}
 
 \input body
 
