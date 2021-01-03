@@ -46,7 +46,7 @@ define(`cylinder3D',`[ Start: (0,0)
                            `internal positions:
                               Start (centre of base),
                               End (point),
-                              C (axis centre)'
+                              C (axis centre)'
 define(`cone3D',`[ Start: (0,0)
  xdispl = `$1'; ydispl = `$2'; zdispl = `$3'
  define(`M4CL',`xdispl,ydispl,zdispl')dnl

@@ -1,5 +1,6 @@
 CHANGES
 
+Version 9.5: Distribution cleaned and a non utf-8 character removed.
 Version 9.4: Changes to examples and additional SVG examples. New
   macros RightAngle, PerpTo, langle, ArcAngle, DCsymbol.  Rewritten
   arrester macro. Tweaked Equidist3, ground, antenna, NeedDpicTools.

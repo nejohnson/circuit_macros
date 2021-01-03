@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 9.4, copyright (c) 2020 J. D. Aplevich under      *
+* Circuit_macros Version 9.5, copyright (c) 2021 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -185,7 +185,7 @@ define(`SIdefaults',
 define(`latexcommand',`command "ifmpost(verbatimtex) `$1' ifmpost(etex)"')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 9.4: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 9.5: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -762,13 +762,14 @@ define(`m4Delch',
                                  Nonblank arg4 omits the parentheses.'
 define(`setkey_',
  `pushdef(`m4xt',index(`$1',`$2'=))ifelse(m4xt,-1,
-   `pushdef(`m4'$2,`ifelse(`$3',,,ifelse(`$4',,(`$3'),`$3'))')',
+   `pushdef(key_prefix`'$2,`ifelse(`$3',,,ifelse(`$4',,(`$3'),`$3'))')',
    `define(`m4sktmp',substr(`$1',eval(m4xt+len(`$2')+1)))dnl m4sktmp used later
     ifelse(index(m4sktmp,;),-1,
-     `pushdef(`m4'$2,ifelse(`$4',,(m4sktmp),m4sktmp))',
-     `pushdef(`m4'$2,ifelse(`$4',,(substr(m4sktmp,0,index(m4sktmp,;))),
+     `pushdef(key_prefix`'$2,ifelse(`$4',,(m4sktmp),m4sktmp))',
+     `pushdef(key_prefix`'$2,ifelse(`$4',,(substr(m4sktmp,0,index(m4sktmp,;))),
                                   substr(m4sktmp,0,index(m4sktmp,;))))')')dnl
   popdef(`m4xt')')
+define(`key_prefix',`m4')
 
                                 `String with exact typeset dimensions:
                                  Requires s_init(name), sinclude(filename.dim),
@@ -1424,14 +1425,13 @@ define(`along_',`between `$1'.start and `$1'.end')
 define(`Along_',`(ifelse(`$2',,1,`(`$2')/lin_leng(`$1')') between \
   `$1'.ifelse(`$3',R,end,start) and `$1'.ifelse(`$3',R,start,end))')
 
-                                `showbox_(planar object,boxspec)
+                                `showbox_(planar object,boxspec,P)
                                  Convenience to draw the bounding box of an obj
                                  (default last []),
                                  e.g. showbox_(B,dotted "Box B")'
-define(`showbox_',
- `{box wid ifelse(`$1',,last [],`$1').wid \
-       ht ifelse(`$1',,last [],`$1').ht \
-       at ifelse(`$1',,last [],`$1') `$2'}')
+define(`showbox_',`define(`M4obj',`ifelse(`$1',,last [],`$1')')dnl
+  {box wid M4obj.wid ht M4obj.ht at M4obj `$2' ;}
+   ifinstr(`$3',P,`{print (M4obj.wid,M4obj.ht)}')')
 
                                 `use continue if dpic, otherwise line or other'
 define(`contline',`ifdpic(continue,ifelse(`$1',,line,`$1'))')
