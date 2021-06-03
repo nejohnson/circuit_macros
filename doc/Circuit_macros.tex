@@ -70,19 +70,24 @@
  citecolor=purple}
 
 \begin{document}
+%\pagenumbering{roman}
 \title{M4 Macros for Electric Circuit Diagrams in \LaTeX\ Documents}
 \author{Dwight Aplevich}
 \enlargethispage{\baselineskip}
 \date{%
-%\input Version
+%\input Version%
+%\footnote{This document is best displayed with a reader that shows bookmarks.}
 \vspace*{-\baselineskip}
 }
 \maketitle
-% \pdfbookmark[section]{\contentsname}{toc}
-  \pdfbookmark[section]{Contents}{toc}
+  \pdfbookmark[section]{\contentsname}{toc}
+% \pdfbookmark[section]{Contents}{toc}
 \begin{multicols}{2}
   \tableofcontents
 \end{multicols}
+
+%\pagebreak
+%\pagenumbering{arabic}
 
 \input body
 

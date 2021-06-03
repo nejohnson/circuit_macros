@@ -1,5 +1,10 @@
 CHANGES
 
+Version 9.6: Tweaked svg examples; macros lg_bartxt, opamp, beginshade,
+  endshade, relaycoil, inductor, source, rotbox; files lib3D, libgen. New
+  macros DIP, g_fet, Fe_fet, shielded, setkeys_, Deltasymbol, Ysymbol,
+  PtoL, ToPos.  New options for resistor, capacitor, inductor,
+  transformer, ArcAngle, variable.
 Version 9.5: Distribution cleaned and a non utf-8 character removed.
 Version 9.4: Changes to examples and additional SVG examples. New
   macros RightAngle, PerpTo, langle, ArcAngle, DCsymbol.  Rewritten

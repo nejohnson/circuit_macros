@@ -16,7 +16,7 @@ define(`NL',`; move down $1; right_')
    {source(,i) ; move ; "`source(,i)'" ljust} NL
    {source(,V) ; move ; "`source(,V)'" ljust} NL
    {source(,v) ; move ; "`source(,v)'" ljust} NL
-   {source(,SC) ; move ; "`source(,SC)'" ljust} NL
+   {source(,S) ; move ; "`source(,S)'" ljust} NL
    {source(,AC); move ; "`source(,AC)'" ljust} NL
    {source(,X) ; move ; "`source(,X)'" ljust} NL
    {source(,F) ; move ; "`source(,F)'" ljust} NL
@@ -31,7 +31,7 @@ define(`NL',`; move down $1; right_')
    {source(,U) ; move ; "`source(,U)'" ljust} NL
    {source(,H) ; move ; "`source(,H)'" ljust} NL
    {source(,R) ; move ; "`source(,R)'" ljust} NL
-   {source(,S) ; move ; "`source(,S)'" ljust} NL
+   {source(,SC) ; move ; "`source(,SC)'" ljust} NL
    {source(,SCr) ; move ; "`source(,SCr)'" ljust} NL
    {source(,T) ; move ; "`source(,T)'" ljust} NL
    {source(,L) ; move ; "`source(,L)'" ljust} NL
@@ -51,7 +51,8 @@ define(`NL',`; move down $1; right_')
    {consource(,V) ; move ;  "`consource(,V)'" ljust} NL(0.32)
    {consource(,v) ; move ;  "`consource(,v)'" ljust} NL(0.3)
    {battery       ; move ;  "`battery'" ljust}       NL(0.3)
-   {battery(,3,R) ; move ;  "`battery(,3,R)'" ljust}
+   {battery(,3,R) ; move ;  "`battery(,3,R)'" ljust} NL(0.35)
+   {ttmotor(,G)   ; move ;  "`ttmotor(,G)'" ljust}
 
 iflatex(`ifpsfrag(,`latexcommand(})')')
 .PE

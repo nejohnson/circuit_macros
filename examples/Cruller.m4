@@ -52,10 +52,10 @@ thinlines_
   rgbtohsv(0.6,0.4,0,h,s,v)
   for i = 1 to n do {
     tc = t[ix[i]]; sc = s[ix[i]]
-    SE: (project(cruller(tc+dt/2,sc-ds/2)))
-    SW: (project(cruller(tc-dt/2,sc-ds/2)))
-    NW: (project(cruller(tc-dt/2,sc+ds/2)))
-    NE: (project(cruller(tc+dt/2,sc+ds/2)))
+    SE: (Project(cruller(tc+dt/2,sc-ds/2)))
+    SW: (Project(cruller(tc-dt/2,sc-ds/2)))
+    NW: (Project(cruller(tc-dt/2,sc+ds/2)))
+    NE: (Project(cruller(tc+dt/2,sc+ds/2)))
     f = ((dcosine3D(3,cruller(tc,sc))/2.25+1)/2)^2
     hsvtorgb(h,(1-f)*s,1,r,g,b)
     line outlined rgbstring(r,g,b) shaded rgbstring(r,g,b) ifpdf( invis ) \

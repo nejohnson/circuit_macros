@@ -322,14 +322,10 @@ A:Gridbox( speaker ) Below(A)
   Gridbox( nport ) Right
   Gridbox( nterm ) Right
 
-A:Gridbox( FlipFlop(D)
-  { line right 5bp__ at last [] . 1nd last ""+(-7bp__,4bp__) } )  Below(A)
-  Gridbox( FlipFlop(T)
-  { line right 5bp__ at last [] . 1nd last ""+(-7bp__,4bp__) } )  Right
-  Gridbox( FlipFlop(RS)
-  { line right 5bp__ at last [] . 1nd last ""+(-7bp__,4bp__) } )  Right
-  Gridbox( FlipFlop(JK)
-  { line right 5bp__ at last [] . 2nd last ""+(-7bp__,4bp__) } )  Right
+A:Gridbox( FlipFlop(D) )  Below(A)
+  Gridbox( FlipFlop(T) )  Right
+  Gridbox( FlipFlop(RS))  Right
+  Gridbox( FlipFlop(JK))  Right
 
  ] with .nw at (0,0)
 

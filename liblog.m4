@@ -1,7 +1,7 @@
 divert(-1)
    liblog.m4                    Logic gates
 
-* Circuit_macros Version 9.5, copyright (c) 2021 J. D. Aplevich under      *
+* Circuit_macros Version 9.6, copyright (c) 2021 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -57,7 +57,8 @@ define(`lg_chipwd',`(18*L_unit)') `default chip width'
 define(`lg_pintxt',
  `"ifxfig(`$1',`ifsvg(`svg_small(`$1',75)',`sp_{\scriptsize `$1'}sp_')')"')
                                `Logic pin text with bar where possible'
-define(`lg_bartxt',`iflatex(`$\overline{\hbox{`$1'}}$',`$1')')
+define(`lg_bartxt',`iflatex(`$\overline{\hbox{`$1'}}$',
+ `ifsvg(`svg_ol(`$1')',`$1')')')
                                `The comma has to be at the top level'
 define(`m4_pattocomma',`patsubst(`$1',`$2',`,')')
 
@@ -1043,4 +1044,5 @@ define(`m4_ffside',
 define(`m4drawpin',`lg_pin(`$1',`$4',ifelse(`$5',,`$2',`$5'),`$3')')
 
 ###########################################################################
+
 divert(0)dnl

@@ -86,6 +86,7 @@ more basic.
       e.g. m4tt`'svg_tspan(font-style="italic" font-size="75%",XYZ)</g>
     <li>m4tt svg_it(</g>text`'m4tt)</g>: for italics
     <li>m4tt svg_tt(</g>text`'m4tt)</g>: for monospace (courier)
+    <li>m4tt svg_sf(</g>text`'m4tt)</g>: sans-serif (Helvetica)
     <li>m4tt svg_norm(</g>text`'m4tt)</g>: for normal text
     <li>m4tt svg_bf(</g>text`'m4tt)</g>: for bold face
     <li>m4tt svg_small(</g>text, percent`'m4tt)</g>:
@@ -96,6 +97,11 @@ more basic.
         subscript
     <li>m4tt svg_sup(</g>text, size percent, y displ, x displ`'m4tt)</g>:
         superscript
+    <li>m4tt svg_ul(</g>text`'m4tt)</g>: underlined text
+    <li>m4tt svg_ol(</g>text`'m4tt)</g>: overlined text
+    <li>m4tt svg_hat(</g>character`'m4tt)</g>: circumflex-accented character
+    <li>m4tt svg_frac(</g>numerator[:wid], denominator[:wid]`'m4tt)</g>:
+        basic fraction, wid in drawing units
     <li>m4tt svg_rot(</g>degrees, "text" [at position]`'m4tt)</g>:
         Rotate text degrees (default 90) ccw.
         Requires m4tt`'svg_rot_init(</g>filename`'m4tt)</g> and the source

@@ -30,12 +30,17 @@ define(`person',`[ setkey_(`$1',height,linewid)
 divert(0)dnl
 
   linewid = 3*linewid
+  movewid = 0.2
 
   setrgb(0.54,0.81,0.94,babyblue)
   person(fill="babyblue")
+  move
   person(width=linewid*3/4;fill="babyblue")
+  move
   person(width=linewid;fill="babyblue")
+  move
   person
+  move
   resetrgb
   person(height=1;fill="gray")
 

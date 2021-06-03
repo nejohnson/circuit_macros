@@ -10,7 +10,7 @@ NeedDpicTools
 define(`orbitpos',
  `rot3Dx((`$2')*dtor_,rot3Dz((`$1')*dtor_,rot3Dy(-(`$4')*dtor_,`$3',0,0)))')
 
-define(`PO',`B.C+(project(orbitpos(orbitlong,orbitlat,orbitrad,`$1')))')
+define(`PO',`B.C+(Project(orbitpos(orbitlong,orbitlat,orbitrad,`$1')))')
 
 define vis { X: PO($1)
   if (distance(X,B.C)>crad) || \

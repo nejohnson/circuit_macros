@@ -1,6 +1,6 @@
 .PS
 # `PushPullSVG.m4'
-cct_init(svg_font(sans-serif,10bp__,1bp__))
+cct_init(svg_font(sans-serif,9bp__,1bp__))
 
 linewid = 1.2*linewid
 

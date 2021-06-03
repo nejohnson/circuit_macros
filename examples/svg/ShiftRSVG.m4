@@ -6,9 +6,7 @@ textoffset = textht/6
 define(`lg_plen',3)
 
 define(`customFF',`FlipFlopX(wid 10*L_unit ht FF_ht*L_unit,,
-    :S;NE:CK;:R, N:PR, :Q;;ifelse(`$1',1,:Q), N:CLR,,
-  ifelse(`$1',1,
-    line right textht with .end at 2nd last ""+(-textoffset,0.4*textht)))')
+    :S;NE:CK;:R, N:PR, :Q;;ifelse(`$1',1,:svg_ol(Q)), N:CLR,,)')
 
   F0: customFF(1)
 
@@ -21,8 +19,7 @@ define(`customFF',`FlipFlopX(wid 10*L_unit ht FF_ht*L_unit,,
     line from T to (T,F0.W3) then to F0.W3.end
 
   NCLR: NOT_gate(right T.x-Serial.x from (Serial,F0.S1.end),N)
-    "CLEAR" wid 33bp__ at NCLR.start rjust 
-    line left last "".wid with .c at last "".n+(0,1.5bp__)
+    "svg_ol(CLEAR)" wid 33bp__ at NCLR.start rjust 
 
   CLK: NOT_gate(right T.x-Serial.x from NCLR.start+(0,-BUF_ht*3/2*L_unit))
     "CLOCK" at CLK.start rjust

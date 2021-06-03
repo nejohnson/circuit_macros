@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 9.5, copyright (c) 2021 J. D. Aplevich under      *
+* Circuit_macros Version 9.6, copyright (c) 2021 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -126,31 +126,31 @@ ifdef(`darrow_init',,
 `define(`darrow_init',
  `m4announceprocessor(`$0')
    ifdef(`darrow_',,`include(darrow.m4)')
-`# darrow_init begin'
    gen_init
 `$1'
-`# darrow_init end'')')
+`# darrow_init end'
+')')
 
                                 liblog.m4
 ifdef(`log_init',,
 `define(`log_init',
  `m4announceprocessor(`$0')
   ifdef(`liblog_',,`include(liblog.m4)')
-`# log_init begin'
   gen_init
 `$1'
-`# log_init end'')')
+`# log_init end'
+')')
 
                                 lib3D.m4
 ifdef(`threeD_init',,
 `define(`threeD_init',
  `m4announceprocessor(`$0')
   ifdef(`lib3D_',,`include(lib3D.m4)')
-`# threeD_init begin'
   gen_init
   setview(20,20,0)
 `$1'
-`# threeD_init end'')')
+`# threeD_init end'
+')')
 
                                 sfg graphs in libcct.m4
 define(`sfg_init',`cct_init
@@ -185,7 +185,7 @@ define(`SIdefaults',
 define(`latexcommand',`command "ifmpost(verbatimtex) `$1' ifmpost(etex)"')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 9.5: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 9.6: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -260,14 +260,15 @@ define(`m4c_',(-sin(rp_ang)))define(`m4d_',cos(rp_ang))')')
                         `setdir_( U|D|L|R|degrees,default R|L|U|D|degrees )
                                  set direction and default direction'
 define(`setdir_',
- `pushdef(`m4sdir',`ifelse(`$1',,`ifelse(`$2',,R,`$2')',`$1')')dnl
+ `pushdef(`m4sdir',`ifelse(`$1',,
+   `ifelse(`$2',,`ifdef(`m4rp_ang',m4rp_ang*rtod_,R)',`$2')',`$1')')dnl
   m4sd_ang = rp_ang; pushdef(`m4tdir',m4dir)dnl
 ifinstr(
  m4sdir,R,`rp_ang = 0; right_',
  m4sdir,L,`rp_ang = pi_; left_',
  m4sdir,U,`rp_ang = pi_/2; up_',
  m4sdir,D,`rp_ang = -pi_/2; down_',
-`rp_ang = prod_(`$1',dtor_)undefine(`m4rp_ang')dnl
+`rp_ang = prod_(m4sdir,dtor_)undefine(`m4rp_ang')dnl
  define(`m4a_',cos(rp_ang))define(`m4b_',sin(rp_ang))dnl
  define(`m4c_',(-sin(rp_ang)))define(`m4d_',cos(rp_ang))');dnl
  popdef(`m4sdir')')
@@ -385,6 +386,17 @@ define(`Loopover_',`ifelse(`$3',,,
 `pushdef(`$1',`$3')pushdef(`m4Lx',ifdef(`m4Lx',`incr(m4Lx)',1)) $2
 Loopover_(`$1',`$2',shift(shift(shift($@))))popdef(`m4Lx')popdef(`$1')')')
 
+                               `This is identical to Loopover_ and may be
+                                  a preferred name'
+                               `foreach_(`variable',actions,value1,value2,...)
+                                Repeat actions with variable set to each of
+                                value1, value2, ... in succession, setting
+                                macro m4Lx to 1, 2, ...; e.g.
+                                foreach_(`x',`print "m4Lx. x"',Tom,Dick,Mary)'
+define(`foreach_',`ifelse(`$3',,,
+`pushdef(`$1',`$3')pushdef(`m4Lx',ifdef(`m4Lx',`incr(m4Lx)',1)) $2
+foreach_(`$1',`$2',shift(shift(shift($@))))popdef(`m4Lx')popdef(`$1')')')
+
                                `Transfer m4 stack to new stack performing arg3
                                  stackexec_(`Source',`Dest',`actions')'
 define(`stackexec_',`ifdef(`$1',`$3`'dnl
@@ -458,28 +470,31 @@ define(`intersect_',`((($3.x-$1.x)*($3.y-$4.y)-($3.y-$1.y)*($3.x-$4.x))/\
    between `$1' and `$2')')
 
                                `Dashed line drawn in detail
-                                dashline(linespec,
+                                dashline(
+                                  linespec,
                                   thickness|<-|->|<->|color,
-                                  dash len, gap len,G)
+                                  dash len,
+                                  gap len,G)
                                 Arg5=G ends (but does not start)
-                                  the line with a gap'
+                                  the line with a gap
+                                Note: can change default direction'
 define(`dashline',`rpoint_(`$1')define(`m4opts',`$2')
   define(`m4dsh',`ifelse(`$3',,dashwid,abs(`$3'))')dnl
-  define(`m4ssv',`ifelse(`$4',,m4dsh/2,abs(`$4'))')dnl
+  define(`m4gap',`ifelse(`$4',,m4dsh/2,abs(`$4'))')dnl
   define(`m4lar',)define(`m4rar',)dnl
-  ifelse(m4xtract(`m4opts',<->),1,`define(`m4lar',<-)define(`m4rar',->)',
-    m4xtract(`m4opts',<-),1,`define(`m4lar',<-)',
-    m4xtract(`m4opts',->),1,`define(`m4rar',->)')dnl
-  if (m4dsh+m4ssv)==0 then { dashline_n = 1 } \
+  ifelse(m4xtract(`m4opts',<->),1,`define(`m4lar',<-)define(`m4rar',->)',dnl
+    m4xtract(`m4opts',<-),1,`define(`m4lar',<-)',dnl
+    m4xtract(`m4opts',->),1,`define(`m4rar',->)')
+  if (m4dsh+m4gap)==0 then { dashline_n = 1 } \
   else {dashline_n = max(1,\
-    round_(abs((rp_len ifelse(`$5',G,,+m4ssv))/(m4dsh+m4ssv))))}
-  dashline_f = (rp_len-(dashline_n ifelse(`$5',G,,-1))*m4ssv)/dashline_n
+    int(abs((rp_len ifelse(`$5',G,,+m4gap))/(m4dsh+m4gap))))}
+  dashline_f = (rp_len-(dashline_n ifelse(`$5',G,,-1))*m4gap)/dashline_n
   for m4ti=1 to dashline_n do {
     if m4ti==1 then { line m4opts m4lar to rvec_(dashline_f,0) } \
     else { if m4ti==dashline_n then { line m4opts m4rar to rvec_(dashline_f,0)}\
     else { line m4opts to rvec_(dashline_f,0) }}
     ifelse(`$5',G,,
-     `if m4ti < dashline_n then {')move to rvec_(m4ssv,0)ifelse(`$5',G,,})
+     `if m4ti < dashline_n then {')move to rvec_(m4gap,0)ifelse(`$5',G,,})
     } ')
 
                                `round(at location,line thickness,attributes)
@@ -618,11 +633,18 @@ define(`Vdiff_',`ifdpic(`$1'-(`$2'),
  ``$1'-(`$2'.x,`$2'.y)')')
                                `Product of vector and scalar: (V)*(s) with dpic,
                                 (V.x*s,V.y*s) with gpic'
-define(`Vsprod_',`ifdpic((`$1')*(`$2'),
+define(`Vsprod_',`ifdpic(`ifelse(`$2',0,0,`$2',1,(`$1'),(`$1')*(`$2'))',
  `(prod_(`$1'.x,`$2'),prod_(`$1'.y,`$2'))')')
                                `The x,y coordinate pair of a position'
 define(`Vcoords_',`(`$1').x,(`$1').y')
-
+                               `assign3([u],[v],[w],x,y,z); eg
+                                assign3(u,v,w,cross3D(x1,y1,z1,x2,y2,z2))
+                                assigns u = 4th arg, v = 5th arg, w = 6th arg,
+                                for nonblank u, v, or w'
+define(`assign3',
+`ifelse(`$1',,,`$1' = `$4')
+ ifelse(`$2',,,`$2' = `$5')
+ ifelse(`$3',,,`$3' = `$6')')
                                `binary_(n,[m])
                                 binary representation of n, padded to m bits
                                 if arg2 is nonblank'
@@ -731,6 +753,36 @@ define(`boxdim',`ifelse(`$2',v,`sum_(boxdim(`$1',h,`$3'),boxdim(`$1',d,0))',
                                  with m4x the final count'
 define(`m4inx',`define(`m4x',ifdef(`m4x',`incr(m4x)',1))m4x')
 
+                                `Drawing conveniences:'
+
+                                `PtoL( position, U|D|L|R|deg, lgth )
+                                 Generate a linespec from polar
+                                 info. Evaluates to `from position to
+                                 position+(Rect_(lgth,angle))' with lgth
+                                 default dimen_ and angle from arg2'
+define(`PtoL',`pushdef(`M4pos',ifelse(`$1',,Here,`$1'))dnl
+  ifinstr(ifelse(`$2',,R,`$2'),R,`pushdef(`m4c',1)pushdef(`m4s',0)',
+    `$2',U,`pushdef(`m4c',0)pushdef(`m4s',1)',
+    `$2',L,`pushdef(`m4c',-1)pushdef(`m4s',0)',
+    `$2',D,`pushdef(`m4c',0)pushdef(`m4s',-1)',
+    `pushdef(`m4c',`cosd(`$2')')pushdef(`m4s',`sind(`$2')')')dnl
+from M4pos to M4pos + (vscal_(ifelse(`$3',,dimen_,`$3'),m4c,m4s))dnl
+popdef(`m4s',`m4c',`M4pos')')
+
+                                `ToPos( position, U|D|L|R|deg, lgth )
+                                 Generate a linespec from polar
+                                 info. Evaluates to `from
+                                 position-(Rect_(lgth,angle)) to position'
+                                 with lgth default dimen_ and angle from arg2'
+define(`ToPos',`pushdef(`M4pos',ifelse(`$1',,Here,`$1'))dnl
+  ifinstr(ifelse(`$2',,R,`$2'),R,`pushdef(`m4c',1)pushdef(`m4s',0)',
+    `$2',U,`pushdef(`m4c',0)pushdef(`m4s',1)',
+    `$2',L,`pushdef(`m4c',-1)pushdef(`m4s',0)',
+    `$2',D,`pushdef(`m4c',0)pushdef(`m4s',-1)',
+    `pushdef(`m4c',`cosd(`$2')')pushdef(`m4s',`sind(`$2')')')dnl
+from M4pos - (vscal_(ifelse(`$3',,dimen_,`$3'),m4c,m4s)) to M4pos dnl
+popdef(`m4s',`m4c',`M4pos')')
+
                                 `String conveniences start here:'
                                 `xtract(string,substr1,substr2,...)
                                  extract substrings without deletion'
@@ -769,7 +821,17 @@ define(`setkey_',
      `pushdef(key_prefix`'$2,ifelse(`$4',,(substr(m4sktmp,0,index(m4sktmp,;))),
                                   substr(m4sktmp,0,index(m4sktmp,;))))')')dnl
   popdef(`m4xt')')
-define(`key_prefix',`m4')
+
+define(`key_prefix',`m4')       # Could be locally redefined
+
+                                `setkeys_(string,keysequence)
+                                 Invoke setkey_ on each of a sequence of terms.
+                                 keysequence is a ; -separated sequence
+                                 of terms of the form
+                                   identifier:default value:N
+                                 containing 3 fields separated by : '
+define(`setkeys_',`Loopover_(`M4Z',`setkey_(`$1',patsubst(M4Z,:,`,')) dnl',
+                             patsubst(`$2',;,`,'))')
 
                                 `String with exact typeset dimensions:
                                  Requires s_init(name), sinclude(filename.dim),
@@ -903,7 +965,7 @@ define(`hatchbox',`[ a = pmod((ifelse(`$4',,45,`$4')+90),180)-90
 
                                 `lbox(wid,ht,type)
                                  box oriented in current direction;
-                                 type= eg dotted'
+                                 arg3= eg dotted'
 define(`lbox',`pushdef(`m4bwd',ifelse(`$1',,boxwid,(`$1')))dnl
   pushdef(`m4bht',ifelse(`$2',,boxht,(`$2')))dnl
   line from rvec_(m4bwd,0) \
@@ -911,7 +973,8 @@ define(`lbox',`pushdef(`m4bwd',ifelse(`$1',,boxwid,(`$1')))dnl
     then to rvec_(0,m4bht/2) \
     then to rvec_(0,neg_(m4bht)/2) \
     then to rvec_(m4bwd,neg_(m4bht)/2) \
-    then to rvec_(m4bwd,0) `$3' popdef(`m4bwd')popdef(`m4bht') ')
+    then to rvec_(m4bwd,0) `$3' dnl
+    popdef(`m4bwd')popdef(`m4bht') ')
 
                                 `rotbox(wid,ht,type,[r=val|t=val])
                                  box oriented in current direction in [] block;
@@ -927,6 +990,7 @@ define(`lbox',`pushdef(`m4bwd',ifelse(`$1',,boxwid,(`$1')))dnl
 define(`rotbox',`[
   pushdef(`m4bw2',ifelse(`$1',,(boxwid/2),`(($1)/2)'))dnl
   pushdef(`m4bh2',ifelse(`$2',,(boxht/2) ,`(($2)/2)'))dnl
+  C: Here
   N: vec_(0, m4bh2)
   S: vec_(0,-m4bh2)
   E: vec_( m4bw2,0)
@@ -958,7 +1022,7 @@ define(`rotbox',`[
   SE: vec_( m4bw2,-m4bh2)
   NW: vec_(-m4bw2,m4bh2)
   SW: vec_(-m4bw2,-m4bh2)
-  line from E to NE then to NW then to SW then to SE then to E `$3' ')
+  Line: line from E to NE then to NW then to SW then to SE then to E `$3' ') dnl
   popdef(`m4bw2')popdef(`m4bh2') `$5' ]')
 
                                 `rotellipse(wid,ht,type)
@@ -1163,7 +1227,7 @@ define(`m4shadedpverts',`
 ifelse($3,,,`$1[$2]: patsubst(`$3',|,`,') define(`m4vx',$2)
 m4shadedpverts(`$1',incr(`$2'),shift(shift(shift($@))))')')
 
-define(`color255',`round_((`$1')*255),round_((`$2')*255),round_((`$3')*255)')
+define(`color255',`int((`$1')*255+0.5),int((`$2')*255+0.5),int((`$3')*255+0.5)')
 
                                 `like shade(,) but without the argument:
                                  beginshade(gray value)
@@ -1171,7 +1235,7 @@ define(`color255',`round_((`$1')*255),round_((`$2')*255),round_((`$3')*255)')
                                  endshade'
 define(`beginshade',`define(`m4_shade',`ifelse(`$1',,`fillval',`($1)')')dnl
   ifelse(m4picprocessor,gpic,
-   `command sprintf("\special{sh %g}",1-m4_shade)',
+   `command sprintf("`\special{sh %g}'",1-m4_shade)',
   m4postprocessor,mfpic,
    `ifelse(`$1',0,
     `command "\gfill\draw\lclosed"',
@@ -1180,32 +1244,32 @@ define(`beginshade',`define(`m4_shade',`ifelse(`$1',,`fillval',`($1)')')dnl
   m4postprocessor,mpost,
    `command "def Y="',
   m4postprocessor,svg,
-   `command sprintf("<g fill=\"rgb(%g,%g,%g)\">",\
+   `command sprintf(`"<g fill=\"rgb(%g,%g,%g)\">"',\
       color255(m4_shade,m4_shade,m4_shade) )',
   m4postprocessor,pgf,
    `command "\global\let\dpicshdraw=\dpicdraw\global\def\dpicdraw{}"
     command "\global\def\dpicstop{--}"
-    command sprintf("\dpicshdraw[fill=white!%g!black]",m4_shade*100)',
+    command sprintf(`"\dpicshdraw[fill=white!%g!black]"',m4_shade*100)',
   m4postprocessor,pstricks,
-   `command sprintf("\newgray{m4fillv}{%g}",m4_shade)
-    command sprintf("\pscustom[fillstyle=solid,fillcolor=m4fillv]{%%")',
+   `command sprintf(`"\newgray{m4fillv}{%g}"',m4_shade)
+    command sprintf(`"\pscustom[fillstyle=solid,fillcolor=m4fillv]{%%"')',
   m4postprocessor,postscript,
-   `command "/endstroke {}def /npath {}def newpath"')dnl
+   `command `"/endstroke {}def /npath {}def newpath"'')dnl
 ')')
 
 define(`endshade',
  `ifelse(m4postprocessor,pstricks,
    `command "}%"',
   m4postprocessor,postscript,
-   `command sprintf(" gsave %g setgray fill grestore",m4_shade)
-    command "/endstroke {ostroke} def /npath {newpath} def endstroke"',
+   `command sprintf(`" gsave %g setgray fill grestore"',m4_shade)
+    command `"/endstroke {ostroke} def /npath {newpath} def endstroke"'',
   m4postprocessor,pgf,
    `command "cycle; \global\let\dpicdraw=\dpicshdraw\global\def\dpicstop{;}"',
   m4postprocessor,svg,
    `command "</g>"',
   m4postprocessor,mpost,
    `command "enddef; def drw= enddef; def X=--enddef;"
-    command sprintf("fill Y cycle withcolor %gwhite;",m4_shade)
+    command sprintf(`"fill Y cycle withcolor %gwhite;"',m4_shade)
     command "def drw=draw enddef; def X=;enddef; Y;"dnl
 ')')
                                 `gshade(gray value,A,B,...,Z,A,B) (Note last
@@ -1222,9 +1286,20 @@ define(`gpolyline',`1-(`$1') between `$2' and `$3' \
 
                                 `m4fshade(gray value,closed curve) internal'
 ifelse(m4picprocessor,gpic,
- `define(`m4fshade',`shade(ifelse(`$1',,0,`$1'),`$2')')',
+ `define`m4fshade',`shade(ifelse(`$1',,0,`$1'),`$2')')',
 m4postprocessor,xfig,
  `define(`m4fshade',``$2' fill ifelse(`$1',,0,`$1')')',
+ `define(`m4fshade',``$2' dnl
+   ifdef(`r_',`shaded rgbstring(r_,g_,b_)',`fill ifelse(`$1',,0,`$1')')')')
+
+ifelse(0,1,`
+ifelse(m4picprocessor,gpic,
+ `define`m4fshade',`shade(ifelse(`$1',,0,`$1'),`$2')')',
+m4postprocessor,xfig,
+ `define(`m4fshade',``$2' fill ifelse(`$1',,0,`$1')')',
+m4postprocessor,pdf,
+ `define(`m4fshade',``$2' dnl
+   ifdef(`r_',`shaded(r_,g_,b_)',`fill ifelse(`$1',,0,`$1')')')',
 m4postprocessor,svg,
  `define(`m4fshade',
   `ifdef(`r_',`rgbfill(color255(r_,g_,b_),`$2')',
@@ -1232,15 +1307,17 @@ m4postprocessor,svg,
 `define(`m4fshade',
  `ifdef(`r_',`rgbfill(r_,g_,b_,`$2')',
              `shade(ifelse(`$1',,0,`$1'),`$2')')')')
+')
 
-                                `open_arrow(linespec, ht, wid)
+                                `open_arrow(linespec, ht, wid, head attribs)
                                  arrow with outlined head'
 define(`open_arrow',`arrow invis `$1'
-     m4oatx = Here.x - last arrow.start.x; m4oaty = Here.y - last arrow.start.y
-     m4oatr = (ifelse(`$3',,arrowwid,`$3'))/vlength(m4oatx,m4oaty)/2
-     line from last arrow.start to Here chop 0 chop ifelse(`$2',,arrowht,`$2')
-     line from last arrow.end to Here+(-m4oaty*m4oatr,m4oatx*m4oatr) \
-       then to Here-(-m4oaty*m4oatr,m4oatx*m4oatr) then to last arrow.end ')
+  m4oatx = Here.x - last arrow.start.x; m4oaty = Here.y - last arrow.start.y
+  m4oatr = (ifelse(`$3',,arrowwid,`$3'))/vlength(m4oatx,m4oaty)/2
+  line from last arrow.start to Here chop 0 chop ifelse(`$2',,arrowht,`$2')
+  line from last arrow.end to Here+(-m4oaty*m4oatr,m4oatx*m4oatr) \
+    then to Here-(-m4oaty*m4oatr,m4oatx*m4oatr) \
+    then to last arrow.end `$4'')
 
                                 `elchop(E,A) chop for ellipses
                                  evaluates to "chop r" where r is the distance
@@ -1390,12 +1467,17 @@ define(`M4LET',`LCtangent((M4LP.x/m4LEta,M4LP.y/m4LEtb),`(0,0)',1,`$5')')dnl
 define(`langle',
 `atan2(M4Pos(`$2').y-M4Pos(`$1').y,M4Pos(`$2').x-M4Pos(`$1').x)')
 
-                                `ArcAngle(Pos1,Pos2,Pos3,radius,attributes)
+                                `ArcAngle(Pos1,Pos2,Pos3,
+                                  radius,attributes,label)
                                  arc angle symbol drawn ccw at Pos2
                                  arg4: radius from Pos2
-                                 arg5: line attributes, e.g. thick linethick/2'
+                                 arg5: line attributes, e.g. thick 0.4 ->
+                                 arg6: label (or other object) at mid-arc
+                                   e.g., ArcAngle(A,B,C,,,"$ABC$" ljust ) '
 define(`ArcAngle',`arcr(`$2',ifelse(`$4',,arcrad,`$4'),
- langle(`$2',`$1'),langle(`$2',`$3'),`$5') ')
+ langle(`$2',`$1'),langle(`$2',`$3'),`$5')
+ ifelse(`$6',,,`move to `$2'+ (rect_(ifelse(`$4',,arcrad,`$4')+textoffset,
+      (langle(`$2',`$1')+langle(`$2',`$3'))/2)); `$6'') ')
 
                                 `RightAngle(Pos1,Pos2,Pos3,linelen,attributes)
                                  Draw a right angle symbol at Pos2
@@ -1505,9 +1587,10 @@ define(`m4scale_',`define(`m4SC',`ifelse(`$2',,I,`substr(`$2',0,1)')')dnl
                                 same arguments'
 ifdpic(`
 define(`fitpoints',`defdfitpoints
-dfitpoints($@)')
+  dfitpoints($@)')
 define(`defdfitpoints',`ifdef(`dfitpoints__',,`define(`dfitpoints__')dnl
-patsubst(`define dfitpoints {
+patsubst(`## pic fit curve macros
+define dfitpoints {
   if "|3"=="" then { m_dfit=0 } else { m_dfit=|3 }
   if "|5"=="" then { mP_dfit=0 } else { mP_dfit=|5 }
   n_dfit = |2; np_dfit = n_dfit-m_dfit
@@ -1555,7 +1638,8 @@ define dfitcurve { if "|4"=="" then { m_dfit=0 } else { m_dfit=|4 }
     for i_dfit=2 to np_dfit-2 do { continue to M4P_[i_dfit] }
     continue to 27/32 between M4P_[np_dfit-2] and M4P_[np_dfit-1] \
       then to 21/32 between M4P_[np_dfit-1] and M4P_[np_dfit] \
-      then to M4P_[np_dfit]) }',|,$) ')
+      then to M4P_[np_dfit]) }
+` ## end fit curve defs'',|,$) ')
   dfitcurve($@) ')
 ')
 

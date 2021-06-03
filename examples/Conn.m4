@@ -65,5 +65,4 @@ B: [
   { `"\tt tbox(V\_1,{,},<>)"' at last [].s below }
 ] with .nw at T.sw+(0,-0.2)
 
-
 .PE

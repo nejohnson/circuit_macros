@@ -3,6 +3,7 @@
 log_init
 include(ics.m4)
 iflatex(`ifpsfrag(,`latexcommand({\sf)')')
+maxpswid = 10
 
 define(`dimen_',0.5)
 define(`elen_',dimen_)

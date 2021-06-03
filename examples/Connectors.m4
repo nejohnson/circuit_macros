@@ -1,9 +1,10 @@
 .PS
-# Connectors
+# Connectors.m4
 log_init
 include(ics.m4)
 
   ifelse(ifpgf(T)`'ifpstricks(T)`'ifpsfrag(T),T,`command "{\small\sf"')
+
 # ArduinoUno
  Ar:  ArduinoLeonardo #with .sw at last [].se+(0.25,0)
 

@@ -17,7 +17,7 @@ cct_init
   {"\tt $\ldots$(i,below\_,O)" at last line + (0,-0.20)}
   }
 
-  move down_ 0.60
+  move down_ 0.50
  {right_
   resistor; b_current(i,,,E)
   {"\tt b\_current(i,{,},E)" wid 1.2 at last line + (0,-0.20)}
@@ -32,7 +32,7 @@ cct_init
   {"\tt $\ldots$(i,below\_,O,E)" at last line + (0,-0.20)}
   }
 
-  move down_ 0.60
+  move down_ 0.55
  {right_
   del = 0.55
   inductor; larrow(i)

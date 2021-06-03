@@ -29,9 +29,9 @@ define(`dimen_',dimen_*4/5)
 #                               Grid
   ifdpic(`linethick_(0.4)',`linethick_(0)')
   for i=0 to picwid/g do { line color "lightgray" up picht from (i*g,0) }
-  for i=0 to picwid/g by 10 do { sprintf("%g",i) at (i*g,0) below }
+  for i=0 to picwid/g by 10 do { sprintf(tsf(%g),i) at (i*g,0) below }
   for i=0 to picht/g do { line color "lightgray" right picwid from (0,i*g) }
-  for i=0 to picht/g by 10 do { sprintf("%g",i) at (0, i*g) rjust }
+  for i=0 to picht/g by 10 do { sprintf(tsf(%g),i) at (0, i*g) rjust }
   linethick_(0.8)
 
 ifdpic(`

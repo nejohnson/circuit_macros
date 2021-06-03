@@ -17,7 +17,6 @@ log_init
   "svg_it(Sel)" at last [].Sel.end ljust above
 
   left_; Mux(4,,LNOE) with .c at last [].c+(0.9,0)
-  { line right 8bp__ at last [] . 1nd last ""+(-10bp__,4bp__) }
   "`left_; Mux'(4,,LNOE)" at last [].s +(0,-20bp__)
   "svg_it(In0)" at last [].In0.end above
   "svg_it(NOE)" at last [].NOE.end +(4bp__,0) below

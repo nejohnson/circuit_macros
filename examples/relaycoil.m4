@@ -3,7 +3,7 @@
 cct_init
 
   spc = dimen_/3
-{ relaycoil; S: "\tt re{}laycoil" at last [].s+(0,-20bp__)
+{ relaycoil; S: `"\tt relaycoil"' at last [].s+(0,-16bp__)
   { "\sl V1" wid 10bp__ at last [].V1 rjust
     "\sl V2" at last [].V2 ljust }
   K: relaycoil(NX) with .nw at last [].ne+(spc*4,0); "\tt (NX)" at (last [],S)
@@ -20,10 +20,12 @@ cct_init
   { "\sl V1" at last [].V1 rjust; "\sl V2" at last [].V2 rjust }
   relaycoil(BXSR) with .nw at last [].ne+(spc*2,0); "\tt (BXSR)" at (last [],S)
   { "\sl V1" at last [].V1 ljust; "\sl V2" at last [].V2 ljust }
-  relaycoil(SR) with .nw at last [].ne+(spc*4,0); "\tt (SR)" at (last [],S)
+  relaycoil(SR) with .nw at last [].ne+(spc*3,0); "\tt (SR)" at (last [],S)
   relaycoil(SO) with .nw at last [].ne+(spc,0); "\tt (SO)" at (last [],S)
   relaycoil(SOR) with .nw at last [].ne+(spc,0); "\tt (SOR)" at (last [],S)
+  relaycoil(PC) with .nw at last [].ne+(spc,0); "\tt (PC)" at (last [],S)
   }
+  spc = dimen_/4
 {
   move down_ 3/4; right_
   relaycoil(HS); S: "\tt (HS)" at last [].s+(0,-12bp__)
@@ -35,6 +37,7 @@ cct_init
   relaycoil(RH) with .nw at last [].ne+(spc,0); "\tt (RH)" at (last [],S)
   relaycoil(TH) with .nw at last [].ne+(spc,0); "\tt (TH)" at (last [],S)
   relaycoil(EL) with .nw at last [].ne+(spc,0); "\tt (EL)" at (last [],S)
+  relaycoil(MR) with .sw at last [].se+(spc,0); "\tt (MR)" at (last [],S)
   }
 
 .PE

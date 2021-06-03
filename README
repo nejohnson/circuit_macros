@@ -1,5 +1,5 @@
 
-* Circuit_macros Version 9.5, copyright (c) 2021 J. D. Aplevich under      *
+* Circuit_macros Version 9.6, copyright (c) 2021 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -197,11 +197,11 @@ INTEGRATION WITH OTHER TOOLS:
   at https://pypi.org/project/pycirkuit/ and
   https://github.com/orestesmas/pycirkuit.  For an
   introduction, look at the FOSDEM video by Orestes Mas:
-  https://ftp.osuosl.org/pub/fosdem/2020/H.2215/pycirkuit.webm
+  https://archive.fosdem.org/2020/schedule/event/pycirkuit/
 
   A python build-automation tool, m4cm, by Peter Jan Randewijk is at
-  https://m4cmpy.wordpress.com/
-  with very clear instructions about getting started with Circuit_macros at
+  https://m4cmpy.wordpress.com/ and very clear instructions about getting
+  started with Circuit_macros are at
   https://m4cmpy.wordpress.com/2020/02/23/getting-started-with-m4-circuit-macros/
 
   Fabrice Salvaire has a blog and a useful bash script at
@@ -231,12 +231,15 @@ INTEGRATION WITH OTHER TOOLS:
   LaTeX automation tools are discussed at, for example, 
   http://tex.stackexchange.com/questions/64/tools-for-automating-document-compilation
 
-  Mac users:
-  A previewer app for Mac OS X written by Collin J. Delker is available at
-  http://www.collindelker.com/wp/2013/04/circuit_macros_previewer/
-
   A Windows batch file for Circuit_macros is found at
   http://someonehasdonethis.blogspot.ca/2012/12/a-solution-for-drawing-circuit-diagrams.html
+
+  Mac users:
+  A nice description of a Mac installation is at
+  https://www.hamish.science/2020/06/24/circuitmacros
+
+  A previewer app for Mac OS X written by Collin J. Delker is available at
+  http://www.collindelker.com/wp/2013/04/circuit_macros_previewer/
 
 VARIATIONS
   Macros such as these inevitably will be modified to suit individual

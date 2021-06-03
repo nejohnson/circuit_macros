@@ -48,8 +48,7 @@ Vcc:dot; "+5 svg_norm(V)" ljust at last [].e
   line right (N.y-S.y)/2+dimen_/2 from Q3.C
 Z: dot
   lw = 1.05
-  "svg_it(Z = X1 . X2 . X3)" wid lw ljust
-  line left lw*0.73 from last "".ne+(0,2*textoffset)
+  "svg_it(Z = svg_ol(X1 . X2 . X3))" wid lw ljust
 
  command "</g>" # end font
 .PE

@@ -1,6 +1,6 @@
 .PS
 # Chuck.m4
-threeD_init s_init(Views) sinclude(tst.dim)
+gen_init s_init(Views) sinclude(tst.dim)
 #
 #################################################################
 divert(-1)

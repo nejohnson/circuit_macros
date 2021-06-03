@@ -1,6 +1,6 @@
 .PS
 # Windings.m4
-cct_init(svg_font(sans-serif,11bp__))
+cct_init(svg_font(sans-serif,10bp__))
 textoffset = 3bp__
 
 define(`vlight',`rgbstring(0.9,0.9,0.9)')

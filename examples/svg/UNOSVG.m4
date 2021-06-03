@@ -507,8 +507,8 @@ Pwr: [
    "LP2985-33DBVR" at U2.s below
    "U2" above ljust at U2.nw
    "3" above rjust at U2.w; line left del from U2.w then up_ lg_pinsep; dot
-   "ON/OFF" at U2.w ljust
-   line right_ textht*0.66*3 from U2.w+(textht*0.66*5,textht)
+   "ON/svg_ol(OFF)" at U2.w ljust
+#  line right_ textht*0.66*3 from U2.w+(textht*0.66*5,textht)
   U2P2: U2.w+(0,-lg_pinsep); "2" at U2P2 above rjust; "GND" at U2P2 ljust
    line from U2P2 left del then down_ del
   G15: ground(,T,E); "GND" at last line.c below

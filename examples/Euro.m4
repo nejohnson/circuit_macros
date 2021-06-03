@@ -1,13 +1,5 @@
-% Euro symbol; process this file as follows:
-% m4 Euro.m4 > Euro.pic; dpic -p Euro.pic > Euro.tex ; latex Euro; dvips Euro
-\documentclass{article}
-\usepackage{pstricks}
-\usepackage{boxdims,xcolor}
-\pagestyle{empty}
-\thispagestyle{empty}
-\begin{document}
-\noindent\vspace{2ex}
 .PS
+#Euro.m4
 include(pstricks.m4)
 gen_init
 divert(-1)
@@ -135,4 +127,3 @@ move
 euro_symbol(ht=72bp__*2; aspect=1.0; slant=15)
 
 .PE
-\end{document}
