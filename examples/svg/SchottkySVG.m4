@@ -1,5 +1,5 @@
-% SchottkySVG.m4
 .PS
+# SchottkySVG.m4
 # 4-input positive NAND: the Schottky option for transistors (TI TTL data book)
 cct_init(svg_font(sans-serif,11bp__,1bp__))
 

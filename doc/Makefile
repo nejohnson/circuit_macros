@@ -20,6 +20,7 @@ PICTEX = \
   Series.tex ShiftRMan.tex Sinus.tex SourcesMan.tex SwitchesMan.tex \
   Taps.tex TgateMan.tex Thermal.tex Tline.tex \
   VariableMan.tex WindingsMan.tex Workflow.tex XformMan.tex \
+  arrowex.tex \
   bitr.tex bi_trans.tex bistableMan.tex \
   currents.tex eboxdims.tex fbfilter.tex fetMan.tex lrarrows.tex \
   MoreTableMan.tex mplex.tex opampex.tex quick.tex \

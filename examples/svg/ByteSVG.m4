@@ -1,5 +1,5 @@
-% Byte.m4
 .PS
+# Byte.m4
 gen_init(svg_font(sans-serif,11bp__))
 boxht = 0.2
 boxwid = 3.5

@@ -51,9 +51,9 @@ ifinstr(`$3',y,,`<hr>')')
 --------------------------------------------------------------------- -->
 
 <BODY>
-<table cellpadding="0" cellspacing="0" width="700px" border="0" align="center" >
-<tr>
-<td>
+<table cellpadding="0" cellspacing="0"
+ width="700px" border="0" align="center" ><tr><td>
+
 <H2>SVG Circuit_macros examples, Version XXX</H2>
 <hr>
 
@@ -193,7 +193,6 @@ There are a number of other issues:
   and
   https://www.toptal.com/designers/htmlarrows/math/
   -->
-<hr width="100%" align="left">
 <table cellpadding="2" cellspacing="0" width="75%" >
 <tr>
 <td width="10%"> m4tt svg_alpha</g> <td align="left"> changecom(,)&`#'945;changecom(`#')
@@ -253,6 +252,7 @@ There are a number of other issues:
 <td width="10%"> m4tt svg_rparen</g> <td align="left"> changecom(,)&`#'41;changecom(`#')
 <td width="10%"> m4tt svg_circ</g> <td align="left"> changecom(,)&`#'710;changecom(`#')
 <td width="10%"> m4tt svg_deg</g> <td align="left"> changecom(,)&`#'176;changecom(`#')
+<td width="10%"> m4tt svg_grave</g> <td align="left"> changecom(,)&`#'96;changecom(`#')
 </tr>
 </table>
 <table cellpadding="2" cellspacing="0" width="75%" >
@@ -262,7 +262,6 @@ There are a number of other issues:
 <td width="8%"> m4tt svg_thinsp</g> <td width="50px" align="left"> |changecom(,)&`#'8201;changecom(`#')|
 </tr>
 </table>
-<hr width="100%" align="left">
 
   </ul>
   <li> Inkscape: It may be efficient to define elements by macro and to
@@ -301,16 +300,13 @@ There are a number of other issues:
 <hr>
 
 cfig(ResistorsSVG,
-  Resistors, showing some variations)
+  Resistors, showing some variations and the ebox)
 
 cfig(CapacitorsSVG,
   Capacitors)
 
 cfig(InductorsSVG,
   Inductors)
-
-cfig(MoreTableSVG,
-  Some other two-terminal elements)
 
 cfig(DiodesSVG,
   Diodes: a m4tt`'K</g> in the second argument draws an open
@@ -319,11 +315,11 @@ cfig(DiodesSVG,
 cfig(EmarrowsSVG,
   Radiation arrows)
 
+cfig(VariableSVG,
+  Arrows and marks for showing variability)
+
 cfig(SourcesSVG,
   Sources and source-like elements)
-
-cfig(VariableSVG,
-  Arrows and marks indicating variability)
 
 cfig(AmpTableSVG,
   Macros m4tt`'amp`,' delay</g>`,' and m4tt`'integrator</g>)
@@ -331,21 +327,24 @@ cfig(AmpTableSVG,
 cfig(FusesSVG,
   Macros m4tt`'fuse</g> and m4tt`'cbreaker</g>)
 
-cfig(SwitchesSVG,
-  The switch macros; m4tt`'switch(`,'`,'`,'L|B|D)</g> is a wrapper
-      for m4tt`'lswitch</g>`,' m4tt`'bswitch</g>`,' and m4tt`'dswitch</g>)
+cfig(MoreTableSVG,
+  Additional two-terminal elements)
 
 cfig(GroundsSVG,
   Ground symbols)
 
+cfig(SwitchesSVG,
+  The switch macros; m4tt`'switch(`,'`,'`,'L|B|D)</g> is a wrapper
+      for m4tt`'lswitch</g>`,' m4tt`'bswitch</g>`,' and m4tt`'dswitch</g>)
+
 cfig(AntennasSVG,
   Antenna symbols)
 
-cfig(AudioSVG,
-  Audio elements)
-
 cfig(OpampSVG,
   The opamp)
+
+cfig(AudioSVG,
+  Audio elements)
 
 cfig(XformSVG,
   The transformer element`,' drawing direction down)
@@ -438,15 +437,15 @@ cfig(ex18SVG,
      (illustrating m4tt`'opamp`,' diode`,' resistor`,' ground`,'</g>
      and labels))
 
-cfig(MCSVG,
-  A three-phase switched AC-AC converter and a DC-DC converter)
-
 cfig(ex10SVG,
   Non-planar graph and bistable circuit
      (illustrating the m4tt`'crossover</g> macro and colored elements))
 
 cfig(ThreeSVG,
   Three-phase oscillator)
+
+cfig(MCSVG,
+  A three-phase switched AC-AC converter and a DC-DC converter)
 
 cfig(ex17SVG,
   A repetitive network created by Pic looping and
@@ -506,17 +505,17 @@ cfig(lcctSVG,
       "An Approach to Drawing Circuit Diagrams for Text Books`,'"
       Tugboat (12)1`,' March 1991`,' pp. 66-69)
 
-cfig(UNOSVG,
-  An Arduino UNO circuit adapted and redrawn)
-  <!--
-  m4tt`'https://content.arduino.cc/assets/UNO-TH_Rev3e_sch.pdf</g>
-  -->
-
 cfig(TubediagsSVG,
   Electron-tube diagrams: a few bottom-view base diagrams`,'
       a generic triode test circuit`,' and a 25-watt audio amplifier adapted
       from F. Langford-Smith`,' <i>Radiotron Designers Handbook</i>`,' fourth
       edition`,' Harrison`,' NJ: Radio Corporation of America`,' 1952)
+
+cfig(UNOSVG,
+  An Arduino UNO circuit adapted and redrawn)
+  <!--
+  m4tt`'https://content.arduino.cc/assets/UNO-TH_Rev3e_sch.pdf</g>
+  -->
 
 cfig(sfgSVG,
   Signal-flow graphs)
@@ -533,7 +532,7 @@ cfig(DecoderSVG,
 cfig(ex21SVG,
   Some flip-flops)
 
-cfig(MultiplexerSVG,
+cfig(MultiplexerSVGfor showing
   Multiplexer)
 
 cfig(DemultiplexerSVG,
@@ -555,7 +554,7 @@ cfig(AlogixSVG,
       The function tree is drawn`,' then a row or column of inputs`,' then
       the connections. The default result is on the left`,'
       a custom element at the top`,' and a tree of gates only is shown
-      on the right.  THe lower examples illustrate the L`,' R`,' and V options.)
+      on the right.)
 
 cfig(ABlogixSVG,
   The m4tt`'Autologix</g> macro can draw inputs on the left but
@@ -617,21 +616,23 @@ cfig(ex09SVG,
       specifies the arc to be dimensioned and the second argument is
       the outward radial offset of the dimension arrow arc.)
 
-cfig(PlateSVG,
-  Dimensioning with tolerances according to ASME Y14.5)
+cfig(ex05SVG,
   Use of m4tt`'darrow</g> and m4tt`'Darc</g>)
 
-cfig(ex05SVG,
+cfig(PlateSVG,
+  Dimensioning with tolerances according to ASME Y14.5)
   Use of m4tt`'darrow</g> and m4tt`'Darc</g>)
 
 cfig(LoglogSVG,
   A graph drawn using the pic language) 
 
 cfig(GeometrySVG,
-  A plane geometry example`,' and an illustration of a Lyapunov function) 
+  Plane geometry examples and an illustration of a Lyapunov function) 
 
+<!--
 #cfig(LyapSVG,
 #  Illustrating a Lyapunov function)
+-->
 
 cfig(randomSVG,
   Testing random numbers)

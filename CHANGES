@@ -1,5 +1,9 @@
 CHANGES
 
+Version 9.7: Improved shadebox macro and a bugfix. Experimental single-line
+  diagram elements. Revised fitcurve. New options for resistor, capacitor,
+  ebox, xtal. Tweaked addtaps. Convert web version of Circuit_macros.pdf
+  to html. New macro sarrow.
 Version 9.6: Tweaked svg examples; macros lg_bartxt, opamp, beginshade,
   endshade, relaycoil, inductor, source, rotbox; files lib3D, libgen. New
   macros DIP, g_fet, Fe_fet, shielded, setkeys_, Deltasymbol, Ysymbol,

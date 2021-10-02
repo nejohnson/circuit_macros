@@ -99,6 +99,10 @@ PDFLTXSRC=printf "|documentclass[11pt]{standalone}\n\
 |pagestyle{empty}|thispagestyle{empty}\n\
 |begin{document}|noindent|input{"$*".tex}|end{document}\n" | $(BS)
 
+# [dvipsnames]{xcolor} defines the colors near the end of:
+# https://steeven9.github.io/USI-LaTeX/html/packages_hyperref_babel_xcolor3.html
+# Better: use adjusted colors from http://latexcolor.com/
+
 LTXFILE=printf "|documentclass[11pt]{article}\n\
 |usepackage[dvipsnames]{xcolor}\n\
 |usepackage{times,boxdims,graphicx,pstricks}\n\
@@ -255,7 +259,7 @@ clobber:	clean
       do (if test -d $$dir ; then cd $$dir; make clobber; fi) ; done
 	rm -f *.warn
 	rm -f examples.pdf
-	rm -rf index.html html basenames *.png* dist zips htmlfiles
+	rm -rf index.html html basenames *.png* dist zips htmlfiles svgfiles
 	rm -rf $(TMP)/Cir* $(ECETMP)/Cir* $(ECEDIR)
 	if test -f Incl.pdf ; then \
       mv Incl.pdf Incl.pdx; rm -f *.pdf; mv Incl.pdx Incl.pdf ; fi

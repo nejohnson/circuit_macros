@@ -30,7 +30,7 @@ DIPs: [
   { arrow <- from DIP0.Pin8 up 0.25 right 0.2 ; "svg_it(`Pin8')" above ljust }
 
   { "svg_tt(`DIP(32,direct=R;bodywid=0.5*scale)')" ljust \
-      at DIP32.sw - (0,10bp__) }
+      at DIP32.sw - (20bp__,10bp__) }
   { arrow <- right 0.2 from DIP32.Pin1; "svg_it(`Pin1')" ljust }
   { spline <- right 0.2 then right 0.1 up 0.1 from DIP32.Pin32
     "svg_it(`Pin32')" ljust }

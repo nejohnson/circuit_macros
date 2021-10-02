@@ -35,6 +35,8 @@ vm = 0.28
    {thermocouple ; move;"`thermocouple '" ljust }
 #  move up 0.10 right_ hm
 #  {arrester ; move ;"`arrester '" ljust}
+   move right_ hm
+   {xtal ; move ;"`xtal '" ljust}
 }
 
  command "</g>" # end font
