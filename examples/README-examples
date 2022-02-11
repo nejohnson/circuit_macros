@@ -56,4 +56,4 @@ The xfig subdirectory contains the file xfig/xfiglib.fig, which contains
 elements in xfig 3.2 format produced by dpic for importing into xfig.
 
 SVG: Look in the svg directory for an experimental configuration file and
-examples.
+examples.  Type "make" in the svg directory to see the examples.

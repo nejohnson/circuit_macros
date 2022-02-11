@@ -1,5 +1,9 @@
 CHANGES
 
+Version 9.8: Changes to libSLD macros, with descriptions
+  added to the manual.  Tweaked macros ArcAngle, opamp, inductor, cross,
+  crossover, diode, rs_box, r_text, Deltasymbol, arrester, dswitch,
+  macros employing sc_draw.
 Version 9.7: Improved shadebox macro and a bugfix. Experimental single-line
   diagram elements. Revised fitcurve. New options for resistor, capacitor,
   ebox, xtal. Tweaked addtaps. Convert web version of Circuit_macros.pdf

@@ -55,6 +55,13 @@ ifinstr(`$3',y,,`<hr>')')
  width="700px" border="0" align="center" ><tr><td>
 
 <H2>SVG Circuit_macros examples, Version XXX</H2>
+
+<A HREF="../../index.html">Home</A>
+&#62;
+<A HREF="examples.html">Examples</A>
+&#62;
+<A HREF="examplesSVG.html">SVG</A>
+
 <hr>
 
 <p>
@@ -309,7 +316,7 @@ cfig(InductorsSVG,
   Inductors)
 
 cfig(DiodesSVG,
-  Diodes: a m4tt`'K</g> in the second argument draws an open
+  Diodes: appending a m4tt`'K</g> to the second argument draws an open
  arrowhead)
 
 cfig(EmarrowsSVG,
@@ -334,8 +341,9 @@ cfig(GroundsSVG,
   Ground symbols)
 
 cfig(SwitchesSVG,
-  The switch macros; m4tt`'switch(`,'`,'`,'L|B|D)</g> is a wrapper
-      for m4tt`'lswitch</g>`,' m4tt`'bswitch</g>`,' and m4tt`'dswitch</g>)
+  The switch macros; m4tt`'switch(`,'`,'`,'L|B|D,attribs)</g>
+    is a wrapper for m4tt`'lswitch</g>`,' m4tt`'bswitch</g>`,'
+    and m4tt`'dswitch</g>)
 
 cfig(AntennasSVG,
   Antenna symbols)
@@ -585,8 +593,10 @@ cfig(GrayCodeSVG,
   Gray code 10-bit encoder disk pattern`,'
   and a crossbar switch)
 
+<!--
 #cfig(CrossbarSVG,
 #  A crossbar switch)
+-->
 
 cfig(ByteSVG,
   Elementary splines)
@@ -597,7 +607,7 @@ cfig(RotboxSVG,
      draws a box in the current direction)
 
 cfig(ex06SVG,
-  Crosshatching by m4tt`'for</g> loops)
+  Crosshatching)
 
 cfig(ex09SVG,
   Illustrating the macro
@@ -616,18 +626,18 @@ cfig(ex09SVG,
       specifies the arc to be dimensioned and the second argument is
       the outward radial offset of the dimension arrow arc.)
 
-cfig(ex05SVG,
-  Use of m4tt`'darrow</g> and m4tt`'Darc</g>)
-
 cfig(PlateSVG,
   Dimensioning with tolerances according to ASME Y14.5)
   Use of m4tt`'darrow</g> and m4tt`'Darc</g>)
 
+cfig(ex05SVG,
+  Use of m4tt`'darrow</g> and m4tt`'Darc</g>)
+
 cfig(LoglogSVG,
-  A graph drawn using the pic language) 
+  Graphs drawn using the pic language) 
 
 cfig(GeometrySVG,
-  Plane geometry examples and an illustration of a Lyapunov function) 
+  Plane geometry examples) 
 
 <!--
 #cfig(LyapSVG,
@@ -643,14 +653,15 @@ cfig(expSVG,
       the <i>y1`,'z1</i> plane by sighting along the x1 axis.)
 
 cfig(graysurfSVG,
-  Plotting surfaces using gray scales.  A sort algorithm
-     determines plotting order)
+  Plotting surfaces using gray scales)
 
 cfig(shapesSVG,
   Basic shapes)
 
+<!--
 #fig(AntiqueClockSVG,
 # An antique clock face)
+-->
 
 cfig(cscSVG,
   Conestoga Sailing Club (illustrating the filling of arbitrary shapes)`,'
@@ -684,14 +695,19 @@ cfig(SierpinskiSVG,
   The Sierpinski triangle and a Cayley graph:
     tests of pic macro recursion)
 
+cfig(EscherSVG,
+  Two Escher-like objects)
+
 cfig(recycleSVG,
   Modest repetition and partial fill)
 
 cfig(ex15SVG,
   Simple diagrams that are easily drawn by looping)
 
+<!--
 cfig(CountingSVG,
   An example of enumeration)
+-->
 
 cfig(CrowSVG,
   Illustrating m4tt`'shadebox</g> and a custom crowfoot line

@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 9.7, copyright (c) 2021 J. D. Aplevich under      *
+* Circuit_macros Version 9.8, copyright (c) 2022 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -44,7 +44,7 @@ dnl define(`HOMELIB_',`D:\Dwight\lib')
                                `NeedDpicTools( path )
                                 If path is empty then HOMELIB_ is used
                                 e.g. NeedDpicTools or NeedDpicTools(/home/lib/)'
-define(`NeedDpicTools',`if "dpictools" != "1" then { copy dnl
+define(`NeedDpicTools',`if "dpictools_" != "1" then { copy dnl
 ifelse(`$1',,`"HOMELIB_`'dpictools.pic"',`"`$1'dpictools.pic"') }')
 
                                 Processor shortcuts
@@ -184,7 +184,7 @@ define(`SIdefaults',
 define(`latexcommand',`command "ifmpost(verbatimtex) `$1' ifmpost(etex)"')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 9.7: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 9.8: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -197,22 +197,22 @@ define(`m4announceprocessor',`dnl Do not change the format of the next line:
 `#' WARNING: Default m4 configuration file gpic.m4 assumed')')
 
                                 Set environment direction
-define(`right_',`define(`m4dir',right)define(`m4rp_ang',0)dnl
-define(`m4a_',1)define(`m4b_',0)define(`m4c_',0)define(`m4d_',1) m4dir')
+define(`right_',`define(`m4_dir_',right)define(`m4rp_ang',0)dnl
+define(`m4a_',1)define(`m4b_',0)define(`m4c_',0)define(`m4d_',1) m4_dir_')
 
-define(`left_',`define(`m4dir',left)define(`m4rp_ang',pi_)dnl
-define(`m4a_',(-1))define(`m4b_',0)define(`m4c_',0)define(`m4d_',(-1)) m4dir')
+define(`left_',`define(`m4_dir_',left)define(`m4rp_ang',pi_)dnl
+define(`m4a_',(-1))define(`m4b_',0)define(`m4c_',0)define(`m4d_',(-1)) m4_dir_')
 
-define(`up_',`define(`m4dir',up)define(`m4rp_ang',(pi_/2))dnl
-define(`m4a_',0)define(`m4b_',1)define(`m4c_',(-1))define(`m4d_',0) m4dir')
+define(`up_',`define(`m4_dir_',up)define(`m4rp_ang',(pi_/2))dnl
+define(`m4a_',0)define(`m4b_',1)define(`m4c_',(-1))define(`m4d_',0) m4_dir_')
 
-define(`down_',`define(`m4dir',down)define(`m4rp_ang',(-pi_/2))dnl
-define(`m4a_',0)define(`m4b_',(-1))define(`m4c_',1)define(`m4d_',0) m4dir')
+define(`down_',`define(`m4_dir_',down)define(`m4rp_ang',(-pi_/2))dnl
+define(`m4a_',0)define(`m4b_',(-1))define(`m4c_',1)define(`m4d_',0) m4_dir_')
 
                                `savem4dir([`stackname'])
                                 Save the current m4 direction parameters'
 define(`savem4dir',`define(`m4ss_',`ifelse(`$1',,savm4dir`'_,`$1')')
-pushdef(m4ss_`'_,m4dir)dnl
+pushdef(m4ss_`'_,m4_dir_)dnl
 pushdef(m4ss_`'_,m4a_)dnl
 pushdef(m4ss_`'_,m4b_)dnl
 pushdef(m4ss_`'_,m4c_)dnl
@@ -224,12 +224,12 @@ define(`m4d_',m4xpand(m4ss_`'_))popdef(m4ss_`'_)dnl
 define(`m4c_',m4xpand(m4ss_`'_))popdef(m4ss_`'_)dnl
 define(`m4b_',m4xpand(m4ss_`'_))popdef(m4ss_`'_)dnl
 define(`m4a_',m4xpand(m4ss_`'_))popdef(m4ss_`'_)dnl
-define(`m4dir',m4xpand(m4ss_`'_))popdef(m4ss_`'_)')
+define(`m4_dir_',m4xpand(m4ss_`'_))popdef(m4ss_`'_)')
 
                                 Manhattan direction cosines
 define(`manhattan',`dnl
-define(`m4a_',`ifelse(m4dir,left,-1,m4dir,up,0,m4dir,down,0,1)')dnl
-define(`m4b_',`ifelse(m4dir,left,0,m4dir,up,1,m4dir,down,-1,0)')dnl
+define(`m4a_',`ifelse(m4_dir_,left,-1,m4_dir_,up,0,m4_dir_,down,0,1)')dnl
+define(`m4b_',`ifelse(m4_dir_,left,0,m4_dir_,up,1,m4_dir_,down,-1,0)')dnl
 define(`m4c_',`neg_(m4b_)')dnl
 define(`m4d_',`m4a_')')
                                 Default current coordinates
@@ -261,7 +261,7 @@ define(`m4c_',(-sin(rp_ang)))define(`m4d_',cos(rp_ang))')')
 define(`setdir_',
  `pushdef(`m4sdir',`ifelse(`$1',,
    `ifelse(`$2',,`ifdef(`m4rp_ang',m4rp_ang*rtod_,R)',`$2')',`$1')')dnl
-  m4sd_ang = rp_ang; pushdef(`m4tdir',m4dir)dnl
+  m4sd_ang = rp_ang; pushdef(`m4tdir',m4_dir_)dnl
 ifinstr(
  m4sdir,R,`rp_ang = 0; right_',
  m4sdir,L,`rp_ang = pi_; left_',
@@ -310,8 +310,14 @@ define(`Rect_',`vscal_(`$1',cosd(`$2'),sind(`$2'))')
                                `Rectangular to polar coords, returning a pair
                                 polar_(x,y)'
 define(`polar_',`vlength(`$1',`$2'),atan2(`$2',`$1')')
-                                `Polar_(x,y)' returns degrees
+                               `Polar_(x,y)' returns degrees
 define(`Polar_',`vlength(`$1',`$2'),rtod_*atan2(`$2',`$1')')
+                               `quadrant_(degrees) returns 1, 2, 3, or 4'
+define(`quadrant_',`(int(pmod(`$1',360)/90)+1)')
+                               `drawdir_(degrees,sector angle)
+                                Nearest multiple of {sector angle, default 90)'
+define(`drawdir_',`define(`m4sectang',`ifelse(`$2',,90,(`$2'))')dnl
+  (int(pmod(`$1'+m4sectang/2,360)/m4sectang)*m4sectang)')
 
                                `arcr( position, radius,
                                       start radians, end radians,
@@ -368,8 +374,8 @@ define(`arca',`[Chord: line invis `$1'
                                `Integer "for" loop with index variable m4x:
                                 for_(initial,final,incr,`actions')
                                 eg for_(0,10,2,`print m4x') '
-define(`for_',`ifelse(eval(`$1'!=(`$2'+(`$3'))),1,`pushdef(`m4x',`$1') $4
-  popdef(`m4x')for_(eval(`$1'+(`$3')),`$2',`$3',`$4')')')
+define(`for_',`ifelse(eval(`$1'!=(`$2'+(`$3'))),1,`pushdef(`m4x',`$1')$4
+popdef(`m4x')for_(eval(`$1'+(`$3')),`$2',`$3',`$4')')')
 
                                `Integer m4 while loop: while_(`test',`actions')
                                 eg define(`i',5)
@@ -382,7 +388,7 @@ define(`while_',`ifelse(eval($1),1,`$2`'while_(`$1',`$2')')')
                                 macro m4Lx to 1, 2, ...; e.g.
                                 Loopover_(`x',`print "m4Lx. x"',Tom,Dick,Mary)'
 define(`Loopover_',`ifelse(`$3',,,
-`pushdef(`$1',`$3')pushdef(`m4Lx',ifdef(`m4Lx',`incr(m4Lx)',1)) $2
+`pushdef(`$1',`$3')pushdef(`m4Lx',ifdef(`m4Lx',`incr(m4Lx)',1))$2
 Loopover_(`$1',`$2',shift(shift(shift($@))))popdef(`m4Lx')popdef(`$1')')')
 
                                `This is identical to Loopover_ and may be
@@ -419,7 +425,9 @@ define(`m4msg',`syscmd(echo "$@" >/dev/stderr)')
 define(`m4stackmsg',`stackexec_(`$1',`m4Btmp',
 `syscmd(echo $1 >/dev/console)')dnl
 stackexec_(`m4Btmp',`$1')')
-
+                               `Macro error message to the terminal'
+define(`M4ErrorMsg',`m4msg(*** Macro ERROR:
+ $@)')
                                `Copy m4 stack
                                  stackcopy_(`Source',`Dest',[`count'])'
 define(`stackcopy_',`undefine(`$2')ifelse(`$3',,,`define(`$3',0)')dnl
@@ -568,6 +576,7 @@ define(`centerline_',`rpoint_(`$1')
                                `m4xtract(str1,str2)
                                 Return value 1 if str2 present in str1 else 0,
                                 delete str2 from str1'
+                               `Danger: if str1==str2 then str2 becomes null'
 define(`m4xtract',`define(`m4I',index($1,`$2'))dnl
 define(`$1',substr($1,0,m4I)`'substr($1,ifelse(m4I,-1,0,eval(m4I+len($2)))))dnl
 ifelse(m4I,-1,0,1)')
@@ -579,28 +588,28 @@ ifelse(m4I,-1,0,1)')
                                 direction of right, say.
 
                                 String attributes, default right
-define(`above_',`ifelse(m4dir,right,above,m4dir,left,below,m4dir,up,rjust,ljust)')
-define(`below_',`ifelse(m4dir,right,below,m4dir,left,above,m4dir,up,ljust,rjust)')
-define(`ljust_',`ifelse(m4dir,right,ljust,m4dir,left,rjust,m4dir,up,above,below)')
-define(`rjust_',`ifelse(m4dir,right,rjust,m4dir,left,ljust,m4dir,up,below,above)')
+define(`above_',`ifelse(m4_dir_,right,above,m4_dir_,left,below,m4_dir_,up,rjust,ljust)')
+define(`below_',`ifelse(m4_dir_,right,below,m4_dir_,left,above,m4_dir_,up,ljust,rjust)')
+define(`ljust_',`ifelse(m4_dir_,right,ljust,m4_dir_,left,rjust,m4_dir_,up,above,below)')
+define(`rjust_',`ifelse(m4_dir_,right,rjust,m4_dir_,left,ljust,m4_dir_,up,below,above)')
                                 Dimensions: wid, ht
-define(`wid_',`ifelse(m4dir,right,wid,m4dir,left,wid,m4dir,up,ht,ht)')
-define(`ht_',`ifelse(m4dir,right,ht,m4dir,left,ht,m4dir,up,wid,wid)')
+define(`wid_',`ifelse(m4_dir_,right,wid,m4_dir_,left,wid,m4_dir_,up,ht,ht)')
+define(`ht_',`ifelse(m4_dir_,right,ht,m4_dir_,left,ht,m4_dir_,up,wid,wid)')
                                 Compass corners
-define(`n_',`ifelse(m4dir,right,n,m4dir,left,s,m4dir,up,w,e)')
-define(`s_',`ifelse(m4dir,right,s,m4dir,left,t,m4dir,up,r,l)')
-define(`w_',`ifelse(m4dir,right,w,m4dir,left,e,m4dir,up,s,n)')
-define(`e_',`ifelse(m4dir,right,e,m4dir,left,w,m4dir,up,n,s)')
-define(`ne_',`ifelse(m4dir,right,ne,m4dir,left,sw,m4dir,up,nw,se)')
-define(`nw_',`ifelse(m4dir,right,nw,m4dir,left,se,m4dir,up,sw,ne)')
-define(`sw_',`ifelse(m4dir,right,sw,m4dir,left,ne,m4dir,up,se,nw)')
-define(`se_',`ifelse(m4dir,right,se,m4dir,left,nw,m4dir,up,ne,sw)')
-define(`loc_',`ifelse(m4dir,right,($1,$2),m4dir,left,($1,$2),($2,$1))')
+define(`n_',`ifelse(m4_dir_,right,n,m4_dir_,left,s,m4_dir_,up,w,e)')
+define(`s_',`ifelse(m4_dir_,right,s,m4_dir_,left,t,m4_dir_,up,r,l)')
+define(`w_',`ifelse(m4_dir_,right,w,m4_dir_,left,e,m4_dir_,up,s,n)')
+define(`e_',`ifelse(m4_dir_,right,e,m4_dir_,left,w,m4_dir_,up,n,s)')
+define(`ne_',`ifelse(m4_dir_,right,ne,m4_dir_,left,sw,m4_dir_,up,nw,se)')
+define(`nw_',`ifelse(m4_dir_,right,nw,m4_dir_,left,se,m4_dir_,up,sw,ne)')
+define(`sw_',`ifelse(m4_dir_,right,sw,m4_dir_,left,ne,m4_dir_,up,se,nw)')
+define(`se_',`ifelse(m4_dir_,right,se,m4_dir_,left,nw,m4_dir_,up,ne,sw)')
+define(`loc_',`ifelse(m4_dir_,right,($1,$2),m4_dir_,left,($1,$2),($2,$1))')
                                 Directions
-define(`rt_',`ifelse(m4dir,right,right,m4dir,left,left,m4dir,up,up,down)')
-define(`dn_',`ifelse(m4dir,right,down,m4dir,left,up,m4dir,up,right,left)')
-define(`lt_',`ifelse(m4dir,right,left,m4dir,left,right,m4dir,up,down,up)')
-define(`up__',`ifelse(m4dir,right,up,m4dir,left,down,m4dir,up,left,right)')
+define(`rt_',`ifelse(m4_dir_,right,right,m4_dir_,left,left,m4_dir_,up,up,down)')
+define(`dn_',`ifelse(m4_dir_,right,down,m4_dir_,left,up,m4_dir_,up,right,left)')
+define(`lt_',`ifelse(m4_dir_,right,left,m4_dir_,left,right,m4_dir_,up,down,up)')
+define(`up__',`ifelse(m4_dir_,right,up,m4_dir_,left,down,m4_dir_,up,left,right)')
 
                                 Binary operations giving simplified readable
                                 expressions for obvious cases.
@@ -805,14 +814,16 @@ define(`m4dupstr',`define(`$3',)for_(1,ifelse(`$2',,1,`$2'),1,
 define(`m4Delch',
 `ifelse(substr(`$1',0,1),ifelse(`$2',,_,`$2'),`substr(`$1',1)',`$1')')
 
-                                `setkey_(string,key,default,[N])
+                                `pushkey_(string,key,default,[N])
+                                 setkey_(string,key,default,[N])
                                  string contains semicolon-separated
                                  terms of the form key=val
                                  If string contains abc=expr; then
                                  pushdef(`m4abc',(expr)) otherwise
                                  pushdef(`m4abc',(default)).
+                                 setkey_ uses define() instead of pushdef{}.
                                  Nonblank arg4 omits the parentheses.'
-define(`setkey_',
+define(`pushkey_',
  `pushdef(`m4xt',index(`$1',`$2'=))ifelse(m4xt,-1,
    `pushdef(key_prefix`'$2,`ifelse(`$3',,,ifelse(`$4',,(`$3'),`$3'))')',
    `define(`m4sktmp',substr(`$1',eval(m4xt+len(`$2')+1)))dnl m4sktmp used later
@@ -822,15 +833,29 @@ define(`setkey_',
                                   substr(m4sktmp,0,index(m4sktmp,;))))')')dnl
 popdef(`m4xt')')
 
+define(`setkey_',
+ `define(`m4xt',index(`$1',`$2'=))ifelse(m4xt,-1,
+   `define(key_prefix`'$2,`ifelse(`$3',,,ifelse(`$4',,(`$3'),`$3'))')',
+   `define(`m4sktmp',substr(`$1',eval(m4xt+len(`$2')+1)))dnl m4sktmp used later
+    ifelse(index(m4sktmp,;),-1,
+     `define(key_prefix`'$2,ifelse(`$4',,(m4sktmp),m4sktmp))',
+     `define(key_prefix`'$2,ifelse(`$4',,(substr(m4sktmp,0,index(m4sktmp,;))),
+                                  substr(m4sktmp,0,index(m4sktmp,;))))')')dnl
+popdef(`m4xt')')
+
 define(`key_prefix',`m4')       # Could be locally redefined
 
-                                `setkeys_(string,keysequence)
-                                 Invoke setkey_ on each of a sequence of terms.
-                                 keysequence is a ; -separated sequence
-                                 of terms of the form
+                                `pushkeys_(string,keysequence)
+                                 Invoke pushkey_ on a sequence of terms.
+                                 setkeys_(string,keysequence)
+                                 Invoke setkey_ on a sequence of terms.
+                                 Arg 2 is a sequence of semicolon (;)-separated
+                                 terms of the form
                                    identifier:default value:N
-                                 containing 3 fields separated by : '
-define(`setkeys_',`Loopover_(`M4Z',`setkey_(`$1',patsubst(M4Z,:,`,')) dnl',
+                                 containing up to 3 fields separated by : '
+define(`pushkeys_',`Loopover_(`M4Z',`pushkey_(`$1',patsubst(M4Z,:,`,'))dnl',
+                             patsubst(`$2',;,`,'))')
+define(`setkeys_',`Loopover_(`M4Z',`setkey_(`$1',patsubst(M4Z,:,`,'))dnl',
                              patsubst(`$2',;,`,'))')
 
                                 `String with exact typeset dimensions:
@@ -848,7 +873,6 @@ ifelse(index(`$1',"),0,`substr(`$1',1,eval(len(`$1')-2))',`$1')}dnl
 "ifelse(`$2',,,`,shift($@))') \
  wid s_wd(,`textwid') ht s_ht(,`textht')+s_dp')')
 
-define(`text_ang',90)
                                 `r_text(text,degrees)
                                  (requires PSTricks, pgf, or svg)'
 define(`r_text',`define(`m4txt',
@@ -859,6 +883,7 @@ ifsvg(`svg_rot(m4rtang,"m4txt")')dnl
 ifpstricks(`"\rput[c]{m4rtang}(0,0){m4txt}"')dnl
 ifpgf(`"\pgftext[rotate=m4rtang]{m4txt}"')',"m4txt")')
 
+define(`text_ang',90)
                                 `Like s_box but text is rotated text_ang degrees
                                  (requires PSTricks or pgf)'
 define(`rs_box',
@@ -903,9 +928,9 @@ define(`dot',`[define(`m4ft',`ifelse(`$3',,0,(`$3'))')dnl
   move to last [].c')
                                 `cross(at location,size); assumes that a
                                  cross always has manhattan directions'
-define(`crosswd_',`ifelse(`$2',,`(0.05*scale)',`($2)')')
-define(`cross',`[{line from Here+(0,neg_(crosswd_)) to Here+(0,crosswd_)}
-                  line from Here+(neg_(crosswd_),0) to Here+(crosswd_,0)
+define(`cross',`define(`crosswd_',`ifelse(`$2',,`(0.05*scale)',(`$2')/2)')dnl
+  [{line from Here+(0,neg_(crosswd_)) to Here+(0,crosswd_)}
+    line from Here+(neg_(crosswd_),0) to Here+(crosswd_,0)
   `$3'] with .c ifelse(`$1',,`at Here',`$1'); move to last [].c')
 
                                 `boxcoord(name,xfraction,yfraction)
@@ -936,7 +961,7 @@ define(`shadebox',`ifelse(`$1',,box,`$1')
                                   shadowed(box shaded "yellow" rad 0.1 "Text",
                                     shadowthick=3bp__;shadowcolor="lightgray")'
 define(`shadowed',`define(`m4object',`ifelse(`$1',,box,`$1')')dnl
-  setkeys_(`$3',attrib::N; rad:;
+  pushkeys_(`$3',attrib::N; rad:;
     shadowthick:lthick*5/4; shadowcolor:"gray":N; shadowangle:-45 )dnl
   ifelse(m4object,box,`box m4attrib ifelse(m4rad,,,`rad m4rad invis') `$2'
     if last box.thick < 0 then { m4shv = (m4shadowthick+lthick)/2 } \
@@ -954,7 +979,8 @@ define(`shadowed',`define(`m4object',`ifelse(`$1',,box,`$1')')dnl
   else { m4shv=(m4shadowthick+last m4object.thick bp__)/2 }
   { m4object m4attrib thick m4shadowthick/(1bp__) outlined m4shadowcolor \
       solid at M4C+(Rect_(m4shv,m4shadowangle)) }
-  m4object ifelse(m4object,line,,fill_(1)) m4attrib at M4C ') ')
+  m4object ifelse(m4object,line,,fill_(1)) m4attrib at M4C ')dnl
+  popdef(`m4attrib',`m4rad',`m4shadowthick',`m4shadowcolor',`m4shadowangle') ')
 
                                `hatchbox(boxspec,hashsep,hatchspec,ang)'
                                `manhattan box with hatching at ang degrees'
@@ -966,7 +992,7 @@ define(`hatchbox',`[ a = pmod((ifelse(`$4',,45,`$4')+90),180)-90
   ca = cosd(a); sa = sind(a)
   if abs(a) < 0.1 then { for y = ds to B.ht by ds do {
     line from B.nw-(0,y) to B.ne-(0,y) } } \
-  else { if abs(a-90) < 0.1 then { for x = ds to B.wid by ds do {
+  else { if abs(abs(a)-90) < 0.1 then { for x = ds to B.wid by ds do {
     line from B.nw+(x,0) to B.sw+(x,0) } } \
   else { d = min(B.wid,B.ht)/5
     if a>=0 then { T: B.nw
@@ -1028,9 +1054,9 @@ define(`rotbox',`[
   S: vec_(0,-m4bh2)
   E: vec_( m4bw2,0)
   W: vec_(-m4bw2,0)
-  ifinstr(`$4',`r=',
-   `setkey_(`$4',r,0)dnl
-    brad = Min(m4r,m4bh2,m4bw2)
+  ifinstr(`$4',r=,
+   `pushkey_(`$4',r,0)dnl
+    brad = Min(m4r,m4bh2,m4bw2) popdef(`m4r')
     sectors = 9
     C[0]: (m4bw2-brad,m4bh2-brad)
     C[1]: (-m4bw2+brad,m4bh2-brad)
@@ -1042,21 +1068,20 @@ define(`rotbox',`[
         fitpoints(P,sectors,0,Pf,j*(sectors+1)) }
     spline ctension_ `$3' from Pf[0] to Pf[1]
     for i=2 to 4*(sectors+1)-1 do { continue to Pf[i] }
-    continue to Pf[0]
-',
- `$4',`t=',
-   `setkey_(`$4',t,0)dnl
+    continue to Pf[0] ',
+ `$4',t=,
+   `pushkey_(`$4',t,0)dnl
     spline ifdpic(m4t) from E to vec_(m4bw2,m4bh2) \
       then to vec_(-m4bw2,m4bh2) \
       then to ifgpic(W `$3'; spline to) vec_(-m4bw2,-m4bh2) \
       then to vec_( m4bw2,-m4bh2) \
-      then to E `$3' ',
- `NE: vec_( m4bw2,m4bh2)
+      then to E `$3' popdef(`m4t') ',
+ `NE: vec_( m4bw2, m4bh2)
   SE: vec_( m4bw2,-m4bh2)
-  NW: vec_(-m4bw2,m4bh2)
+  NW: vec_(-m4bw2, m4bh2)
   SW: vec_(-m4bw2,-m4bh2)
-  Line: line from E to NE then to NW then to SW then to SE then to E `$3' ') dnl
-  popdef(`m4bw2')popdef(`m4bh2') `$5' ]')
+  Line: line from E to NE then to NW then to SW then to SE then to E `$3' ')
+  popdef(`m4bw2',`m4bh2') `$5' ]')
 
                                 `rotellipse(wid,ht,type)
                                  ellipse oriented in current direction and
@@ -1253,7 +1278,7 @@ define ShadedPline {
     with .Origin at Origin
   Midpt: 0.5 between V[1] and V[nverts]
   line `$2' \
-    from Midpt to for_(1,m4vx,1,`V[m4x] then to\') Midpt
+    from Midpt to for_(1,m4vx,1,`V[m4x] then to \') Midpt
   Start: V[p0]; End: V[pm] 
  ]')
 define(`m4shadedpverts',`
@@ -1352,7 +1377,7 @@ m4postprocessor,svg,
                                        shaft= attributes (dashed etc)
                                        head= attributes (shaded etc)'
 define(`sarrow',`arrow invis `$1' ; M4_E: Here
-  setkeys_(`$2',type:O:N;head::N;shaft::N;wdth:arrowwid;lgth:arrowht)
+  pushkeys_(`$2',type:O:N;head::N;shaft::N;wdth:arrowwid;lgth:arrowht)
   line from last arrow.start to last arrow.end chop 0 chop m4lgth m4shaft
   M4_X: Here; M4_P: Vperp(M4_E,M4_X,m4wdth/2)
   ifinstr(m4type,O,
@@ -1371,6 +1396,7 @@ define(`sarrow',`arrow invis `$1' ; M4_E: Here
         then to M4_E-M4_P',
      `spline from M4_E+(M4_P.x,M4_P.y) to M4_X+(M4_P.x,M4_P.y) \
        then to M4_X-(M4_P.x,M4_P.y) then to M4_E-(M4_P.x,M4_P.y)') m4head')
+  popdef(`m4type',`m4head',`m4shaft',`m4wdth',`m4lgth')dnl
   move to M4_E')
 
                                 `open_arrow(linespec, ht, wid, head attribs)
@@ -1535,8 +1561,8 @@ define(`langle',
                                  arg6: label (or other object) at mid-arc
                                    e.g., ArcAngle(A,B,C,,,"$ABC$" ljust ) '
 define(`ArcAngle',`arcr(`$2',ifelse(`$4',,arcrad,`$4'),
- langle(`$2',`$1'),langle(`$2',`$3'),`$5')
- ifelse(`$6',,,`move to `$2'+ (rect_(ifelse(`$4',,arcrad,`$4')+textoffset,
+ langle(`$2',`$1'),langle(`$2',`$3'),`$5') dnl
+ ifelse(`$6',,,`; move to `$2'+ (rect_(ifelse(`$4',,arcrad,`$4')+textoffset,
       (langle(`$2',`$1')+langle(`$2',`$3'))/2)); `$6'') ')
 
                                 `RightAngle(Pos1,Pos2,Pos3,linelen,attributes)
@@ -1836,10 +1862,9 @@ ifsvg(
 `define(`m4c_l',)')
 
                                 Adjust fill value if gpic is used
-define(`fill_',`dnl
- fill ifgpic(`1-(')ifelse(`$1',,fillval,`$1') ifgpic(`)')')
+define(`fill_',`fill ifgpic(`1-(')ifelse(`$1',,fillval,`$1') ifgpic(`)')')
 
-define(`m4dir',right)
+define(`m4_dir_',right)
 define(`m4_k',0)
 
                                 Define m4x_ etc for horiz and vert lines

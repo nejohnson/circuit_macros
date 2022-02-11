@@ -69,11 +69,11 @@ rgbdraw(midnight,
      line to coord(-2.2,-2.05) then to coord(2.1,-1.75)
 #    spline to coord(-1,-2.08) then to coord(0.55,-1.77)
      line to coord(2.1,-1.75)
-resetrgb
+  resetrgb
   setrgb(white)
      spline from coord(-2.2,-2.05) to coord(-1,-2.08) then to coord(0.55,-1.77)
      line to coord(-2.2,-2.05)
-resetrgb
+  resetrgb
   linethick=`0.'eval(lwid*15)/(1pt__)
 
   ]

@@ -290,7 +290,7 @@ define(`DIP',`[ pinct= ifelse(`$1',,8,`$1')
    type:I:N)
  setdir_(m4direct,U)
  Body: box ht_ m4bodywid wid_ m4bodylen
- arcs = ifelse(m4dir,right,90,m4dir,up,180,m4dir,left,270,0)
+ arcs = ifelse(m4_dir_,right,90,m4_dir_,up,180,m4_dir_,left,270,0)
  arcd(Body.e_, 0.1/2, arcs,arcs+180)
  np2 = int(pinct/2+0.5)
  define(`m4bxht',`m4pinlen ifelse(m4type,Q,`*(1+(i%%2))')')dnl

@@ -70,8 +70,8 @@ TESTING:
   from the doc directory.  They are duplicated to provide flexibility
   of directory structure and independency of sources.
 
-  No "make" facility?  You have to test by hand (but see below for
-  diagram production software).  Copy a test file as above into
+  No "make" facility?  You have to test by hand (but see the README file
+  for diagram production software).  Copy a test file as above into
   test.m4.  Assuming you have dpic installed, type the following:
 
   m4 -I <path> pstricks.m4 test.m4 > test.pic

@@ -2,6 +2,7 @@
 # `Diodes.m4'
 cct_init(svg_font(sans-serif,11bp__))
 movewid = 2pt__
+
 {  {diode ; move ; "`diode'" ljust}
    move down 0.2; right_
    {diode(,S) ; move ; "`diode(,S)'" ljust}
@@ -15,11 +16,12 @@ movewid = 2pt__
    {diode(,B) ; move ; "`diode(,B)'" ljust}
    move down 0.2; right_
    {diode(,G) ; move ; "`diode(,G)'" ljust}
+   move down 0.2; right_
+   {diode(,D) ; move ; "`diode(,D)'" ljust}
    }
 
    move right_ 2.0
-{  
-   {diode(,K) ; move ; "`diode(,K)'" ljust}
+{  {diode(,K) ; move ; "`diode(,K)'" ljust}
    move down 0.2; right_
    {diode(,ZK) ; move ; "`diode(,ZK)'" ljust}
    move down 0.2; right_
@@ -31,11 +33,13 @@ movewid = 2pt__
    move down 0.2; right_
    {diode(,Sh) ; move ; "`diode(,Sh)'" ljust}
    move down 0.2; right_
-   {diode(,D) ; move ; "`diode(,D)'" ljust}
+   {diode(,M) ; move ; "`diode(,M)'" ljust}
+   move down 0.2; right_
+   {diode(,MK) ; move ; "`diode(,MK)'" ljust}
    }
 
    move right_ 2.0
-{  {diode(,Z,RE) ; move ; "`diode(,Z,RE)'" ljust; move right 1.5}
+{  {diode(,Z,RE) ; move ; "`diode(,Z,RE)'" ljust}
    move down 0.25; right_
    {diode(,T) ; move ; "`diode(,T)'" ljust}
    move down 0.30; right_

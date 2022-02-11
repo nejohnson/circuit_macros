@@ -14,7 +14,7 @@ PID: [
   arrow
 S1: circle
   line right "svg_it(e(s))" above
-  { arrow right ; box ht bh wid bw "svg_it(K)svg_sub(p)"
+  { arrow right ; box ht bh wid bw "svg_it(K)svg_sub(P)"
     arrow right linewid-circlerad ; S2: circle }
   { line up linewid ; arrow right ; box ht bh wid bw "svg_it(K)svg_sub(D)s"
     line to (S2,Here) ; arrow to S2.n }

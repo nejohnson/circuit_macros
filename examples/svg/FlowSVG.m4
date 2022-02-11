@@ -75,7 +75,7 @@ Repeatuntil: Frepeatuntil("svg_it(n svg_gt 5)",,,Fbox("Task"),
   "svg_it(.S)" at Repeatuntil.S rjust below
   "svg_it(.E)" at Repeatuntil.E ljust
   "svg_it(.W)" at Repeatuntil.W rjust
-  "svg_tt(`Frepeatuntil')" below at Repeatuntil.se +(-0.0,0.2)
+  "svg_tt(`Frepeatuntil')" below at Repeatuntil.se +(-0.0,0.1)
 
 Ifthenelse: Fifthenelse("svg_it(A svg_lt B)",,,
      Fbox("False"),
