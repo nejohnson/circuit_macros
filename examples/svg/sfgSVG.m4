@@ -82,20 +82,53 @@ G4: [sfg_init( 2.0,0.25/2 )   # change node spacing and increase node size
  N2: sfgnode(,svg_fsize(2,120),,invis)
  { sfgarc(to N1 ->,,,ccw,s1) } 
    { "p(1-p)svg_gamma+2`'svg_nu" at last [].M+(11bp__,0) above }
-   { svg_choose(2,1) at last [].M+(-29bp__,8bp__) }
+   { svg_choose(2,1) at last [].M+(-19bp__,8bp__) }
  { sfgarc(to N0 ->,(1-p)svg_sup(2)`svg_gamma',above,ccw,s2) } 
  sfgline(right_ sfg_wid,`svg_nu'+2`svg_lambda',below,->)
  N3: sfgnode(,svg_fsize(3,120),,invis)
  { sfgarc(to N2 ->,,,ccw,s1) } 
    { "p`'svg_sup(2)(1-p)svg_gamma+3`'svg_nu" at last [].M+(0bp__,0) above }
-   { svg_choose(3,2) at last [].M+(-43bp__,8bp__) }
+   { svg_choose(3,2) at last [].M+(-33bp__,8bp__) }
  { sfgarc(to N1 ->,,,ccw,s2) } 
    { "p(1-p)`'svg_sup(2)`'svg_gamma" at last [].M+(8bp__,0) above }
-   { svg_choose(3,1) at last [].M+(-26bp__,8bp__) }
+   { svg_choose(3,1) at last [].M+(-16bp__,8bp__) }
  { sfgarc(to N0 ->,(1-p)svg_sup(3)`svg_gamma',above,ccw,s2) } 
  sfgline(right_ sfg_wid*2/3,`svg_nu'+3`svg_lambda',below,->)
  {"..." wid 0.3 ljust}
  ] with .nw at G3.sw+(0,-0.1)
+
+# https://tex.stackexchange.com/questions/637455/tikz-how-to-set-exact-position-of-node
+G5: [sfg_init( 1.75,0.25/2 )   # change node spacing and increase node size
+ Dstar: sfgnode(,* )
+ D0: sfgnode(at Dstar+(2,0),svg_small(&lt;&gt;)svg_sub(0) )
+ sfgline(,
+  svg_it(1-r`'svg_sub(`x-1,x')-q`'svg_sup(i)svg_sub(x-1`,'x,,,-0.8ex)),,->)
+ Ddots: sfgnode(,... )
+ sfgline(,svg_it(1-r`'svg_sub(x-4`,'x)-q`'svg_sup(i)svg_sub(x-4`,'x,,,-0.8ex)),
+  ,->)
+ D5: sfgnode(,svg_small(&lt;&gt;)svg_sub(5) )
+ DD: sfgnode(at D0+(0,-1.0),svg_symbol(&``#''8224;) )
+ sfgself(at Dstar,L,,,,0.5)
+ "svg_it(1-i`'svg_sub(x)-q`'svg_sub(x)svg_sup(a,,,-0.8ex))" wid 45bp__ \
+   at Dstar + (-0.3,0.25)
+ sfgself(at DD,D,1,above_,,0.5)
+ sfgself(at D5,R,,,,0.5)
+ "svg_it(1-q`'svg_sub(x)svg_sup(i,,,-0.8ex)-r`'svg_sub(x))" wid 47bp__ \
+   at D5 + (0.3,0.25)
+ sfgarc(from D0 to Dstar ->,svg_it(r`'svg_sub(x`,'x)),below_,ccw)
+ sfgarc(from Dstar to D0 ->,svg_it(i`'svg_sub(x)),above_,ccw)
+ sfgarc(from Dstar to DD ->,svg_it(q`'svg_sub(x)svg_sup(a,,,-0.8ex)),
+  above_ ljust_,ccw)
+ sfgline(from D0 to DD,svg_it(q`'svg_sup(i)svg_sub(x`,'x,,,-0.8ex)),ljust,->)
+ sfgarc(from Ddots to Dstar,svg_it(r`'svg_sub(j`,'x)),below_,ccw,,->)
+ sfgarc(from Ddots to DD ->,svg_it(q`'svg_sup(i)svg_sub(x-j`,'x)),
+   above_ rjust_,)
+ sfgarc(from D5 to Dstar ->,svg_it(r`'svg_sub(x)),below_,ccw)
+ sfgarc(from D5 to DD ->,svg_it(q`'svg_sup(i)svg_sub(x,,,-0.8ex)),
+   above_ rjust_,)
+ ] with .nw at G4.sw+(0,-0.15)
+#howbox_(,"G5")
+
 
  move from (T.w,G4.s)-(7bp__,6bp__) to B.ne+(15bp__,6bp__)
  command "</g>" # end font

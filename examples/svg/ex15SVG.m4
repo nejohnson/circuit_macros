@@ -29,7 +29,7 @@ for i = 1 to n-1 do {
   D: C+(Rect_(crad*g,110))
   rm = crad+distance(C,D)
   for r=lt to rm by lt do {
-    u = (1-r/rm)*255
+    u = (1-r/rm)
     if r < (1-g)*crad then { rgbdraw(u,u,u,circle rad r at D) } \
     else { rgbdraw(u,u,u,arc cw from Cintersect(D,r,C,crad) \
       to Cintersect(D,r,C,crad,R) with .c at D) }

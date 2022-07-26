@@ -1,5 +1,5 @@
 
-* Circuit_macros Version 9.8, copyright (c) 2022 J. D. Aplevich under      *
+* Circuit_macros Version 9.9, copyright (c) 2022 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -116,7 +116,7 @@ USAGE
   from within the tex document source as described in the manual. For
   near-immediate viewing of the basic process, three windows can be kept
   open: one in which to edit the source, one to process the source and
-  produce postscript or pdf, and Okular or GSview 5.0, which updates
+  produce postscript or pdf, and a viewer such as GSview 5.0, which updates
   when clicked.
 
 INSTALLATION AND TESTING: See the INSTALL file.
@@ -160,9 +160,7 @@ GPIC:
   and documentation is available from http://ftp.gnu.org/gnu/groff/
   but there are mirror sites as well.  A more extensive manual is found
   in the documentation that comes with GNU pic, which is typically
-  installed as gpic. A pdf copy is included with the dpic distribution
-  and a version can be found on the web at
-  http://www.kohala.com/start/troff/gpic.raymond.ps
+  installed as gpic. A pdf copy is included with the dpic distribution.
   The original AT&T pic manual can be found at
   http://doc.cat-v.org/unix/v10/10thEdMan/pic.pdf
 
@@ -188,10 +186,11 @@ SVG output, Inkscape:
 EXAMPLES
   A set of examples is included in this distribution, showing electric
   circuits, block diagrams, flow charts, signal-flow graphs, basic
-  use of colour and fill, and other applications.  Read the manual
-  Circuit_macros.pdf and view the files examples.pdf in the
-  examples directory or make and view the html file in the examples/svg
-  directory. For the curious, There are additional source
+  use of colour and fill, and other applications.  Some of the examples
+  test the boundaries of the domain of application of dpic with m4 macros.
+  Read the manual Circuit_macros.pdf and view the files examples.pdf
+  in the examples directory or make and view the html file in the
+  examples/svg directory. For the curious, There are additional source
   files in the examples directory that are not shown in examples.pdf.
   For the possibly unstable development version of these macros, try
   http://ece.uwaterloo.ca/~aplevich/Circuit_macros/
@@ -243,11 +242,8 @@ INTEGRATION WITH OTHER TOOLS:
   showing how to use Circuit_macros with his setup is at 
   https://www.youtube.com/watch?time_continue=53&v=pFRIBvUJHS4
 
-  A KDE interface created by Matteo Agostinelli can be found
-  at http://wwwu.uni-klu.ac.at/magostin/cirkuit.html.  A git
-  repository of a newer version by Andrew G. for Linux is at
-  https://github.com/ag-ckt/cirkuit/tree/V0.5.0.  There is uncertainty
-  about installation possibilities because of evolving library dependencies.
+  A git repository of a KDE interface by Andrew G. for Linux is at
+  https://github.com/ag-ckt/cirkuit/tree/V0.5.0.
 
   Another recent introduction is at
   https://www.root.cz/clanky/publikovanie-elektrickych-schem-a-diagramov-pomocou-circuit-macros/

@@ -2,7 +2,7 @@ divert(-1)
  
   libSLD.m4                    Draft macros for single-line diagram elements
 
-* Circuit_macros Version 9.8, copyright (c) 2022 J. D. Aplevich under      *
+* Circuit_macros Version 9.9, copyright (c) 2022 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -14,14 +14,15 @@ divert(-1)
 # These *DRAFT* definitions are for single-line diagram (SLD) elements
 # with or without attached circuit breakers or slashes.  Many other elements
 # applicable to SLD drawings are already in libcct.m4.  The contributions
-# and suggestions of Benjamin Vilmann are acknowledged with thanks.
+# and suggestions of Benjamin Vilmann and Peter Jan Randewijk are
+# acknowledged with thanks.
 
 # The line
 #   include(libSLD.m4)
 # loads these definitions for use in a diagram.
 
 # Notes for 1-terminal SLD elements:
-# Argument 1 is normally the linespec of the stem to set the element direction
+# Argument 1 is normally the linespec of the stem to set the direction
 #   and length.; e.g., D1: sl_disk draws a default disk with stem named D1.
 # For a 0-length stem (which has undefined direction):
 #   arg1 can also be U, D, L, R (for up, down, left, right),
@@ -30,13 +31,9 @@ divert(-1)
 #   Zero-length stem examples: sl_box(U), sl_box(45 at Here+(1,0))
 # Argument 2 contains semicolon (;)-separated key-value attributes
 #   of the element head as applicable: e.g., name=Carol; text="Stop"; lgth=expr 
-# If argument 3 is blank then a plain stem is drawn.  A non-blank argument 3
-#   is C for a default closed breaker in the stem, O for an open breaker,
-#   or X, /, or \ to put these symbols in the box; otherwise, key-value
-#   pairs specify breaker details.  If argument 3 begins with S: or Sn:
-#   (where n is an integer) then an n-line slash symbol is drawn.
+# If argument 3 is blank then a plain stem is drawn as described below.
 # The element body (head) can be named with name= . The default name is Head.
-# It is overlaid with or contained in a [] block.
+# The head is overlaid with or contained in a [] block.
 
 # Notes for 2-terminal SLD elements:
 # These obey the normal Circuit_macro two-terminal conventions.
@@ -45,27 +42,27 @@ divert(-1)
 #   e.g., name=Name; text="text"; wdth=expr; ...
 # Except for sl_drawout and sl_breaker which do not have series breakers
 # or slashes, nonblank arguments 3 and 4 put a breaker slash symbol
-# in the input and output respectively.
+# in the input and output respectively as described below.
 
-# Notes for attached breakers:
+# Notes for attached breakers and slashes:
 # Nonblank arguments 3 and 4 of the two-terminal elements and argument 3 of
-#   the 1-terminal elements specify a breaker in the input, output, and stem
-#   respectivlely. An O creates a default-size open breaker, C a closed
-#   breaker; and an X, /, or \ inserts the corresponding mark in the box;
-#   otherwise, the argument contains key-value pairs to specify the
-#   details of the box; e.g., box=dotted 2bp__ shaded "green"
-# The separation of the breaker from the element body or head is given
-# by parameter sl_breakersep_ or the key sep=expr.
-# Arguments 3 and 4 of the two-terminal elements that begin with S: or Sn:
-#   (where n is an integer) and argument 3 of the 1-terminal elements
-#   specify an n-slash symbol rather than a breaker.
+#   the 1-terminal elements specify a breaker in the input, output,
+#   and stem respectivlely.  A non-blank argument is C for a default
+#   closed breaker in the stem, O for an open breaker, or X, /, or \ to
+#   put these symbols in the box; if the argument begins with S: or Sn:
+#   (where n is an integer) then an n-line slash symbol is drawn rather
+#   than a breaker; otherwise or in addition, key-value pairs specify
+#   details of the object.  The separation of the breaker or slash
+#   from the element body or head is given by parameter sl_breakersep_
+#   or key sep=expr.  If this key is in the body or head keys then it
+#   applies to both 2-terminal stem lines; it can also be given for each
+#   stem individually.
 
 # Notes for composite elements within a [ ] block:
-# The current transformer macro sl_ct is composite, with internal
-# labels defined as appropriate to the element.  The macro sl_transormer3
-# is composite, with 3 principal termianls and other defined points.
-# Macro sl_busbar is also composite, with internal labels P1 to Pnp,
-# Start, and End.
+#   The current transformer macro sl_ct has internal labels defined as
+#   appropriate to the element.  The macro sl_transormer3 has 3 principal
+#   termianls and other defined points.  Macro sl_busbar has internal
+#   labels P1 to Pnp, Start, and End.
 
 define(`sldlib_')
 ifdef(`libcct_',,`include(libcct.m4)divert(-1)')
@@ -84,7 +81,7 @@ define(`sl_loadwid_',`dimen_*0.32')      # load width
 define(`sl_loadlen_',`dimen_*0.45')      # load length
 define(`sl_transcale_',1)                # transformer body scale factor
 define(`sl_busthick_',linethick*2)       # sl_bus line thickness
-define(`sl_busindent_',`min(dimen_/5,rp_len/5)') # bus end extension
+define(`sl_busindent_',`min(dimen_/5,rp_len/5)') # busbar end indent
 
 # One-terminal elements ###################################################
 
@@ -460,11 +457,12 @@ define(`sl_inverter',
                                breaker keys or S[n]: keys )'
                             `Draw the breaker slash in the element stem'
 define(`m4_one',
-`pushkeys_(`$4',lgth:sl_breakersize_; sep:sl_breakersep_)dnl
+`pushkeys_(`$4',lgth:sl_breakersize_; sep:-1)define(`m4s_p',`ifelse(m4sep,(-1),
+  `pushkey_(`$3',sep,sl_breakersep_)`'m4sep`'popdef(`m4sep')',m4sep)')dnl
  M4end: last line.end
  {ifelse(regexp(`$4',^ *S),-1,
   `ifelse(`$4',,,
-    `line to last line.end-vec_(m4lgth+m4sep,0)
+    `line to last line.end-vec_(m4lgth+m4s_p,0)
      pushdef(`m4bri',`ifelse(`$4',C,,`$4',O,`box=fill_(0)')')dnl
      sl_breaker(to rvec_(m4lgth,0),`$4';m4bri;name=Br) popdef(`m4bri')')
    $1(to M4end,`$3')',
@@ -473,7 +471,7 @@ define(`m4_one',
     `define(`m4in',`ifelse(`$4',S,1,`$4',S:,1,
       `patsubst(`$4',.*S\([0-9][0-9]*\):?.*,\1)')')dnl
      define(`m4inkey',`patsubst(`$4',^ *S[0-9]*:?)') pushkey_(m4inkey,name,SL,N)
-     sl_slash(at M4end-vec_(m4lgth+m4sep*2/3,0),
+     sl_slash(at M4end-vec_(m4lgth+m4s_p*2/3,0),
        m4inkey;name=m4name,m4in:) popdef(`m4name')')')}
    popdef(`m4lgth',`m4sep')')
 
@@ -559,37 +557,41 @@ define(`sl_drawout',
                              (Default breaker names are BrI and BrO)
                              (Default slash names are SLI and SLO)'
 define(`m4_two',
-`pushkeys_(`$4',lgth:ifelse(`$2',,sl_ttboxlen_*2,`$2'); sep:sl_breakersep_)dnl
+`pushkeys_(`$4',lgth:ifelse(`$2',,sl_ttboxlen_*2,`$2'); sep:-1)dnl
+ define(`m4s_pI',`ifelse(m4sep,(-1),
+  `pushkey_(`$5',sep,sl_breakersep_) m4sep popdef(`m4sep')',m4sep)')dnl
+ define(`m4s_pO',`ifelse(m4sep,(-1),
+  `pushkey_(`$6',sep,sl_breakersep_) m4sep popdef(`m4sep')',m4sep)')dnl
  ifelse(regexp(`$5',^ *S),-1,
   `define(`m4il',`ifelse(`$5',,0,
-    `pushkey_(`$5',lgth,sl_breakersize_) m4lgth popdef(`m4lgth')')')dnl
+    `pushkeys_(`$5',lgth:sl_breakersize_) m4lgth popdef(`m4lgth')')')dnl
    define(`m4ol',`ifelse(`$6',,0,
     `pushkey_(`$6',lgth,sl_breakersize_) m4lgth popdef(`m4lgth')')')dnl
-   eleminit_(`$3',max(elen_,m4lgth+m4il*3.5+m4ol*3.5+m4sep*2))
+   eleminit_(`$3',max(elen_,m4lgth+m4il*3.5+m4ol*3.5+m4s_pI+m4s_pO))
    M4end: last line.end
-   { line to last line.c-vec_((m4lgth + m4il + m4ol + m4sep*2)/2,0)
+   { line to last line.c-vec_((m4lgth + m4il + m4ol + m4s_pI+m4s_pO)/2,0)
      pushdef(`m4bri',`ifelse(`$5',,,`$5',C,,`$5',O,`box=fill_(0)')')dnl
      ifelse(`$5',,,`sl_breaker(to rvec_(m4il,0),`$5';m4bri;name=BrI)
-       line to rvec_(m4sep,0)')
+       line to rvec_(m4s_pI,0)')
      $1(to rvec_(m4lgth,0),`$4',,,`$7',`$8')
      pushdef(`m4bro',`ifelse(`$6',,,`$6',C,,`$6',O,`box=fill_(0)')')dnl
-     ifelse(`$6',,,`line to rvec_(m4sep,0)
+     ifelse(`$6',,,`line to rvec_(m4s_pO,0)
        sl_breaker(to rvec_(m4ol,0),`$6';m4bro;name=BrO)')
      line to M4end popdef(`m4bri', `m4bro') }',
-  `eleminit_(`$3',max(elen_,m4lgth+m4sep*4)) ; dnl slashes
+  `eleminit_(`$3',max(elen_,m4lgth+(m4s_pI+m4s_pO)*2)) ; dnl slashes
    M4end: last line.end
    { $1(to M4end,`$4',,,`$7',`$8') }
    ifelse(`$5',,,`define(`m4in',`ifelse(`$5',S,1,`$5',S:,1,
       `patsubst(`$5',.*S\([0-9][0-9]*\):?.*,\1)')')dnl
      define(`m4inkey',`patsubst(`$5',^ *S[0-9]*:?)')dnl
      pushkey_(m4inkey,name,SLI,N)dnl
-     {sl_slash(at rvec_(rp_len/2-m4lgth/2-m4sep,0),
+     {sl_slash(at rvec_(rp_len/2-m4lgth/2-m4s_pI,0),
        m4inkey;name=m4name,m4in:)} popdef(`m4name')')
    ifelse(`$6',,,`define(`m4on',`ifelse(`$6',S,1,`$6',S:,1,
       `patsubst(`$6',.*S\([0-9][0-9]*\):*.*,\1)')')dnl
      define(`m4onkey',`patsubst(`$6',^ *S[0-9]*:?)')dnl
      pushkey_(m4onkey,name,SLO,N)dnl
-     {sl_slash(at rvec_(rp_len/2+m4lgth/2+m4sep,0),
+     {sl_slash(at rvec_(rp_len/2+m4lgth/2+m4s_pO,0),
        m4onkey;name=m4name,m4on:)} popdef(`m4name')') ')
    line invis to M4end popdef(`m4lgth', `m4sep') ')
 
@@ -618,6 +620,7 @@ define(`m4ch_two',
                                 scale=expr (default 1);
                                 grnd=degrees (type S or N);
                                 stemlgth=expr (type L or S);
+                                sep=expr (type S slashes to head separation);
                                type=N omits the stem and slashes
                                type=Sn draws n slashes, e.g., type=S2
                                Arg3 sets the stem direction'
@@ -635,15 +638,15 @@ define(`sl_ct',`[ Origin: Here
      line from L.c to L.c+vec_(0,-m4stemlgth)
    Tc: Here popdef(`m4stemlgth')',
  m4type,S,
-  `C: circle rad sourcerad_*m4scale at Origin
-   pushkey_(`$2',stemlgth,C.rad*4)dnl
+  `C: circle rad sourcerad_*m4scale*0.5 at Origin
+   pushkeys_(`$2',stemlgth:C.rad*6; sep:C.rad*2)dnl
    Stem: line from C to C+vec_(m4stemlgth,0) chop C.rad chop 0; Tc: Here
    ifelse(m4grnd,,,`ground(at C+(Rect_(C.rad,m4grnd)),,,m4grnd)'); \
    pushdef(`m4n',`ifelse(m4type,S,2,`eval(patsubst(m4type,.*S))')')dnl
-   sl_slash(at C+vec_(C.rad*2.5,0),,m4n:rp_ang*rtod_)
-   popdef(`m4stemlgth',`m4n')',
+   sl_slash(at C+vec_(C.rad+m4sep,0),,m4n:rp_ang*rtod_)
+   popdef(`m4stemlgth',`m4sep',`m4n')',
  m4type,N,
-  `C: circle rad sourcerad_*m4scale at Origin
+  `C: circle rad sourcerad_*m4scale*0.5 at Origin
    ifelse(m4grnd,,,`ground(at C+(Rect_(C.rad,m4grnd)),,,m4grnd)') ')
  resetdir_ popdef(`m4type', `m4scale', `m4grnd' )
  ] with .Origin ifelse(`$1',,at Here,`$1') ')
@@ -662,11 +665,11 @@ define(`sl_busbar',
   [ tmp_ang = rp_ang
     eleminit_(`$1',(m4npoints-1)*dimen_)
     Start: last line.start; End: last line.end
+    Line: line from Start to End m4line; C: Line.c
     M: move from Start to End chop m4indent
     for_(1,m4npoints,1,
      `P`'m4x: (m4x-1)/(m4npoints-1) between M.start and M.end dnl
      ifinstr(m4port,D,` ;dot(at P`'m4x)')')
-    Line: line from Start to End m4line; C: Line.c
     point_(tmp_ang) ] popdef(`m4line', `m4port', `m4indent') ')
 
                           `sl_slash( at position, keys, [n:]R|L|U|D|degrees)

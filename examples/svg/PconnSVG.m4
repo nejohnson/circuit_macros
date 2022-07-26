@@ -45,14 +45,11 @@ P2: [
    `"(,GC)"' at last [].s below
   C12: pconnex(,GCF) with .w at last [].e + (0.2,0)
    `"(,GCF)"' at last [].s below
-] with .nw at P1.C1.sw + (0,-0.35)
-
-P3:[
-  C4: pconnex(,P)
+  C4: pconnex(,P) with .w at last [].e + (0.2,0)
    `"(,P)"' at last [].s below
   C11: pconnex(,PF) with .w at last [].e+(0.2,0)
    `"(,PF)"' at C11.s below
-] with .nw at P2.C9.sw + (0,-0.35)
+] with .nw at P1.C1.sw + (0,-0.35)
 
 
  command "</g>" # end font

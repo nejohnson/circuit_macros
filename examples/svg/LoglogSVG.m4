@@ -88,7 +88,7 @@ Cons: [
 #gen_init
 svg_font(Helvetica,10pt__)
 
-#svg_rot_init(test)
+#vg_rot_init(test)
 svg_rot_init(LoglogSVG)
 
 divert(-1)
@@ -519,7 +519,7 @@ Left: line from dtop(yearmin,tonsmin) to dtop(yearmin,tonsmax)
     move to dtop(yearmin,y)
     if y<2 then {{ line right htic }}
     sprintf("%g",y) wid 5bp__ rjust }
-  svg_rot(90,"Tonnes of oil equivalent per capita" at Left-(0.3,0))
+  svg_rot(90,"Tonnes of oil equivalent per capita",at Left-(0.3,0))
 
 Right: line from dtop(yearmax,tonsmin) to dtop(yearmax,tonsmax)
   for p=0 to popmax do {
@@ -585,16 +585,16 @@ Cl: "Coal" wid 20bp__ at dtop(2000,0.36+3pt__)
  "Oil" wid 15bp__ at dtop(2000,0.9)
  "Gas" wid 20bp__ at dtop(2000,1.41)
  "Wood" wid 20bp__ at dtop(1889,0.15)
- svg_rot(50,"Population" at dtop(1975,0.9))
+ svg_rot(50,"Population",at dtop(1975,0.9))
 
 brpos = 2017
  Q: brace(down_ 2.96 with .c at dtop(brpos,1.03))
-  svg_rot(90,"90 %" at Q.c+(15bp__,2bp__))
-  svg_rot(90,"nonrenewable" at Q.c+(26bp__,2bp__))
+  svg_rot(90,"90 %",at Q.c+(15bp__,2bp__))
+  svg_rot(90,"nonrenewable",at Q.c+(26bp__,2bp__))
 
  R: brace(down_ 0.28 with .c at dtop(brpos,.09))
   [svg_rot(90,"10 %")] ht 15bp__ wid 10bp__ at R.c+(15bp__,4bp__)
-  svg_rot(90,"renewable" at R.c+(26bp__,17bp__))
+  svg_rot(90,"renewable",at R.c+(26bp__,17bp__))
 
   linethick_(0.6)
   arrow <- from dtop(1998,1.55) left 0.15 up 0.2

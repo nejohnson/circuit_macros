@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 9.8, copyright (c) 2022 J. D. Aplevich under      *
+* Circuit_macros Version 9.9, copyright (c) 2022 J. D. Aplevich under      *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -44,7 +44,7 @@ dnl define(`HOMELIB_',`D:\Dwight\lib')
                                `NeedDpicTools( path )
                                 If path is empty then HOMELIB_ is used
                                 e.g. NeedDpicTools or NeedDpicTools(/home/lib/)'
-define(`NeedDpicTools',`if "dpictools_" != "1" then { copy dnl
+define(`NeedDpicTools',`if dpicopt > 0 then { copy dnl
 ifelse(`$1',,`"HOMELIB_`'dpictools.pic"',`"`$1'dpictools.pic"') }')
 
                                 Processor shortcuts
@@ -184,7 +184,7 @@ define(`SIdefaults',
 define(`latexcommand',`command "ifmpost(verbatimtex) `$1' ifmpost(etex)"')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 9.8: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 9.9: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -821,8 +821,8 @@ define(`m4Delch',
                                  If string contains abc=expr; then
                                  pushdef(`m4abc',(expr)) otherwise
                                  pushdef(`m4abc',(default)).
-                                 setkey_ uses define() instead of pushdef{}.
-                                 Nonblank arg4 omits the parentheses.'
+                                 Nonblank arg4 omits the parentheses. The
+                                 expr and val may not contain ;'
 define(`pushkey_',
  `pushdef(`m4xt',index(`$1',`$2'=))ifelse(m4xt,-1,
    `pushdef(key_prefix`'$2,`ifelse(`$3',,,ifelse(`$4',,(`$3'),`$3'))')',
@@ -833,6 +833,14 @@ define(`pushkey_',
                                   substr(m4sktmp,0,index(m4sktmp,;))))')')dnl
 popdef(`m4xt')')
 
+                                `setkey_(string,key,default,[N])
+                                 string contains semicolon-separated
+                                 terms of the form key=val
+                                 If string contains abc=expr; then
+                                 define(`m4abc',(expr)) otherwise
+                                 define(`m4abc',(default)).
+                                 Nonblank arg4 omits the parentheses. The
+                                 expr and val may not contain ;'
 define(`setkey_',
  `define(`m4xt',index(`$1',`$2'=))ifelse(m4xt,-1,
    `define(key_prefix`'$2,`ifelse(`$3',,,ifelse(`$4',,(`$3'),`$3'))')',
@@ -845,20 +853,32 @@ popdef(`m4xt')')
 
 define(`key_prefix',`m4')       # Could be locally redefined
 
-                                `pushkeys_(string,keysequence)
-                                 Invoke pushkey_ on a sequence of terms.
-                                 setkeys_(string,keysequence)
-                                 Invoke setkey_ on a sequence of terms.
-                                 Arg 2 is a sequence of semicolon (;)-separated
-                                 terms of the form
-                                   identifier:default value:N
-                                 containing up to 3 fields separated by : '
-define(`pushkeys_',`Loopover_(`M4Z',`pushkey_(`$1',patsubst(M4Z,:,`,'))dnl',
-                             patsubst(`$2',;,`,'))')
-define(`setkeys_',`Loopover_(`M4Z',`setkey_(`$1',patsubst(M4Z,:,`,'))dnl',
-                             patsubst(`$2',;,`,'))')
+                            `pushkeys_(string,keysequence,keysep,itemsep)
+                             Invoke pushkey_ on a sequence of terms.
+                             Arg 2 is a sequence of terms separated by
+                             arg3 (default ;) of the form
+                               identifier:default value:N
+                             containing up to 3 fields separated by arg 4
+                             (default :). The separators may not appear
+                             elsewhere in the terms.'
+define(`pushkeys_',`Loopover_(`M4Z',
+ `pushkey_(`$1',patsubst(M4Z,ifelse(`$4',,:,`$4'),`,'))dnl',
+  patsubst(`$2',ifelse(`$3',,;,`$3'),`,'))')
 
-                                `String with exact typeset dimensions:
+                            `setkeys_(string,keysequence,keysep,itemsep)
+                             Invoke setkey_ on a sequence of terms.
+                             Arg 2 is a sequence of terms separated by
+                             arg3 (default ;) of the form
+                               identifier:default value:N
+                             containing up to 3 fields separated by arg 4
+                             (default :). The separators may not appear
+                             elsewhere in the terms.'
+define(`setkeys_',`Loopover_(`M4Z',
+ `setkey_(`$1',patsubst(M4Z,ifelse(`$4',,:,`$4'),`,'))dnl',
+  patsubst(`$2',ifelse(`$3',,;,`$3'),`,'))')
+
+                                `s_box(text or other latex)
+                                 String with exact typeset dimensions:
                                  Requires s_init(name), sinclude(filename.dim),
                                  boxdims.sty, and processing twice.  If there
                                  are two or more args they are given to
@@ -873,29 +893,35 @@ ifelse(index(`$1',"),0,`substr(`$1',1,eval(len(`$1')-2))',`$1')}dnl
 "ifelse(`$2',,,`,shift($@))') \
  wid s_wd(,`textwid') ht s_ht(,`textht')+s_dp')')
 
-                                `r_text(text,degrees)
+                                `r_text(degrees,text,at position)
                                  (requires PSTricks, pgf, or svg)'
 define(`r_text',`define(`m4txt',
-`ifelse(index(`$1',"),0,`substr(`$1',1,eval(len(`$1')-2))',`$1')')dnl
+`ifelse(index(`$2',"),0,`substr(`$2',1,eval(len(`$2')-2))',`$2')')dnl
 ifelse(ifpstricks(T)`'ifpgf(T)`'ifsvg(T),T,
-`define(`m4rtang',`ifelse(`$2',,90,`$2')')dnl
-ifsvg(`svg_rot(m4rtang,"m4txt")')dnl
-ifpstricks(`"\rput[c]{m4rtang}(0,0){m4txt}"')dnl
-ifpgf(`"\pgftext[rotate=m4rtang]{m4txt}"')',"m4txt")')
+`define(`m4rtang',`ifelse(`$1',,90,`$1')')dnl
+ifsvg(`svg_rot(m4rtang,"m4txt",`$3')')dnl
+ifpstricks(`"\rput[c]{m4rtang}(0,0){m4txt}" `$3'')dnl
+ifpgf(`"\pgftext[rotate=m4rtang]{m4txt}" `$3'')',
+"m4txt")')
 
 define(`text_ang',90)
-                                `Like s_box but text is rotated text_ang degrees
+                                `rs_box([angle=degrees;] text or other latex)
+                                 Like s_box but text is rotated text_ang degrees
+                                 (default 90) unless the angle= key is given.
+                                 The key must be a decimal number.
                                  (requires PSTricks or pgf)'
 define(`rs_box',
 `define(`m4_k',ifdef(`m4_k',incr(m4_k),1))dnl
 ifelse(`$2',,,`sprintf(')"ifdef(`s_name',,`{\bf !!}')dnl
 \defboxdim{s_name`'_`'m4_k}{dnl
-ifelse(index(`$1',"),0,`substr(`$1',1,eval(len(`$1')-2))',`$1')}dnl
-ifpstricks(`\rput[c]{text_ang}(0,0)')ifpgf(`\pgftext[rotate=text_ang]'){dnl
-ifelse(index(`$1',"),0,`substr(`$1',1,eval(len(`$1')-2))',`$1')}"dnl
+pushkey_(`$1',angle,text_ang,N)define(`rs_arg',patsubst(`$1',.*;))dnl
+ifelse(index(rs_arg,"),0,`substr(rs_arg,1,eval(len(rs_arg)-2))',rs_arg)}dnl
+ifpstricks(`\rput[c]{m4angle}(0,0)')ifpgf(`\pgftext[rotate=m4angle]'){dnl
+ifelse(index(rs_arg,"),0,`substr(rs_arg,1,eval(len(rs_arg)-2))',rs_arg)}"dnl
 ifelse(`$2',,,`,shift($@),shift($@))') \
- wid s_wd(,textwid)*cosd(text_ang) + (s_ht(,textht)+s_dp)*sind(text_ang) \
- ht (s_ht(,textht)+s_dp)*cosd(text_ang)+s_wd(,textwid)*sind(text_ang)')
+ wid s_wd(,textwid)*cosd(m4angle) + (s_ht(,textht)+s_dp)*sind(m4angle) ht \
+ (s_ht(,textht)+s_dp)*cosd(m4angle) \
+  +s_wd(,textwid)*sind(m4angle)popdef(`m4angle')')
 
                                 `Initialize string index: s_init(name)'
 define(`s_init',`define(`s_name',`$1')')
@@ -1490,7 +1516,7 @@ define(`Cintersect',
   define(`m4cls',`(m4cdx^2+m4cdy^2)')dnl
   define(`m4cq',`((m4cls+m4Cr1^2-m4Cr2^2)/2)')dnl
   (m4cq/m4cls between `$1' and `$3') ifinstr(`$5',R,-,+)\
-   (vscal_(sqrt(max(0,m4cls*m4Cr1^2-m4cq^2))/m4cls,-m4cdy,m4cdx))')
+   (vscal_(sqrt(abs(m4cls*m4Cr1^2-m4cq^2))/m4cls,-m4cdy,m4cdx))')
 define(`cintersect',`Cintersect($@)')
 
                                 `LCintersect(Name of line,Centre,rad,[R])
@@ -1749,6 +1775,8 @@ define(`graystring',`rgbstring(`$1',`$1',`$1')')
                                  `outlined string' or `shaded string'
                                  (mpost,PSTricks,pdf,tikz-pgf,postscript,svg
                                   only)'
+                                `The 1: after rgb is a divisor for the values
+                                 (xcolor manual p 16)'
 ifelse(
 m4postprocessor,pstricks,`define(`rgbstring',`ifelse(`$2',,`"$1"',
  `sprintf("{rgb,1:red,%7.5f;green,%7.5f;blue,%7.5f}",`$1',`$2',`$3')')')',
@@ -1768,7 +1796,6 @@ m4postprocessor,postscript,`define(`rgbstring',
                                    [name],[D][F])
                                  define colour for lines and text.
                                  arg5 (svg only): D=draw, F=fill
-                                 SVG values are 0 to 255
                                  see also \usepackage{latexcolors} and
                                  latexcolor.com'
 define(`setrgb',`pushdef(`r_',`$1')pushdef(`g_',`$2')pushdef(`b_',`$3')dnl
@@ -1780,9 +1807,9 @@ ifelse(m4postprocessor,pstricks,
 m4postprocessor,svg,`
  command "<g " \
  ifinstr(`$5',F,,
-  `+ sprintf("stroke=\"rgb(%g,%g,%g)\" ",round_(r_),round_(g_),round_(b_))') \
+  `+ sprintf("stroke=\"rgb(%g,%g,%g)\" ",color255(r_,g_,b_))') \
  ifinstr(`$5',D,,
-  `+   sprintf("fill=\"rgb(%g,%g,%g)\"", round_(r_),round_(g_),round_(b_))') \
+  `+   sprintf("fill=\"rgb(%g,%g,%g)\"", color255(r_,g_,b_))') \
  + ">"',
 m4postprocessor,pgf,`
   command sprintf("\definecolor{m4cl_}{rgb}{%7.5f,%7.5f,%7.5f}%%",r_,g_,b_)
@@ -1832,7 +1859,7 @@ ifelse(m4postprocessor,pstricks,
   shift(shift(shift($@)))
   command "}%"',
 m4postprocessor,svg,
-  `setrgb(`$1',`$2',`$3',,ifsvg(F))
+  `setrgb(`$1',`$2',`$3',,F)
    shift(shift(shift($@)))
    resetrgb',
 m4postprocessor,pgf,

@@ -1,5 +1,5 @@
 .PS
-# Diodes.m4
+# DiodesMan.m4
 cct_init
 
 movewid = 2pt__
@@ -15,6 +15,8 @@ movewid = 2pt__
    {diode(,w) ; move ; "`{\tt diode(,w)}'" ljust}
    move down 0.2; right_
    {diode(,B) ; move ; "`{\tt diode(,B)}'" ljust}
+   move down 0.2; right_
+   {diode(,b) ; move ; "`{\tt diode(,b)}'" ljust}
    move down 0.2; right_
    {diode(,G) ; move ; "`{\tt diode(,G)}'" ljust}
    move down 0.2; right_
@@ -39,7 +41,7 @@ movewid = 2pt__
    {diode(,MK) ; move ; "`{\tt diode(,MK)}'" ljust}
    }
 
-   move right_ 2.0
+   move down_ sourcerad_ right_ 2.0
 {  {diode(,Z,RE) ; move ; "`{\tt diode(,Z,RE)}'" ljust}
    move down 0.30; right_
    {diode(,U) ; move ; "`{\tt diode(,U)}'" ljust}

@@ -355,7 +355,7 @@ cfig(AudioSVG,
   Audio elements)
 
 cfig(XformSVG,
-  The transformer element`,' drawing direction down)
+  Some variations of the transformer element`,' drawing direction down)
 
 cfig(NPDTSVG,
   Double throw with the m4tt`'NPDT</g> macro)
@@ -370,7 +370,7 @@ cfig(relaycoilSVG,
   The m4tt`'relaycoil</g> macro)
 
 cfig(RelaySVG,
-  Some variants of the m4tt`'relay</g> macro)
+  Some variants of m4tt`'relay</g>)
 
 cfig(JackSVG,
   The m4tt`'jack</g> and m4tt`'plug</g> macros)
@@ -521,9 +521,6 @@ cfig(TubediagsSVG,
 
 cfig(UNOSVG,
   An Arduino UNO circuit adapted and redrawn)
-  <!--
-  m4tt`'https://content.arduino.cc/assets/UNO-TH_Rev3e_sch.pdf</g>
-  -->
 
 cfig(sfgSVG,
   Signal-flow graphs)
@@ -540,7 +537,7 @@ cfig(DecoderSVG,
 cfig(ex21SVG,
   Some flip-flops)
 
-cfig(MultiplexerSVGfor showing
+cfig(MultiplexerSVG,
   Multiplexer)
 
 cfig(DemultiplexerSVG,
@@ -593,11 +590,6 @@ cfig(GrayCodeSVG,
   Gray code 10-bit encoder disk pattern`,'
   and a crossbar switch)
 
-<!--
-#cfig(CrossbarSVG,
-#  A crossbar switch)
--->
-
 cfig(ByteSVG,
   Elementary splines)
 
@@ -639,11 +631,6 @@ cfig(LoglogSVG,
 cfig(GeometrySVG,
   Plane geometry examples) 
 
-<!--
-#cfig(LyapSVG,
-#  Illustrating a Lyapunov function)
--->
-
 cfig(randomSVG,
   Testing random numbers)
 
@@ -658,10 +645,8 @@ cfig(graysurfSVG,
 cfig(shapesSVG,
   Basic shapes)
 
-<!--
-#fig(AntiqueClockSVG,
-# An antique clock face)
--->
+cfig(keyboardSVG,
+  More objects drawn in relief)
 
 cfig(cscSVG,
   Conestoga Sailing Club (illustrating the filling of arbitrary shapes)`,'
@@ -696,7 +681,7 @@ cfig(SierpinskiSVG,
     tests of pic macro recursion)
 
 cfig(EscherSVG,
-  Two Escher-like objects)
+  Penrose stairs and an Escher-like object)
 
 cfig(recycleSVG,
   Modest repetition and partial fill)
@@ -704,9 +689,12 @@ cfig(recycleSVG,
 cfig(ex15SVG,
   Simple diagrams that are easily drawn by looping)
 
+cfig(SmithchartSVG,
+  A Smith chart at 3/4 scale)
+
 <!--
-cfig(CountingSVG,
-  An example of enumeration)
+#fig(CountingSVG,
+# An example of enumeration)
 -->
 
 cfig(CrowSVG,
@@ -722,7 +710,7 @@ cfig(FlowSVG,
    </p> -->
 
 cfig(BtreeSVG,
-  Binary trees)
+  Trees)
 
 cfig(InclepsSVG,
   Overlaying a figure with line graphics)

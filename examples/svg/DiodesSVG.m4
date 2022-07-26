@@ -15,6 +15,8 @@ movewid = 2pt__
    move down 0.2; right_
    {diode(,B) ; move ; "`diode(,B)'" ljust}
    move down 0.2; right_
+   {diode(,b) ; move ; "`diode(,b)'" ljust}
+   move down 0.2; right_
    {diode(,G) ; move ; "`diode(,G)'" ljust}
    move down 0.2; right_
    {diode(,D) ; move ; "`diode(,D)'" ljust}
@@ -38,8 +40,8 @@ movewid = 2pt__
    {diode(,MK) ; move ; "`diode(,MK)'" ljust}
    }
 
-   move right_ 2.0
-{  {diode(,Z,RE) ; move ; "`diode(,Z,RE)'" ljust}
+   move down_ sourcerad_ right_ 2.0
+{  {diode(,Z,RE) ; move ; "`diode(,Z,RE)'" wid 70bp__ ljust}
    move down 0.25; right_
    {diode(,T) ; move ; "`diode(,T)'" ljust}
    move down 0.30; right_
