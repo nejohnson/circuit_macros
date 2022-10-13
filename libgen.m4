@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 9.9, copyright (c) 2022 J. D. Aplevich under      *
+* Circuit_macros Version 10.0, copyright (c) 2022 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -184,7 +184,7 @@ define(`SIdefaults',
 define(`latexcommand',`command "ifmpost(verbatimtex) `$1' ifmpost(etex)"')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 9.9: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 10.0: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -614,10 +614,10 @@ define(`up__',`ifelse(m4_dir_,right,up,m4_dir_,left,down,m4_dir_,up,left,right)'
                                 Binary operations giving simplified readable
                                 expressions for obvious cases.
 define(`prod_',`ifelse($1,0,0,$1,-0,0,$2,0,0,$2,-0,0,$1,1,`$2',$2,1,`$1',
-  $1,-1,`-($2)',$2,-1,`-($1)',`($1)*($2)')')
+  $1,-1,`(-($2))',$2,-1,`(-($1))',`(($1)*($2))')')
 define(`sum_',`ifelse($1,0,`$2',$1,-0,`$2',$2,0,`$1',$2,-0,`$1',
   index($2,-),0,`$1$2',`($1+$2)')')
-define(`diff_',`ifelse($2,0,`$1',$2,-0,`$1',$1,0,`-($2)',$1,-0,`-($2)',
+define(`diff_',`ifelse($2,0,`$1',$2,-0,`$1',$1,0,`(-($2))',$1,-0,`(-($2))',
   `($1-($2))')')
                                 Like prod_ but parentheses are *not* added
                                 to the first argument, which is assumed to be
@@ -1624,6 +1624,12 @@ define(`along_',`between `$1'.start and `$1'.end')
                                  arg3=R: from end to start'
 define(`Along_',`(ifelse(`$2',,1,`(`$2')/lin_leng(`$1')') between \
   `$1'.ifelse(`$3',R,end,start) and `$1'.ifelse(`$3',R,start,end))')
+
+                                `Between_(Pos1,Pos2,distance,[R])
+                                 position distance from Pos1 toward Pos2
+                                 arg4=R: from Pos2 to Pos1'
+define(`Between_',`ifelse(`$4',R,`1-')(`$3')/distance(`$1',`$2') between \
+  `$1' and `$2'')
 
                                 `showbox_(planar object,boxspec,P)
                                  Convenience to draw the bounding box of an obj

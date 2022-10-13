@@ -43,7 +43,7 @@ P2: [
    `"\tt (L,GF)"' at last [].s below
   C10: pconnex(,GC) with .w at last [].e + (0.2,0)
    `"\tt (,GC)"' ht 11pt__ at last [].s below
-  C10: pconnex(,GCF) with .w at last [].e + (0.2,0)
+  C12: pconnex(,GCF) with .w at last [].e + (0.2,0)
    `"\tt (,GCF)"' ht 11pt__ at last [].s below
 
   C4: pconnex(,P) with .w at last [].e + (0.2,0)

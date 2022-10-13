@@ -29,8 +29,8 @@ vm = 0.28
    move down vm; right_
 {  {ebox(,,,0.9) ; move ;"`{\tt ebox(,{,},0.9)}'" ljust}
    move right_ hm
-   {ebox(,,,,shaded "green") ; move
-    "`{\tt ebox(,{,},{,}shaded \"green\")}'" ljust}
+   {ebox(,,,,shaded "yellow") ; move
+    "`{\tt ebox(,{,},{,}shaded \"yellow\")}'" ljust}
 }
    move down vm; right_
 {  {ebox(,wdth=0.2;box=dashed shaded "green";text="X") ; move

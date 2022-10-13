@@ -60,6 +60,7 @@
     \caption{Macros {\tt fuse} and {\tt cbreaker}
     \src{Fuses.m4}.}
   }
+
 \bfig{
     \centerline{\getpic{MoreTable}}
     \caption{Additional two-terminal elements
@@ -152,6 +153,13 @@
   }
 
 \bfig{
+    \centerline{\getpic{EVplugs}}
+    \caption{Electric vehicle charging plug patterns make extensive
+      use of {\sl key=value} pairs to set options
+    \src{EVplugs.m4}.}
+  }
+
+\bfig{
     \centerline{\getpic{Headers}}
     \caption{The {\tt Header} macro
     \src{Headers.m4}.}
@@ -183,7 +191,8 @@
 
 \bfig{
     \centerline{\getpic{thyristor}}
-    \caption{Thyristor examples
+    \caption{Thyristor examples. The thyristor is a 3- or 4-terminal
+      composite element
     \src{thyristor.m4}.}
   }
 
@@ -589,7 +598,9 @@
 
 \bfig{
     \centerline{\getpic{random}}
-    \caption{Testing random number generation
+    \caption{Testing random number generation using
+      dpic macro {\tt randn(}{\sl array name, n, mean, std dev}{\tt)}
+      which calls pic built-in {\tt rand()}
     \src{random.m4}.}
   }
 

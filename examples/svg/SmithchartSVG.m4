@@ -188,8 +188,11 @@ for_(20,170,10,
   r_text(eval( 90-m4x),-m4x,at A+(Rect_(A.rad+textht*1.2,-m4x)))
  ')
   r_text(90,180,at A-(A.rad+textht/2,0))
-Loopover_(`rca',`r_text(eval(90-(180-rca/10)),eval(m4Lx*5+5),
-  at A+(Rect_(A.rad-textht*0.7,rca/10)))',
+Loopover_(`rca',
+ `r_text(eval(90-(180-rca/10)),eval(m4Lx*5+5),
+    at A+(Rect_(A.rad-textht*0.7,rca/10)))
+  r_text(eval(-90+(180-rca/10)),eval(-m4Lx*5-5),
+    at A+(Rect_(A.rad-textht*0.7,-rca/10))) ',
   195,295,392,490,588,685,782,880,967,1072,
   1165,1260,1352,1438,1518,1598,1645)
 
@@ -212,8 +215,8 @@ Loopover_(`rca',`r_text(eval(90-(180-rca/10)),eval(m4Lx*5+5),
 
 iflatex(command "}%",
 ifsvg(command "</g>"))
-] at (0,0)')
+] ')
 
-Smithchart
+Smithchart at (0,0)
 
 .PE

@@ -61,7 +61,7 @@ PICS = \
   Contacts.tex Contact.tex control.tex Crossbar.tex Crow.tex \
   csc.tex Csource.tex Decoder.tex \
   Demultiplexer.tex diamond.tex Dini.tex Diodes.tex Drive.tex \
-  EEP.tex Emarrows.tex Escher.tex \
+  EEP.tex Emarrows.tex Escher.tex EVplugs.tex \
   ex00.tex ex01.tex ex02.tex ex03.tex ex04.tex ex05.tex ex06.tex ex08.tex \
   ex09.tex ex10.tex ex11.tex ex12.tex ex15.tex ex16.tex ex17.tex ex18.tex \
   ex21.tex exp.tex fet.tex Flow.tex Fuses.tex GrayCode.tex graysurf.tex \

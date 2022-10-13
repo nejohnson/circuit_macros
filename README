@@ -1,5 +1,5 @@
 
-* Circuit_macros Version 9.9, copyright (c) 2022 J. D. Aplevich under      *
+* Circuit_macros Version 10.0, copyright (c) 2022 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -187,8 +187,8 @@ EXAMPLES
   A set of examples is included in this distribution, showing electric
   circuits, block diagrams, flow charts, signal-flow graphs, basic
   use of colour and fill, and other applications.  Some of the examples
-  test the boundaries of the domain of application of dpic with m4 macros.
-  Read the manual Circuit_macros.pdf and view the files examples.pdf
+  test the boundaries of the domain of application of dpic with m4
+  macros. Read the manual Circuit_macros.pdf and view examples.pdf
   in the examples directory or make and view the html file in the
   examples/svg directory. For the curious, There are additional source
   files in the examples directory that are not shown in examples.pdf.

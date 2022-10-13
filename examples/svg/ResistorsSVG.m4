@@ -36,7 +36,7 @@ vm = 0.28
 {
    {ebox(,,,0.6) ; move ; "`ebox(,,,0.6) '" ljust}
    move right_ hm
-   {ebox(,,,,shaded "green") ; move ;"`ebox(,,,,shaded \"green\") '" ljust}
+   {ebox(,,,,shaded "yellow") ; move ;"`ebox(,,,,shaded \"yellow\") '" ljust}
 }
    move down vm; right_
 {

@@ -1,5 +1,8 @@
 CHANGES
 
+Version 10.0: New macros Between_, thyristor_t. Bugfix in inductor(,W).
+  Tweaked diff_, scr, scs, sus, sbs, tline, svg_font, contact.
+  Minor edits of the manual.  Electric vehicle charging plug examples.
 Version 9.9: Changes to libSLD macros, diode, sfg macros, rs_box,
   r_text, svg_rot, examples. Changed SVG color macros for consistency with
   other postprocessors.

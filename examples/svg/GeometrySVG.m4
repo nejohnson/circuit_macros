@@ -107,7 +107,7 @@ Fig3: [ ls = 3/4 # local scale
  ArcAngle(N,P,Q,0.4);           "svg_beta" at last arc.ne above ljust
  ArcAngle(O,P,N,0.5);           "svg_alpha" at last arc.start+(5bp__,8bp__)
  ArcAngle(R,Q,N,0.5);           "svg_alpha" at last arc.start+(8bp__,-5bp__)
- ] with .sw at Fig2.e+(-0.4,-0.7)
+ ] with .sw at Fig2.e+(-0.2,-0.7)
 
 Fig4: [ ls = 2/3       # local scale
  A: Here;              "A" at A above
@@ -149,6 +149,6 @@ Fig4: [ ls = 2/3       # local scale
 
  line dashed from X to Y chop -linewid/2
  RightAngle(A,Z,Y)
- ] with .w at Fig3.e+(-0.4,0.8)
+ ] with .sw at (Fig3.e,Fig2.s)
 
 .PE

@@ -56,7 +56,7 @@ CCTSVG = \
  ContactSVG.svg ContactsSVG.svg \
  CrowSVG.svg CsourceSVG.svg \
  DecoderSVG.svg DemultiplexerSVG.svg DiniSVG.svg DiodesSVG.svg DriveSVG.svg \
- EEPSVG.svg EmarrowsSVG.svg EscherSVG.svg \
+ EEPSVG.svg EmarrowsSVG.svg EscherSVG.svg EVplugsSVG.svg \
  FlowSVG.svg FontsSVG.svg FusesSVG.svg \
  GeometrySVG.svg GrayCodeSVG.svg GroundsSVG.svg \
  HeadersSVG.svg HeathkitSVG.svg \
