@@ -2,6 +2,7 @@
 # Stator.m4
 # https://tex.stackexchange.com/questions/612620/how-to-paint-inside-a-set-of-lines
 gen_init
+scale = 0.5
 
   outerwid = 5/2
   innerwid = 3.7/2

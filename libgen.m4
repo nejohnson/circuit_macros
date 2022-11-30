@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 10.0, copyright (c) 2022 J. D. Aplevich under     *
+* Circuit_macros Version 10.1, copyright (c) 2022 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -181,10 +181,12 @@ define(`SIdefaults',
 ')
 
                                `Conditionally add mpost code for latex command'
-define(`latexcommand',`command "ifmpost(verbatimtex) `$1' ifmpost(etex)"')
+define(`latexcommand',
+ `iflatex(command `"ifmpost(verbatimtex) patsubst(`$1',^"\|"$) ifmpost(etex)"',
+   `$2')')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 10.0: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 10.1: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -943,21 +945,31 @@ define(`f_box',`box ifelse(`$2',,
  `invis fill_(1) s_box($1)',
  `$1 s_box(shift($@))')')
 
-                                `dot(at location,radius,fill)'
+                                `dot(at location,radius|keys,fill)
+                                   keys: rad=expr;
+                                         circle=attributes; '
 define(`dotrad_',(0.02*scale))
-define(`dot',`[define(`m4ft',`ifelse(`$3',,0,(`$3'))')dnl
-  ifgpic(`circle rad ifelse(`$2',,`dotrad_',`$2') fill_(m4ft)',
-  `ifdef(`r_',`rgbfill(r_+(1-r_)*m4ft, g_+(1-g_)*m4ft, b_+(1-b_)*m4ft,
-    circle rad ifelse(`$2',,`dotrad_',`$2'))',
-   `circle rad ifelse(`$2',,`dotrad_',`$2') fill_(m4ft)')') dnl
-  `$4'] with .c ifelse(`$1',,`at Here',`$1')
-  move to last [].c')
-                                `cross(at location,size); assumes that a
-                                 cross always has manhattan directions'
-define(`cross',`define(`crosswd_',`ifelse(`$2',,`(0.05*scale)',(`$2')/2)')dnl
-  [{line from Here+(0,neg_(crosswd_)) to Here+(0,crosswd_)}
-    line from Here+(neg_(crosswd_),0) to Here+(crosswd_,0)
-  `$3'] with .c ifelse(`$1',,`at Here',`$1'); move to last [].c')
+define(`dot',`[ define(`m4ft',`ifelse(`$3',,0,(`$3'))')dnl
+  pushkeys_(`$2',rad:m4nul:N;circle:fill_(m4ft):N)dnl
+  ifelse(m4rad,m4nul,`popdef(`m4rad')pushdef(`m4rad',
+   `ifinstr(`$2',=,`dotrad_',`ifelse(`$2',,`dotrad_',(`$2'))')')')dnl
+  ifdef(`r_',`rgbfill(r_+(1-r_)*m4ft, g_+(1-g_)*m4ft, b_+(1-b_)*m4ft,
+    circle rad m4rad )',
+   `circle rad m4rad m4circle') dnl
+  `$4' popdef(`m4rad',`m4circle')] ifelse(`$1',,`at Here',`$1')
+  move to last []')
+                                `cross(at location,size|keys); assumes that a
+                                   cross always has manhattan directions
+                                 keys: size=expr;
+                                       line=attributes; (line attributes) '
+define(`cross',`[
+  pushkeys_(`$2',size:m4nul:N;line::N)dnl
+  ifelse(m4size,m4nul,`popdef(`m4size')pushdef(`m4size',
+   `ifinstr(`$2',=,(0.05*scale),ifelse(`$2',,(0.05*scale),(`$2')))')')dnl
+  line from (0,-m4size/2) to (0,m4size/2) m4line
+  line from (-m4size/2,0) to (m4size/2,0) m4line
+  `$3' popdef(`m4size',`m4line') ] ifelse(`$1',,`at Here',`$1')
+  move to last []')
 
                                 `boxcoord(name,xfraction,yfraction)
                                  internal position in a named planar object'

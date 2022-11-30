@@ -242,6 +242,6 @@ Face: circle thick 0 fill_(1) rad r3 at C
   ifsvg(`command "</g>"')
 
 #.PE
-',` "AntiqueClock.m4 requires PSTricks, Tikz-pgf, or SVG" ')
+',` "AntiqueClock.m4 requires" "PSTricks, Tikz-pgf, or SVG" ')
   ] with .sw at last [].se+(0.25,0)
 .PE

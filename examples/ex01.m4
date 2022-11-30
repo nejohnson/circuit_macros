@@ -1,7 +1,7 @@
 .PS
 # Timer.m4
 cct_init
-iflatex(`latexcommand({\small\sf)')
+ ifpostscript(,latexcommand({\small\sf))
 
 define(`ic555',`[Chip: box ht boxwid wid boxwid "555"
   P7: "7" ljust at 1/6<Chip.sw,Chip.nw>
@@ -70,5 +70,5 @@ Ex01: [
 
   ] with .sw at Timer.se+(0.5,0)
 
-iflatex(`latexcommand(}%)')
+  ifpostscript(,latexcommand(}%))
 .PE

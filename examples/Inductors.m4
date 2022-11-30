@@ -1,7 +1,7 @@
 .PS
-# inductors.m4
+# Inductors.m4
 cct_init
-iflatex(command "{\tt")
+ifpostscript(,latexcommand({\tt)) # disable "command" for psfrag
 
 movewid = 2 pt__
 hm = 2.05
@@ -44,5 +44,5 @@ vm = 0.4
    shielded(`ebox(,,,0)',R) ; move; `"shielded(`ebox(,{,},0)',R)"' ljust }
 }
 
-iflatex(command "}")
+ifpostscript(,latexcommand(}))
 .PE

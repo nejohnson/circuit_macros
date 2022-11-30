@@ -1,5 +1,5 @@
 .PS
-# EV_lugs.m4
+# EVplugs.m4
 # https://en.wikipedia.org/wiki/CHAdeMO
 gen_init
 divert(-1)

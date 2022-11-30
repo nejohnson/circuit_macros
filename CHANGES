@@ -1,5 +1,7 @@
 CHANGES
 
+Version 10.1: Simplified structure and cleanup of the examples directory.
+  New options for em_arrows. Tweaked dot, cross.
 Version 10.0: New macros Between_, thyristor_t. Bugfix in inductor(,W).
   Tweaked diff_, scr, scs, sus, sbs, tline, svg_font, contact.
   Minor edits of the manual.  Electric vehicle charging plug examples.

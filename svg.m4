@@ -1,7 +1,7 @@
 divert(-1)
-   svg.m4                       Initialization for SVG output.
+   svg.m4                       Initialization for svg output.
 
-* Circuit_macros Version 10.0, copyright (c) 2022 J. D. Aplevich under     *
+* Circuit_macros Version 10.1, copyright (c) 2022 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -276,25 +276,6 @@ define(`svg_rot_init',`
  ')
 `# svg_rot'_init end
  ')
-
-ifelse(0,1,`
-# ifdef(`svg_rot_',,`
-##                          `svg_rot(degrees,"text" [at position]) 
-##                           Rotate text degrees ccw
-##                           Requires svg_rot_init(filename)
-##                           which uses both awk and sed.
-##                           The source must be processed twice by m4 and dpic.'
-# define svg_rot { if retcode != 0 then {$`'2} else {
-#  if "$`'1" != "" then { svg_rang = -($`'1) } else { svg_rang = -90 }
-#  if svgrot_k != 0 then { svgrot_i +=1
-#    command sprintf("<g transform=\"rotate(%g %g %g)\">",svg_rang,\
-#      svg_rx[svgrot_i],svg_ry[svgrot_i]) }\
-#  else { command sprintf("<g transform=\"rotate(%g)\">",svg_rang) }
-#$`'2
-# command "</g>" } }
-# define(`svg_rot_')
-# ')
-')
 
 # ---------------------------------------------------------------------------#
 

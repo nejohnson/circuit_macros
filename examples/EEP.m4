@@ -63,7 +63,7 @@ Pic2: [
    text="M";circle=shaded "colorE";diam=dimen_*3/4)
   sl_disk(left_ dimen_ from 1/2 between B3.P1 and B3.P2,
    text="\scriptsize DER\_A"; circle=shaded "colorF";diam=dimen_*3/4)
-] with .nw at last [].sw + (100bp__,120bp__)
+] with .B1 at Pic1.Bus2.End+(24bp__,0)
 
 Pic3: [
 define(`shadedb',shaded "cornflowerblue")

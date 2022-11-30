@@ -19,6 +19,7 @@ P1: [
    arrow from G.w to C1.G.e
    arrow from G.e to C2.G.w
    `"\tt (,AF)"' at last [].s below
+   thicklines_
   C03: pconnex(,AC) with .w at C2.e+(0.25,0)
    `"\tt (,AC)"' at last [].s below
   C3: pconnex(,ACF) with .w at last [].e+(0.2,0)

@@ -8,7 +8,7 @@ cct_init
 ifdef(`ASME_Y14-5_',,`include(ASME_Y14-5.m4)')
 ifsvg(`svg_font(sans-serif,10bp__)',
 `textht = 10bp__*2/3
- iflatex(`command "{\sf\small"')')
+ ifpostscript(,latexcommand({\sf\small))')
 # ASME Y14.5 specs:
  arrowht = textht*0.8
  arrowwid = textht*0.6
@@ -170,5 +170,6 @@ thinlines_
  ] with .C at Section.Orig+(4.5*scale,0)
 
 
-command iflatex(`"}"',ifsvg(`"</g>"'))
+ifpostscript(,latexcommand(}%))
+ifsvg(command "</g>")
 .PE
