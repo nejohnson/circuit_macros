@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 10.1, copyright (c) 2022 J. D. Aplevich under     *
+* Circuit_macros Version 10.2, copyright (c) 2023 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -186,7 +186,7 @@ define(`latexcommand',
    `$2')')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 10.1: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 10.2: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -425,7 +425,7 @@ stackexec_(`m4stp__',`$1')')
 define(`m4msg',`syscmd(echo "$@" >/dev/stderr)')
                                `Dump stack to the terminal during m4 execution'
 define(`m4stackmsg',`stackexec_(`$1',`m4Btmp',
-`syscmd(echo $1 >/dev/console)')dnl
+`syscmd(echo $1 >/dev/stderr)')dnl
 stackexec_(`m4Btmp',`$1')')
                                `Macro error message to the terminal'
 define(`M4ErrorMsg',`m4msg(*** Macro ERROR:
@@ -855,6 +855,10 @@ popdef(`m4xt')')
 
 define(`key_prefix',`m4')       # Could be locally redefined
 
+                            `poppushdef(`name',`new def')
+                             Short for popdef(`name')pushdef(`name',`new def')'
+define(`poppushdef',`popdef(`$1')pushdef(`$1',`$2')')
+
                             `pushkeys_(string,keysequence,keysep,itemsep)
                              Invoke pushkey_ on a sequence of terms.
                              Arg 2 is a sequence of terms separated by
@@ -1121,7 +1125,7 @@ define(`rotbox',`[
   Line: line from E to NE then to NW then to SW then to SE then to E `$3' ')
   popdef(`m4bw2',`m4bh2') `$5' ]')
 
-                                `rotellipse(wid,ht,type)
+                                `rotellipse(wid,ht,attributes)
                                  ellipse oriented in current direction and
                                  enclosed in a [] block, e.g.
                                  Point_(45); rotellipse(,,dotted fill_(0.9))'
@@ -1144,7 +1148,7 @@ define(`rotellipse',
                                `ellipsearc(wid,ht,startrads,endrads,
                                   rotangle,cw|ccw,linetype)
                                 e.g. ellipsearc(2,1,0,pi_,pi_/4,,dashed)
-                                arg5 is the angle of the wid axis
+                                arg5 is the angle of the ellipse wid axis
                                 Internal locations Start, End, C'
 define(`ellipsearc',`[ C: (0,0)
  a_earc = ifelse(`$1',,ellipsewid,`($1)')/2
@@ -1515,11 +1519,11 @@ define(`Equidist3',`
   `$4': intersect_(M4tmp_P1,M4tmp_T1,M4tmp_P2,M4tmp_T2)
   ifelse(`$5',,,`$5 = distance(`$4',`$1');') ')
 
-                                `Cintersect(Pos1,rad1,Pos2,rad2,[R])
+                                `Cintersect(Ctr1,rad1,Ctr2,rad2,[R])
                                  Upper (lower if arg5=R) intersection of
-                                 circles at Pos1 and Pos2, radius rad1 and rad2
+                                 circles at Ctr1 and Ctr2, radius rad1 and rad2
                                  Supercedes obsolete cintersect which is kept
-                                 for consistnecy'
+                                 for consistency'
 define(`Cintersect',
  `define(`m4Cr1',`ifelse(`$2',,circlerad,(`$2'))')dnl
   define(`m4Cr2',`ifelse(`$4',,circlerad,(`$4'))')dnl
@@ -1792,8 +1796,8 @@ define(`graystring',`rgbstring(`$1',`$1',`$1')')
                                  evaluates to a string for use in
                                  `outlined string' or `shaded string'
                                  (mpost,PSTricks,pdf,tikz-pgf,postscript,svg
-                                  only)'
-                                `The 1: after rgb is a divisor for the values
+                                  only)
+                                 The 1: after rgb is a divisor for the values
                                  (xcolor manual p 16)'
 ifelse(
 m4postprocessor,pstricks,`define(`rgbstring',`ifelse(`$2',,`"$1"',

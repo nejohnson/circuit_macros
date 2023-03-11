@@ -1,7 +1,9 @@
 .PS
 # Flow.m4
 gen_init
-ifdef(`FlowchartDefs_',,`include(FlowchartDefs.m4)')
+ifdef(`FlowchartDefs_',,
+ `sinclude(FlowchartDefs.m4def)
+  sinclude(../FlowchartDefs.m4def)')
 
 define(`Thistle',`rgbstring(0.85,0.75,0.85)')dnl
 define(`RubineRed',`rgbstring(0.81,0,0.35)')dnl

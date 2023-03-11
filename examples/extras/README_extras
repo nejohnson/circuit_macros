@@ -1,0 +1,6 @@
+
+THIS DIRECTORY contains a Makefile and .m4 sources for diagrams
+not included in the examples files.  Type "make" and, to clean up,
+"make clean".  This directory is assumed to be a subdirectory of
+the examples directory in order to include the necessary definition
+files.

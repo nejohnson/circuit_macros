@@ -23,8 +23,8 @@ PICTEX = \
   VariableMan.tex WindingsMan.tex Workflow.tex XformMan.tex \
   arrowex.tex \
   bitr.tex bi_trans.tex bistableMan.tex \
-  currents.tex eboxdims.tex fbfilter.tex fetMan.tex lrarrows.tex \
-  MoreTableMan.tex mplex.tex opampex.tex quick.tex \
+  currents.tex eboxdims.tex fbfilter.tex fetMan.tex heaterMan.tex \
+  lrarrows.tex MoreTableMan.tex mplex.tex opampex.tex quick.tex \
   sampleIC.tex stringdims.tex thyristorMan.tex ujtMan.tex \
   woodchips.tex
 
@@ -37,6 +37,7 @@ BOXDIMS = AntennasMan.tex bi_trans.tex ConfigA.tex ConfigB.tex ConfigC.tex \
 # BOXDIMS = $(PICTEX)
 
 LATEX = latex
+LATEX = latex --quiet
 M4 = m4 -I $(LIBDIR)
 # If M4PATH has been set:
 M4 = m4
@@ -72,7 +73,7 @@ $(DOC).pdf:
 	touch mode.tex
 	-if grep -q tikz mode.tex ; then true ; else \
            rm mode.tex; make MODE=tikz clean mode.tex ; fi
-	make MODE=pgf PIC="dpic -g" LATEX=pdflatex SFX=pdf \
+	make MODE=pgf PIC="dpic -g" LATEX="pdflatex --quiet" SFX=pdf \
          POST="; printf '\\\\vspace*{-0.5\\\\baselineskip}\\n'" \
          $(DOC).pdf
 #  This breaks internal links:
@@ -81,7 +82,8 @@ $(DOC).pdf:
 	
 $(DOC).ps:
 	printf "\n $(DOC).ps:\n\n"
-	make MODE=pstricks PIC="dpic -p" LATEX=latex SFX=dvi POST="" $(DOC).dvi
+	make MODE=pstricks PIC="dpic -p" LATEX="latex --quiet" \
+      SFX=dvi POST="" $(DOC).dvi
 	dvips -t letter $(DOC) -o
 
 $(DOC).$(SFX): mode.tex citations $(PICTEX)

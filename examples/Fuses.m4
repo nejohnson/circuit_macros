@@ -19,21 +19,30 @@ movewid = 0.25
   }
   move down; right_
   {
-  cbreaker; {"`{\tt cbreaker}'" at last line.c+(0,-0.25)}
+  fuse(,HB) ; {"`{\tt fuse(,HB)}'" at last line.c+(0,-0.2)}
   move
-  cbreaker(,R); {"`{\tt cbreaker(,R)}'" at last line.c+(0,-0.25)}
+  fuse(,HC,0.5,0.3) ; {"`{\tt $\ldots$(,HC,0.5,0.3)}'" at last line.c+(0,-0.27)}
   move
-  cbreaker(,{,}D); {"`{\tt $\ldots$(,{,}D)}'" at last line.c+(0,-0.25)}
+  cbreaker; {"`{\tt cbreaker}'" at last line.c+(0,-0.2)}
   move
-  cbreaker(,{,}T); {"`{\tt $\ldots$(,{,}T)}'" at last line.c+(0,-0.25)}
+  cbreaker(,R,D); {"`{\tt $\ldots$(,R,D)}'" at last line.c+(0,-0.2)}
   move
-  cbreaker(,{,}TS); {"`{\tt $\ldots$(,{,}TS)}'" at last line.c+(0,-0.25) }
+  cbreaker(,,T); {"`{\tt $\ldots$(,{,}T)}'" at last line.c+(0,-0.2)}
+  move
+  cbreaker(,,TS); {"`{\tt $\ldots$(,{,}TS)}'" at last line.c+(0,-0.2) }
   }
   move down; right_
   {
-  fuse(,HB) ; {"`{\tt fuse(,HB)}'" at last line.c+(0,-0.2)}
+  jumper ; {"`{\tt jumper}'" at last line.c+(0,-0.2) }
   move
-  fuse(,HC,0.5,0.3) ; {"`{\tt (,HC,0.5,0.3)}'" at last line.c+(0,-0.25)}
+  jumper(,CJBED) ; {"`{\tt $\ldots$(,CJBED)}'" at last line.c+(0,-0.2) }
+  move
+  jumper(,body=outlined "gray" shaded "gray";)
+  {"`\tt $\ldots$(,body=outlined \"gray\" \textbackslash'" wid 172bp__ \
+    with .w at (last line.start, last "")
+   "`\tt \hphantom{$\ldots$(,body=}shaded \"gray\";)'" \
+    at last "".sw+(0,-10bp__) ljust }
+  move
   }
 
 .PE

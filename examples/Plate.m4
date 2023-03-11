@@ -5,7 +5,9 @@
 # See the ASME Y14.5 standard, Figure 6-30. 
 scale = 100/3
 cct_init
-ifdef(`ASME_Y14-5_',,`include(ASME_Y14-5.m4)')
+ifdef(`ASME_Y14-5_',,
+ `sinclude(ASME_Y14-5.m4def)
+  sinclude(../ASME_Y14-5.m4def) ')
 ifsvg(`svg_font(sans-serif,10bp__)',
 `textht = 10bp__*2/3
  ifpostscript(,latexcommand({\sf\small))')
