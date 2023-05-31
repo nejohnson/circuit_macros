@@ -1,7 +1,7 @@
 .PS
 # sfgDPV.m4
 gen_init(svg_font(Times,11bp__))
-sfg_init( 1.2 )   # scale default size by 1.2
+sfg_init( blen=1.2 )   # default edge length
 
 textht = textht*0.9
 
@@ -71,7 +71,7 @@ define(`svg_choose',`[ P:"svg_fsize(( ),150)"
   "svg_small(`$2')" at P-(0,3bp__)
   ]')
 
-G4: [sfg_init( 2.0,0.25/2 )   # change node spacing and increase node size
+G4: [sfg_init( blen=2;rad=0.25/2 )   # change node spacing and size
  s1 = 0.9
  s2 = 1.2
  N0: sfgnode(,svg_fsize(0,120),,invis)
@@ -98,7 +98,7 @@ G4: [sfg_init( 2.0,0.25/2 )   # change node spacing and increase node size
  ] with .nw at G3.sw+(0,-0.1)
 
 # https://tex.stackexchange.com/questions/637455/tikz-how-to-set-exact-position-of-node
-G5: [sfg_init( 1.75,0.25/2 )   # change node spacing and increase node size
+G5: [sfg_init( blen=1.75;rad=0.25/2 )   # change node spacing and size
  Dstar: sfgnode(,* )
  D0: sfgnode(at Dstar+(2,0),svg_small(&lt;&gt;)svg_sub(0) )
  sfgline(,

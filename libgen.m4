@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 10.2, copyright (c) 2023 J. D. Aplevich under     *
+* Circuit_macros Version 10.3, copyright (c) 2023 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -44,8 +44,7 @@ dnl define(`HOMELIB_',`D:\Dwight\lib')
                                `NeedDpicTools( path )
                                 If path is empty then HOMELIB_ is used
                                 e.g. NeedDpicTools or NeedDpicTools(/home/lib/)'
-define(`NeedDpicTools',`if dpicopt > 0 then { copy dnl
-ifelse(`$1',,`"HOMELIB_`'dpictools.pic"',`"`$1'dpictools.pic"') }')
+define(`NeedDpicTools',`if !dpictools_ then { copydpictools_($1) }')
 
                                 Processor shortcuts
 define(`ifdpic',`ifelse(m4picprocessor,dpic,`$1',`$2')')
@@ -102,12 +101,12 @@ ifgpic(`    if (rp_len == 0) then { rp_ang=0 } else {')dnl
   define(`twopi__',`6.2831853071795862')`twopi_' = twopi__;dnl
   define(`pi__',`(twopi_/2)')`pi_' = pi__
   rp_ang = 0; right_
-  define(`ctension_',`0.551784')dnl
-
+  define(`ctension_',`0.551784')define dpictools_ {0}dnl
+  define copydpictools_ {if "$`'1"=="" then { copy "HOMELIB_/dpictools.pic"; } \
+    else { copy "$`'1/dpictools.pic"; } }
   ifmpost(`defineRGBprimaries')
   ifpostscript(`defineRGBprimaries
-    command " 0.8 setlinewidth"',
-  `thicklines_')
+  command "0.8 setlinewidth"',`thicklines_')
   ifpstricks(M4PatchPSTricks)
   ifgpic(linethick = 0.8)
 dnl                             Insert customizations as desired,
@@ -150,9 +149,23 @@ ifdef(`threeD_init',,
 `$1'
 `# threeD_init end'
 ')')
+                            `sfg_init( branchlen, radius, height, width )
+                             or sfg_init(keys)
+                             keys= blen=expr; branch len
+                                   rad=expr; node radius
+                                   hght=expr; arrowhead height
+                                   wdth=expr; arrowhead width'
+define(`sfg_init',`cct_init
+  pushkeys_(`$1',blen:m4bxx; rad:m4rxx; hght:m4hxx; wdth:m4wxx)dnl
+  sfg_wid = ifelse(m4blen,(m4bxx),ifelse(`$1',,linewid/3*2.75,`$1'),m4blen)
+  sfg_rad = ifelse(m4rad,(m4rxx),ifelse(`$2',,1/32,`$2'),m4rad)
+  sfg_aht = ifelse(m4hght,(m4hxx),ifelse(`$3',,1/16,`$3'),m4hght)
+  sfg_awid =ifelse(m4wdth,(m4wxx),ifelse(`$4',,`sfg_aht',`$4'),m4wdth)
+  popdef(`m4blen',`m4rad',`m4hght',`m4wdth')dnl
+  ')
 
                                 sfg graphs in libcct.m4
-define(`sfg_init',`cct_init
+define(`xfg_init',`cct_init
   sfg_wid = ifelse(`$1',,`(linewid/0.75*(2.5+0.25)/4)',(`$1'))# default line len
   sfg_rad = ifelse(`$2',,(0.25/4/2),(`$2'))  # node radius
   sfg_aht = ifelse(`$3',,(0.25/4),(`$3'))    # arrow height (arrowhead length)
@@ -186,7 +199,7 @@ define(`latexcommand',
    `$2')')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 10.2: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 10.3: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -680,12 +693,14 @@ define(`hex_digit',`ifelse(eval(`$1'<10),1,`$1',
                                 `vrot_(x,y,ct,st)'
 define(`vrot_',
   `diff_(prod_($3,$1),prod_($4,$2)),sum_(prod_($4,$1),prod_($3,$2))')
-                                `rot_(x,y,t)'
+                                `rot_(x,y,radians)'
 define(`rot_',`vrot_($1,$2,cos($3),sin($3))')
+                                `rrot_(x,y,radians)'
+define(`rrot_',`Here+(rot_($1,$2,$3))')
                                 `Rot_(X,deg) rotate location by degrees'
 define(`Rot_',`vrot_($1.x,$1.y,cosd($2),sind($2))')
-                                `rrot_(x,y,t)'
-define(`rrot_',`Here+(rot_($1,$2,$3))')
+                                `RRot_(X,deg)'
+define(`RRot_',`Here+(Rot_($1,$2))')
 
                                 Vector scaling: returns a pair
                                 `vscal_(scalefactor,x,y)'
@@ -1264,6 +1279,20 @@ define(`arcdimension_',`arc invis `$1' ; {
           to M4ArcC+(rect_(m4hr,m4eang)) rad m4hr with .c at M4ArcC } }
   ifelse(`$3',,,`m4lstring(`$3',"`$3'") at M4ArcC+(rect_(m4hr,m4hang))')
   }')
+                           `polygon(nsides,keys)     regular polygon in [] block
+                            keys: line=attribs;      e.g. dashed shaded "red"
+                                  rot=expr;          angle of first vertex V[0]
+                                  side|rad=expr;     size by radius or side
+                            Defined points: C, V[0], ... V[nsides-1]'
+define(`polygon',`[ C: Here; nsides=ifelse(`$1',,3,`$1')
+  a=360/nsides; b=(180-a)/2     # interior angles
+  pushkeys_(`$2',
+   `line::N; rot:90; side:linewid; rad:m4side*sind(b)/sind(a);')dnl
+  for i=0 to nsides-1 do { V[i]: Rect_(m4rad,m4rot+a*i) }
+  V[nsides]: 0.5 between V[nsides-1] and V[0]
+  line m4line from V[nsides] to V[0]; for i=1 to nsides do { continue to V[i] }
+  `$3' popdef(`m4line',`m4rot',`m4side',`m4rad') ]')
+
                                 `shade(gray value,closed line specs)
                                  Fill an arbitray closed curve with a gray value
                                  0=black, 1=white,
@@ -1384,13 +1413,13 @@ define(`gpolyline',`1-(`$1') between `$2' and `$3' \
   then to `$1' between `$3' and `$4' ifelse(`$5',,,`\
   then to gpolyline(`$1',shift(shift($@)))')')
 
-                                `m4fshade(gray value,closed curve) internal'
+                                `m4xshade(gray value,closed curve) internal'
 ifelse(m4picprocessor,gpic,
  `define`m4fshade',`shade(ifelse(`$1',,0,`$1'),`$2')')',
 m4postprocessor,xfig,
  `define(`m4fshade',``$2' fill ifelse(`$1',,0,`$1')')',
- `define(`m4fshade',``$2' dnl
-   ifdef(`r_',`shaded rgbstring(r_,g_,b_)',`fill ifelse(`$1',,0,`$1')')')')
+`define(`m4fshade',``$2' dnl
+  ifdef(`r_',`shaded rgbstring(r_,g_,b_)',`fill ifelse(`$1',,0,`$1')')')')
 
 ifelse(0,1,`
 ifelse(m4picprocessor,gpic,
@@ -1460,16 +1489,6 @@ define(`elchop',`chop 0.5 * `$1'.wid * `$1'.ht * sqrt(\
                                 `vlength(x,y) 2-D vector length'
 define(`vlength',`sqrt(abs((`$1')^2+(`$2')^2))')
 
-                                `distance(Pos1,Pos2)' distance between positions
-define(`distance',
- `vlength(M4Pos(`$1').x-M4Pos(`$2').x,M4Pos(`$1').y-M4Pos(`$2').y)')
-
-                                `lin_leng(linear object)' calculates length
-define(`lin_leng',`distance(`$1'.start,`$1'.end)')
-                                `lin_ang(linear object)' calculates angle
-define(`lin_ang',
- `atan2(`$1'.end.y-`$1'.start.y,`$1'.end.x-`$1'.start.x)')
-
                                 `inner_prod(linear obj,linear obj)'
 define(`inner_prod',`(sum_(dnl
   prod_(`$1'.end.x-`$1'.start.x,`$2'.end.x-`$2'.start.x),dnl
@@ -1522,7 +1541,7 @@ define(`Equidist3',`
                                 `Cintersect(Ctr1,rad1,Ctr2,rad2,[R])
                                  Upper (lower if arg5=R) intersection of
                                  circles at Ctr1 and Ctr2, radius rad1 and rad2
-                                 Supercedes obsolete cintersect which is kept
+                                 Supersedes obsolete cintersect which is kept
                                  for consistency'
 define(`Cintersect',
  `define(`m4Cr1',`ifelse(`$2',,circlerad,(`$2'))')dnl
@@ -1589,11 +1608,23 @@ define(`M4LP',`($1-($2))')dnl
 define(`M4LET',`LCtangent((M4LP.x/m4LEta,M4LP.y/m4LEtb),`(0,0)',1,`$5')')dnl
 (`$2'+(M4LET.x*m4LEta,M4LET.y*m4LEtb))')
 
-                                `langle(Start,End)
+                                `langle(Start,End,[d])
                                  Angle relative to horizontal of a line
-                                   between two points'
-define(`langle',
-`atan2(M4Pos(`$2').y-M4Pos(`$1').y,M4Pos(`$2').x-M4Pos(`$1').x)')
+                                   between two points (degrees if arg3=d)'
+define(`langle',`ifelse(`$3',d,`(')dnl
+atan2(M4Pos(`$2').y-M4Pos(`$1').y,M4Pos(`$2').x-M4Pos(`$1').x)dnl
+ifelse(`$3',d,`*rtod_`)'')')
+
+                                `distance(Pos1,Pos2)' distance between positions
+define(`distance',
+ `vlength(M4Pos(`$1').x-M4Pos(`$2').x,M4Pos(`$1').y-M4Pos(`$2').y)')
+
+                                `lin_leng(linear object)' calculates length
+define(`lin_leng',`distance(`$1'.start,`$1'.end)')
+                                `lin_ang(linear object,[d]) calculates angle
+                                  of object (in degrees if arg2=d)'
+define(`lin_ang',`atan2(`$1'.end.y-`$1'.start.y,`$1'.end.x-`$1'.start.x)dnl
+ifelse(`$2',d,`*rtod_')')
 
                                 `ArcAngle(Pos1,Pos2,Pos3,
                                   radius,attributes,label)

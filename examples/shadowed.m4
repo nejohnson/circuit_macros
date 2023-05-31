@@ -1,4 +1,5 @@
 .PS
+# shadowed.m4
 gen_init
 divert(-1)
 

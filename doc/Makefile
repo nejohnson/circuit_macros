@@ -5,8 +5,9 @@ DOC = Circuit_macros
 DOCSRC = Circuit_macros.tex body.tex defines.tex
 
 PICTEX = \
-  ACsymbol.tex \
-  AmpTableMan.tex AntennasMan.tex ArrestersMan.tex AudioMan.tex Axes.tex \
+  ACsymbol.tex AlogixMan.tex \
+  AmpTableMan.tex AntennasMan.tex ArrestersMan.tex AudioMan.tex \
+  AutologixMan.tex Axes.tex \
   Buffer.tex BigResistor.tex BipMan.tex \
   CapacitorsMan.tex Composite.tex ConfigA.tex ConfigB.tex \
   ConfigC.tex ConnMan.tex Corners.tex ContactMan.tex ContactsMan.tex \
@@ -16,9 +17,10 @@ PICTEX = \
   JackMan.tex LogicMan.tex \
   Loop.tex MultiplexerMan.tex NPDTMan.tex NLGMan.tex NportMan.tex \
   Oblique.tex OpampMan.tex Opto.tex ParSeries.tex PconnMan.tex \
-  Potentiometers.tex RelayMan.tex relaycoilMan.tex ResistorsMan.tex \
+  Potentiometers.tex QTrans.tex \
+  RelayMan.tex relaycoilMan.tex ResistorsMan.tex \
   Series.tex ShiftRMan.tex Sinus.tex SLDsMan.tex SourcesMan.tex \
-  SwitchesMan.tex \
+  SRffMan.tex SwitchesMan.tex \
   Taps.tex TgateMan.tex Thermal.tex Tline.tex \
   VariableMan.tex WindingsMan.tex Workflow.tex XformMan.tex \
   arrowex.tex \

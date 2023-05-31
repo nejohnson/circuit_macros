@@ -153,7 +153,7 @@ divert(0)dnl
   dot
   dot(at R1.start-(2*del,0))
   xtal(down_ 2*lg_pinsep)
-  rlabel(16,,MHz); dot
+  rlabel(,16,MHz); dot
  XT2: dot(at last line.start-(2*del,0)); { "XT2" at last [].n above }
 
  Br1: jumper(left_ from U3.Pin33.end to (XT2,U3.Pin33))

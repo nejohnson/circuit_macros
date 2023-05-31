@@ -278,6 +278,7 @@ clobber:	clean
 	rm -f *.ps
 	-@for dir in mf mpost pdflatex xfig psfrag svg dev test; \
       do (if test -d $$dir ; then cd $$dir; make clobber; fi) ; done
+	rm -f ../doc/Circuit_macros.pdf ../Circuit_macros.pdf
 	rm -f *.warn
 	rm -f examples.pdf
 	rm -rf index.html html basenames *.png* dist zips htmlfiles svgfiles
@@ -295,7 +296,7 @@ clean:
 	rm -f core boxdims.tar.gz pics
 	rm -f *.dvi *.aux *.log *.toc *.blg *.eps *.tif *.epsi eps *-mfpic* *.svg
 	rm -f fig*.tex $(TEXPICS) *.roff *.int *.pic gpic.m4 test.tex xxx* *.fig
-	rm -f rose.pdf
+	rm -f rose.pdf keyboard.pdf
 	rm -f *.dim *.bak rotate.ps tst.ps *.bbl *-pics.ps
 	rm -f *.tfm *[0-9]pk *.png *.svg *.1 *.gif
 	rm -f F_* Version.tex *stackdump *.ico ./.[A-Za-z]*
