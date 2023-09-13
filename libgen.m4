@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 10.3, copyright (c) 2023 J. D. Aplevich under     *
+* Circuit_macros Version 10.4, copyright (c) 2023 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -199,7 +199,7 @@ define(`latexcommand',
    `$2')')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 10.3: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 10.4: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -334,7 +334,7 @@ define(`quadrant_',`(int(pmod(`$1',360)/90)+1)')
 define(`drawdir_',`define(`m4sectang',`ifelse(`$2',,90,(`$2'))')dnl
   (int(pmod(`$1'+m4sectang/2,360)/m4sectang)*m4sectang)')
 
-                               `arcr( position, radius,
+                               `arcr( centre, radius,
                                       start radians, end radians,
                                       modifiers, ht)
                                 Unique ccw arc. If arg 5 contains -> or <-
@@ -362,7 +362,7 @@ define(`arcr',`define(`M4arcrC',`M4Pos(ifelse(`$1',,Here,`$1'))')dnl
   arc patsubst(patsubst(`$5',->,),<-,) \
     from M4aStart to M4aEnd rad m4arad with .c at M4aCtr ')
 
-                               `arcd( position, radius,
+                               `arcd( centre, radius,
                                       start degrees, end degrees,
                                       attributes, ht)
                                 Like arcr but with angles in degrees:
@@ -518,8 +518,6 @@ define(`dashline',`rpoint_(`$1')define(`m4opts',`$2')
     ifelse(`$5',G,,
      `if m4ti < dashline_n then {')move to rvec_(m4gap,0)ifelse(`$5',G,,})
     } ')
-
-                               `round(at location,line thickness,attributes)
                                 filled circle for rounded corners'
 define(`round',`{ circle thick ifelse(`$2',,`linethick/2',(`$2')/2) \
   diameter ifelse(`$2',,`linethick',`($2)')/2 pt__ \
@@ -1443,32 +1441,73 @@ m4postprocessor,svg,
                                             D[iamond]
                                             C[rowfoot]
                                             P[lain]
+                                            R[ight]
+                                            L[eft]
                                        wdth=expr (default arrowwid)
                                        lgth=expr (default arrowht)
                                        shaft= attributes (dashed etc)
-                                       head= attributes (shaded etc)'
-define(`sarrow',`arrow invis `$1' ; M4_E: Here
-  pushkeys_(`$2',type:O:N;head::N;shaft::N;wdth:arrowwid;lgth:arrowht)
-  line from last arrow.start to last arrow.end chop 0 chop m4lgth m4shaft
-  M4_X: Here; M4_P: Vperp(M4_E,M4_X,m4wdth/2)
+                                       head= attributes (shaded etc)
+                                       name=Name (default Sarrow_)'
+define(`sarrow',
+ `pushkeys_(`$2',
+   type:O:N;head::N;shaft:m4head:N;wdth:arrowwid;lgth:arrowht;name:Sarrow_:N)dnl
+  arrow `$1' m4head invis
+  m4_dx = last arrow.end.x-last arrow.start.x
+  m4_dy = last arrow.end.y-last arrow.start.y
+  m4_t = last arrow.thick bp__
+m4name: [
+  ifelse(ifelse(m4type,L,L,m4type,R,R),,,`poppushdef(`m4wdth',(m4wdth*2))')
+  Point: Here; Shaft: Point-(m4_dx,m4_dy)
+  C: (Shaft-Point)/distance(Shaft,Point)
+  X: m4affine(m4lgth,0,Point,C)
+  if m4wdth == 0.0 then { po = 0.0 } \
+  else { po = min((m4_t/m4wdth)*sqrt((m4lgth)^2+(m4wdth)^2/4),m4lgth) }
+  P: m4affine(po,0,Point,C)
+  h = m4lgth-m4_t/2;
+  x = h - po;
+  if m4lgth == 0.0 then { v = 0.0 } else { v = ((m4wdth/2)/m4lgth)*x }
+  R: m4affine(h, v,Point,C);
+  L: m4affine(h,-v,Point,C);
+  if x == 0.0 then { t = 1 } else { t = m4lgth/x }
+  if m4lgth==0 then { y = 0 } else { y = m4lgth-po+m4_t*m4wdth/m4lgth/4 }
+  Ly: (P*(x-y)+L*y)/x
+  Ry: (P*(x-y)+R*y)/x
   ifinstr(m4type,O,
-   `line from M4_E to M4_X+(M4_P.x,M4_P.y) then to M4_X-(M4_P.x,M4_P.y) \
-      then to M4_E ifelse(m4head,,fill_(1),m4head)',
+   `line from Shaft to (L+R)/2 m4shaft
+    line to L then to P then to R then to Here m4head',
   m4type,D,
-   `line from M4_X      to (0.5 between M4_E and M4_X)+(M4_P.x,M4_P.y) \
-      then to M4_E then to (0.5 between M4_E and M4_X)-(M4_P.x,M4_P.y) \
-      then to M4_X ifelse(m4head,,fill_(1),m4head)',
+   `poppushdef(`m4lgth',(m4lgth+m4_t))dnl
+    s = sqrt(m4lgth^2+m4wdth^2)/2
+    if m4wdth==0 then { pd = 0 } else { pd = m4_t*s/m4wdth }
+    PD: m4affine(pd,0,Point,C)
+    line from Shaft to X m4shaft
+    if m4lgth==0 then { pb = 0 } else { pb = m4_t*s/m4lgth }
+    PL: m4affine(m4lgth/2, m4wdth/2-pb,Point,C)
+    PR: m4affine(m4lgth/2,-m4wdth/2+pb,Point,C)
+    line to PL then to PD then to PR then to X \
+      ifelse(m4head,,fill_(1),m4head)',
   m4type,P,
-   `line to M4_E m4head
-    line from M4_X+(M4_P.x,M4_P.y) to M4_E then to M4_X-(M4_P.x,M4_P.y) m4head',
+   `line from Shaft to P m4shaft
+    line from Ly to P then to Ry m4head',
   m4type,C,
-   `line to M4_E m4head
-    ifdpic(`spline 0.4 from M4_E+M4_P to M4_X+M4_P then to M4_X-M4_P \
-        then to M4_E-M4_P',
-     `spline from M4_E+(M4_P.x,M4_P.y) to M4_X+(M4_P.x,M4_P.y) \
-       then to M4_X-(M4_P.x,M4_P.y) then to M4_E-(M4_P.x,M4_P.y)') m4head')
-  popdef(`m4type',`m4head',`m4shaft',`m4wdth',`m4lgth')dnl
-  move to M4_E')
+   `line from Shaft to Point m4head
+    Q: (-C.y,C.x)*((m4wdth-m4_t)/2)
+    Y: m4affine(m4lgth-m4_t/2,0,Point,C)
+    ifdpic(`spline 0.4 from Point+Q to Y+Q then to Y-Q then to Point-Q',
+     `spline from Point+(Q.x,Q.y) to Y+(Q.x,Q.y) \
+       then to Y-(Q.x,Q.y) then to Point-(Q.x,Q.y)') m4head',
+  m4type,R,
+   `line from Shaft to P m4shaft
+    circle diam m4_t/2 at Here m4shaft thick last line.thick/2
+    line from 1bp__/distance(Ly,P) between P and Ly to P then to Ry m4shaft',
+  m4type,L,
+   `line from Shaft to P m4shaft
+    circle diam m4_t/2 at Here m4shaft thick last line.thick/2
+    line from 1bp__/distance(Ry,P) between P and Ry to P then to Ly m4shaft')
+  popdef(`m4type',`m4head',`m4shaft',`m4wdth',`m4lgth',`m4name')dnl
+  ] with .Point at Here')
+define(`m4affine',
+ ``$3' + (`$4'.x*(`$1')-`$4'.y*(`$2'),`$4'.y*(`$1')+`$4'.x*(`$2'))')
 
                                 `open_arrow(linespec, ht, wid, head attribs)
                                  arrow with outlined head, like sarrow(,type=O)'
@@ -1828,7 +1867,7 @@ define(`graystring',`rgbstring(`$1',`$1',`$1')')
                                  `outlined string' or `shaded string'
                                  (mpost,PSTricks,pdf,tikz-pgf,postscript,svg
                                   only)
-                                 The 1: after rgb is a divisor for the values
+                                 The "1:" after rgb is a divisor for the values
                                  (xcolor manual p 16)'
 ifelse(
 m4postprocessor,pstricks,`define(`rgbstring',`ifelse(`$2',,`"$1"',

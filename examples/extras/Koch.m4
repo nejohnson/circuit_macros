@@ -25,8 +25,9 @@ gen_init
   line from X to X
   for i=1 to nsides do {
    a += rot[i]
-   X: X+(Rect_(leng,a))
-   continue to X
+#  X: X+(Rect_(leng,a))
+#  continue to X
+   continue by (Rect_(leng,a))
    }
 
 .PE

@@ -43,9 +43,9 @@ define(`textwidth',5.5)
  define vec4  { $4[1] = $1; $4[2] = $2; $4[3] = $3; $4[4] = 1 }
 #        copy4( vector, vector )
  define copy4 { $2[1] = $1[1]; $2[2] = $1[2]; $2[3] = $1[3]; $2[4] = $1[4] }
-#        pr4( vector, label )
+#        pr4( vector, label ) # projected vector (see pr below)
  define pr4 { if $1[4]==0 then { print "Divide by zero" } \
-               else { $2: pr($1[1]/$1[4],$1[2]/$1[4],$1[3]/$1[4]) }}
+              else { $2: pr($1[1]/$1[4],$1[2]/$1[4],$1[3]/$1[4]) }}
 
  define print4 { print sprintf("%g,%g,%g,%g",$1[1],$1[2],$1[3],$1[4]) }
 '

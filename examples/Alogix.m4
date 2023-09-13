@@ -9,7 +9,7 @@ A: Autologix(
     move left 10bp__ from A.InCk
     "\sl Out1" at A.Out1 ljust
     "\sl Out2" at A.Out2 ljust
-    Loopover_(`v_', `"$v_$" at A.In`'v_ above ', A,B,C,Ck)
+    foreach_(`v_', `"$v_$" at A.In`'v_ above ', A,B,C,Ck)
  `"\shortstack[l]{
   \tt Autologix( \\ \tt \quad
      Nand(And(Or(A,C),Or(B,\~{}C),Or(\~{}A,B,C)),Ck);\\ \tt \quad
@@ -67,7 +67,7 @@ undefine(`extras')
 ifdef(`extras',`
   Q1: Autologix(Nor(Nor(A,And(B,C)),Nand(Not(B),D))) \
     with .nw at A.sw+(0,-61bp__)
-  Loopover_(`x',`"\sf x" at last [].In`'x above',A,B,C,D)
+  foreach_(`x',`"\sf x" at last [].In`'x above',A,B,C,D)
 
   `"\shortstack[l]{%
     \tt Q1: Autologix(Nor(Nor(A,And(B,C)),Nand(Not(B),D)),<options>)\\
@@ -76,37 +76,37 @@ ifdef(`extras',`
 
   Q2: Autologix(Nor(Nor(A,And(B,~C)),Nand(Not(B),D)),V) \
    with .nw at last "".sw+(0,-14bp__)
-  Loopover_(`x',`"\sf x" at last [].In`'x above',A,B,C,D)
+  foreach_(`x',`"\sf x" at last [].In`'x above',A,B,C,D)
   "\sf V" at last [].se above rjust
 
   Q3: Autologix(Nor(Nor(A,And(B,C)),Nand(Not(B),D)),R) \
    with .nw at last [].sw+(0,-0.2)
-  Loopover_(`x',`"\sf x" at last [].In`'x above',A,B,C,D)
+  foreach_(`x',`"\sf x" at last [].In`'x above',A,B,C,D)
   "\sf R" at last [].se above rjust
 
   Q4: Autologix(Nor(Nor(A,And(B,C)),Nand(Not(B),D)),RV) \
    with .nw at last [].sw+(0,-0.2)
-  Loopover_(`x',`"\sf x" at last [].In`'x above',A,B,C,D)
+  foreach_(`x',`"\sf x" at last [].In`'x above',A,B,C,D)
   "\sf RV" at last [].se above rjust
 
   Autologix(Nor(Nor(A,And(B,C)),Nand(Not(B),D)),LRV) \
    with .Out at Q4.Out+(3.5,0)
-  Loopover_(`x',`"\sf x" at last [].In`'x rjust',A,B,C,D)
+  foreach_(`x',`"\sf x" at last [].In`'x rjust',A,B,C,D)
   "\sf LRV" at last [].se above rjust
 
   Autologix(Nor(Nor(A,And(B,C)),Nand(Not(B),D)),LR;offset=-L_unit*1.5) \
    with .Out at Q3.Out+(3.5,0)
-  Loopover_(`x',`"\sf x" at last [].In`'x rjust',A,B,C,D)
+  foreach_(`x',`"\sf x" at last [].In`'x rjust',A,B,C,D)
   "\sf LR" at last [].se above rjust
 
   Autologix(Nor(Nor(A,And(B,~C)),Nand(Not(B),D)),LV;offset=L_unit*2) \
    with .Out at Q2.Out+(3.5,0)
-  Loopover_(`x',`"\sf x" at last [].In`'x rjust',A,B,C,D)
+  foreach_(`x',`"\sf x" at last [].In`'x rjust',A,B,C,D)
   "\sf LV" at last [].se above rjust
 
   Autologix(Nor(Nor(A,And(B,C)),Nand(Not(B),D)),L) \
    with .Out at Q1.Out+(3.5,0)
-  Loopover_(`x',`"\sf x" at last [].In`'x rjust',A,B,C,D)
+  foreach_(`x',`"\sf x" at last [].In`'x rjust',A,B,C,D)
   "\sf L" at last [].se above rjust
 ')
 

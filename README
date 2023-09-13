@@ -1,5 +1,5 @@
 
-* Circuit_macros Version 10.3, copyright (c) 2023 J. D. Aplevich under     *
+* Circuit_macros Version 10.4, copyright (c) 2023 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -277,10 +277,6 @@ VARIATIONS
   as a preprocessor for the *roff family of Unix wordprocessors.
   Some additional libraries such as chem (for chemical structures)
   and dformat (for data structures) are still viable.
-
-  Pic macros for drawing graphs are described at
-  http://www.math.uiuc.edu/~west/gpic.html
-  After minor adaptation to dpic syntax, many of them can be simplified.
 
   A collection of traditional pic resources and related material is
   available at http://www.kohala.com/start/troff/troff.html In particular,

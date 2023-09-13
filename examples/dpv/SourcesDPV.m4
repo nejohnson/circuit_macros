@@ -9,6 +9,7 @@ define(`NL',`; move down $1; right_')
    {source     ; move ; "`source'" ljust} NL
    {source(,I) ; move ; "`source(,I)'" ljust} NL
    {source(,i) ; move ; "`source(,i)'" ljust} NL
+   {source(,i) ; move ; "`source(,ii)'" ljust} NL
    {source(,V) ; move ; "`source(,V)'" ljust} NL
    {source(,v) ; move ; "`source(,v)'" ljust} NL
    {source(,AC); move ; "`source(,AC)'" ljust} NL
@@ -41,8 +42,9 @@ define(`NL',`; move down $1; right_')
    {consource(,i) ; move ;  "`consource(,i)'" ljust} NL(0.32)
    {consource(,V) ; move ;  "`consource(,V)'" ljust} NL(0.32)
    {consource(,v) ; move ;  "`consource(,v)'" ljust} NL(0.3)
-   {battery       ; move ;  "`battery'" ljust}       NL
-   {battery(,3,R) ; move ;  "`battery(,3,R)'" ljust}
+   {battery       ; move ;  "`battery'" ljust}       NL(0.3)
+   {battery(,3,R) ; move ;  "`battery(,3,R)'" ljust} NL(0.35)
+   {ttmotor(,G)   ; move ;  "`ttmotor(,G)'" ljust}
 
  command "</g>" # end font
 .PE

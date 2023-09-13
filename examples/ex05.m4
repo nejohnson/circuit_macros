@@ -5,6 +5,7 @@ ifelse(ifpstricks(T)`'ifpgf(T)`'ifsvg(T)`'ifmpost(T),T,`
 
 Kalman: [
   fillval = 0.8              # environmental variable
+  linethick = 1              # slightly thicker for better screen pdf
 
   dx = boxht/5               # diagram parameters wrt scaled env variables
   circlerad = boxht*3/8
@@ -96,8 +97,10 @@ Coxeter: [
 
   define(`customarc',
    `pushdef(`dfillcolor',`0.7,0.7,0.7') linethick_(0.4); dnl
-    Darc(`$1',linewid, (`$2')*dtor_, (`$3')*dtor_,
-      thick=linewid/6; wid=linewid*0.3; ht=linewid/6; ends=<->)dnl
+#   Darc(`$1',linewid, (`$2')*dtor_, (`$3')*dtor_,
+#     thick=linewid/6; wid=linewid*0.3; ht=linewid/6; ends=<->)dnl
+    Darc(,centre=`$1';rad=linewid;startdeg= (`$2');enddeg=(`$3');
+      thick=linewid/6; wid=linewid*0.3; ht=linewid/6; ends=<->)
     linethick_(customlinethick); popdef(`dfillcolor')')
 
   customarc((linewid,-linewid/3), 25,155)

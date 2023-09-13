@@ -1,5 +1,6 @@
 CHANGES
 
+Version 10.4: New options for source, sarrow, darrow routines.
 Version 10.3: Tweaked sfg_init and NeedDpicTools functionality;
   macro lin_ang, langle, ACsymbol, DCsymbol, Ysymbol, Deltasymbol,
   Autologix.  New macro polygon.

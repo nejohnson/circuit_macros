@@ -165,7 +165,7 @@ $(DOC).pdf:
      file=`basename $$fl .m4` ; \
      echo $$file.m4 ; \
      $(M4) pgf.m4 extras.dim $$file.m4 | $(PIC) -g > $$file.tex ; \
-      printf "\n\n|parbox{|textwidth}{\n" | $(BS) >> extras.tex ; \
+      printf "\n\n|noindent|parbox{|textwidth}{\n" | $(BS) >> extras.tex ; \
       printf "|input{$$file.tex}\n" | $(BS) >> extras.tex ; \
       printf "\n $$file.m4\n}\n|vspace{|baselineskip}" \
        | sed -e 's/_/|_/g' | $(BS) >> extras.tex ; \
@@ -208,4 +208,4 @@ tst1:
 	dvips $(DVIPSOPTS) tst -o tst.ps
 
 clean:
-	rm -f *.ps *.pdf *.tex *.dim *.pic *.log *.dms *.aux
+	rm -f *.ps *.pdf *.tex *.dim *.pic *.log *.dms *.aux *.svg
