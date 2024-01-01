@@ -18,12 +18,13 @@ A: Autologix(
 
 #                             Draw a tree of gates only.  The ~ has been
 #                             replaced by NOT gates.
-B: Autologix(Or(And(B,Not(C)),And(Not(A),B,C)),N) \
+definergbcolor(lightblue,0.72,0.72,0.9)
+B: Autologix(Or(And(B,Not(C)),And(Not(A),B,C)),N,shaded "lightblue") \
   with .sw at A.e+(1.3,-0.5)
   "{\sl Out}" at B.Out above ljust
   `"\shortstack[l]{\tt B: Autologix( \\ \tt \
-     Or(And(B,Not(C)),And(Not(A),B,C)),N)}"' \
-    wid 242pt__ ht 20pt__ at B.s+(0,-0.2)
+     Or(And(B,Not(C)),And(Not(A),B,C)),N,\\ \tt \
+     shaded \"lightblue\")}"' wid 242pt__ ht 20pt__ at B.s+(0,-0.3)
   for_(1,4,1,`"{\sf\small\sl B.In`'m4x}" at B.In`'m4x rjust')
   "{\sf\small\sl B.In5}" at B.In5+(0,-1.5bp__) rjust
 

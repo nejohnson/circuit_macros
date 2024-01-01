@@ -114,6 +114,11 @@ Coxeter: [
   customarc(Orig,-110,-10);                 "$c$" at (Rect_(linewid,-60))
 
   ] with .sw at Kalman.se+(15bp__,0)
+[
+  linethick = 5
+  Darrow(right_ Coxeter.wid,
+    thick=0.3;wid=0.55;ht=0.55;ends=<->; innershade=(0,1,1);outline=(0,0,1))
+  ] with .sw at Coxeter.nw+(0,0.3)
 
 ',` "This diagram requires LaTex" ')
 .PE

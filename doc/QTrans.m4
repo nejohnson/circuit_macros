@@ -10,7 +10,7 @@ elen = 0.75
        rlabel(+,V,-); llabel(,{1\over{j\omega C}},)
        dot }
     arrowline(right_ elen*2/3); llabel(,I)
-  T1: transformer(down_ Vs.len,,6,,4) with .P1 at Here
+  T1: transformer(down_ Vs.len,,6,,4) with .P1 at Here # Place P1
     "$T1$" at last [].n above
     line from T1.P2 to Origin
     line from T1.S1 up_ to (T1.S1,Vs.end) then right_ elen*2/3

@@ -13,7 +13,9 @@ movewid = 0.25
   move
   fuse(,C) ; {"`fuse(,C)'" at last line.c+(0,-0.2)}
   move
-  fuse(,S) ; {"`fuse(,S)'" at last line.c+(0,-0.2)}
+  fuse(,S,,,fill_(0.9))
+  {"`fuse(,S,,,'" ljust at last [].sw+(-2bp__,-0.17) \
+      "`fill_(0.9))'" ljust}
   move
   fuse(,SB) ; {"`fuse(,SB)'" at last line.c+(0,-0.2)}
   }

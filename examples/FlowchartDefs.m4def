@@ -1,7 +1,9 @@
 divert(-1)
-  Google flowchart display symbol
-  FlowchartDefs.m4
-                                `Some experimental flow-chart macros.  
+  FlowchartDefs.m4def
+  Google: flowchart display symbols
+                               `Some flow-chart macros with minimal
+                                decoration.  
+
                                 In the following, every block (subchart) is
                                 in [] brackets, with .N, .S, .E and .W
                                 internally defined.  Follow this convention
@@ -12,18 +14,14 @@ divert(-1)
                                 the size, and the third can be used
                                 to add color, dashed lines, labels,
                                 or other embellishements.  Default is
-                                grey fill if arg3 is blank.
-
-                                These macros have been renamed from earlier
-                                versions because of slight differences of
-                                arguments.'
+                                grey fill if arg3 is blank.'
 
 define(`FlowchartDefs_')
 
                                `Default sizes:'
-define(`fboxwid',linewid*2)
-define(`fboxht',linewid*0.75)
-define(`farrowht',linewid*0.5)
+define(`flowboxwid',linewid*2)
+define(`flowboxht',linewid*0.75)
+define(`flowarrowht',linewid*0.5)
 
                                `Fbox( "text", wid expr ht expr, attributes )
                                 The basic task box: arg1 may be 1 or more
@@ -33,13 +31,13 @@ define(`farrowht',linewid*0.5)
                                 the \boxdims macro in the manual. Example:
                                 Fbox("$x < 1$",,
                                      shaded rgbstring(0.46,0.53,0.63))'
-define(`Fbox',`[ boxwid = fboxwid; boxht = fboxht
+define(`Fbox',`[ boxwid = flowboxwid; boxht = flowboxht
  Box: box `$2' ifelse(`$3',,`fill_(fillval)',`$3') `$1'
   N: Box.n; S:Box.s; E:Box.e; W: Box.w
  `$4']')
 
                                `Fdelay("text",wid expr ht expr,attributes)'
-define(`Fdelay',`[ boxwid = fboxwid; boxht = fboxht
+define(`Fdelay',`[ boxwid = flowboxwid; boxht = flowboxht
   Box: box invis `$2'
   N: Box.n; S: Box.s; E: Box.e; W: Box.w
   arc from Box.se-(Box.ht/2,0) to Box.ne-(Box.ht/2,0) \
@@ -49,7 +47,7 @@ define(`Fdelay',`[ boxwid = fboxwid; boxht = fboxht
  `$4']')
 
                                `Fdisplay("text",wid expr ht expr,attributes)'
-define(`Fdisplay',`[ boxwid = fboxwid; boxht = fboxht
+define(`Fdisplay',`[ boxwid = flowboxwid; boxht = flowboxht
   Box: box invis `$2'
   N: Box.n; S: Box.s; E: Box.e; W: Box.w
   NE: Box.ne-(Box.ht/4,0); SE: (NE,Box.s)
@@ -66,7 +64,7 @@ define(`Fdisplay',`[ boxwid = fboxwid; boxht = fboxht
  `$4']')
 
                                `Fstored("text",wid expr ht expr,attributes)'
-define(`Fstored',`[ boxwid = fboxwid; boxht = fboxht
+define(`Fstored',`[ boxwid = flowboxwid; boxht = flowboxht
   Box: box invis `$2'
   r = Box.ht*7/8; d = r - sqrt(r^2-(Box.ht/2)^2)
   N: Box.n; S: Box.s; E: Box.e-(d,0); W: Box.w
@@ -82,7 +80,7 @@ define(`Fstored',`[ boxwid = fboxwid; boxht = fboxht
 
                                `Fconnect("text",
                                   wid expr ht expr[:U|D|L|R|angle], attributes)'
-define(`Fconnect',`[ boxht = fboxht; boxwid = boxht
+define(`Fconnect',`[ boxht = flowboxht; boxwid = boxht
   define(`m4wh',`m4Leftstr(`$2')')dnl
   define(`m4wid',`patsubst(patsubst(m4wh, ht .*),^wid ,)')dnl
   ifelse(m4wid,,`define(`m4wid',boxwid)')dnl
@@ -101,9 +99,9 @@ define(`Fconnect',`[ boxht = fboxht; boxwid = boxht
 
                                `Fdata("text",wid expr ht expr,
                                   xslant,attributes)'
-define(`Fdata',`[ boxwid = fboxwid; boxht = fboxht
+define(`Fdata',`[ boxwid = flowboxwid; boxht = flowboxht
   Box: box invis `$2'
-  xs = ifelse(`$3',,fboxht/6,`($3)/2')
+  xs = ifelse(`$3',,flowboxht/6,`($3)/2')
   NE: Box.ne+(xs,0); SE: Box.se-(xs,0)
   NW: Box.nw+(xs,0); SW: Box.sw-(xs,0)
   N: Box.n; E: Box.e; S: Box.s; W: Box.w
@@ -113,17 +111,17 @@ define(`Fdata',`[ boxwid = fboxwid; boxht = fboxht
   `$5']')
 
                                `Fprep("text",wid expr ht expr,attributes)'
-define(`Fprep',`[ boxwid = fboxwid; boxht = fboxht
+define(`Fprep',`[ boxwid = flowboxwid; boxht = flowboxht
   Box: box invis `$2'
-  NE: Box.ne-(fboxht/4,0); E: Box.e; SE: (NE,Box.s); N: Box.n
-  NW: Box.nw+(fboxht/4,0); W: Box.w; SW: (NW,Box.s); S: Box.s
+  NE: Box.ne-(flowboxht/4,0); E: Box.e; SE: (NE,Box.s); N: Box.n
+  NW: Box.nw+(flowboxht/4,0); W: Box.w; SW: (NW,Box.s); S: Box.s
   line from N to NE to E to SE to SW to W to NW to N \
     ifelse(`$3',,`fill_(fillval)',`$3')
   ifelse(`$1',,,`$1' at Box)
   `$4']')
 
                                `Fkeyboard("text",wid expr ht expr,attributes)'
-define(`Fkeyboard',`[ boxwid = fboxwid; boxht = fboxht
+define(`Fkeyboard',`[ boxwid = flowboxwid; boxht = flowboxht
   Box: box invis `$2'
   NW: Box.nw-(0,min(Box.ht/4,Box.wid/16)); W: Box.w; SW: Box.sw; S: Box.s
   NE: Box.ne+(0,min(Box.ht/4,Box.wid/16)); E: Box.e; SE: Box.se; N: 0.5 between NW and NE
@@ -132,7 +130,7 @@ define(`Fkeyboard',`[ boxwid = fboxwid; boxht = fboxht
   `$4']')
 
                                `Fdocument("text",wid expr ht expr,attributes)'
-define(`Fdocument',`[ boxwid = fboxwid; boxht = fboxht
+define(`Fdocument',`[ boxwid = flowboxwid; boxht = flowboxht
   Box: box invis `$2'; Q: move from Box.sw to Box.se
   NE: Box.ne; E: Box.e; SE: Box.se-(0,Box.ht/4); N: Box.n
   NW: Box.nw; W: Box.w; SW: Box.sw-(0,Box.ht/4); S: Box.s-(0,Box.ht/4)
@@ -144,7 +142,7 @@ define(`Fdocument',`[ boxwid = fboxwid; boxht = fboxht
   `$4']')
 
                                `Fkeying("text",wid expr ht expr,attributes)'
-define(`Fkeying',`[ boxwid = fboxwid; boxht = fboxht
+define(`Fkeying',`[ boxwid = flowboxwid; boxht = flowboxht
   Box: box `$2' invis
   hsq = (Box.wid/2)^2-(Box.ht/2)^2
   if hsq > 0 then { d = Box.wid/2-sqrt(hsq) } else { d = 0 }
@@ -161,7 +159,7 @@ define(`Fkeying',`[ boxwid = fboxwid; boxht = fboxht
 
                                `If-then
                                 Ftest( "text", wid expr ht expr, attributes )'
-define(`Ftest',`[boxwid = fboxwid*0.8; boxht = fboxht*1.4
+define(`Ftest',`[boxwid = flowboxwid*0.8; boxht = flowboxht*1.4
  Box: box `$2' invis
  N: Box.n; S: Box.s; E: Box.e; W: Box.w 
  line from 0.5 between last box.n and last box.e to last box.e to last box.s \
@@ -191,7 +189,7 @@ define(`Fcase',`[ down; S: Here; sx = S.x
   define(`Fcaseloop_',`ifelse(`$3',,,
    `Test`$1': Ftest(patsubst(`$3',":.*,"),`$2',
       ifinstr(`$3',":,`patsubst(`$3',.*":,)')) with .N at S
-    Task`$1': `$4' with .nw at Test`$1'.E+(linewid/2,min(Test`$1'.ht,fboxht)/2)
+    Task`$1': `$4' with .nw at Test`$1'.E+(linewid/2,min(Test`$1'.ht,flowboxht)/2)
       arrow right linewid/4 from Test`$1'.E \
         then down Test`$1'.E.y-Task`$1'.W.y then to Task`$1'.W
     S: (Test`$1'.S.x,min(Test`$1'.S.y,Task`$1'.S.y)-linewid/3)

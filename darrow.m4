@@ -1,7 +1,7 @@
 divert(-1)
   darrow.m4                     Macros for double lines and arrows
 
-* Circuit_macros Version 10.4, copyright (c) 2023 J. D. Aplevich under     *
+* Circuit_macros Version 10.5, copyright (c) 2024 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -86,7 +86,7 @@ define(`dleft',`deleminit_(,ifelse(`$2',,dlthick,`$2'),`$2')
   { line thick m4dlthk/(1bp__) to rvec_(m4dlthk,0) }
   ifelse(rgbstring(dfillcolor),"",,
    `{line thick m4dlthk/(1bp__)-2*linethick \
-      m4osh(m4innershade,outlined,`dfillcolor') \
+      m4fixcolor(outlined,m4innershade,`dfillcolor') \
       to rvec_(m4dlthk/2,0) then to rvec_(m4dlthk/2,m4dlthk/2+dfillext)}
     move to rvec_(m4dlthk/2,0) then to rvec_(m4dlthk/2,m4dlthk/2) ')
   ifgpic(`{line from rvec_(0,m4dlthk/2-lthick/2) to rvec_(0,m4dlthk/2-lthick/2)}
@@ -107,7 +107,7 @@ define(`dright',`deleminit_(,ifelse(`$2',,dlthick,`$2'),`$2')
   { line thick m4dlthk/(1bp__) to rvec_(m4dlthk,0) }
   ifelse(rgbstring(dfillcolor),"",,
    `{line thick m4dlthk/(1bp__)-2*linethick \
-      m4osh(m4innershade,outlined,`dfillcolor') \
+      m4fixcolor(outlined,m4innershade,`dfillcolor') \
       to rvec_(m4dlthk/2,0) then to rvec_(m4dlthk/2,-m4dlthk/2-dfillext)}
     move to rvec_(m4dlthk/2,0) then to rvec_(m4dlthk/2,-m4dlthk/2) ')
   ifgpic(`{line from rvec_(0,-m4dlthk/2+lthick/2) \
@@ -118,10 +118,11 @@ define(`dright',`deleminit_(,ifelse(`$2',,dlthick,`$2'),`$2')
    move to rvec_(m4dlthk/2,-m4dlthk/2)') popdef(`m4innershade',`m4outline')
    rp_ang = rp_ang-pi__/2')
 
-
-  define(`m4osh',`ifelse(`$1',,`ifelse(`$3',,,``$2' rgbstring($3)')',
-    index(`$1',`"'),0,``$2' `$1'' ,
-    ``$2' rgbstring(m4ctrunc(`$1'))')')dnl
+                   `m4fixcolor(outlined|shaded,"colorname"|(r,g,b),colormacro)
+                      define(`colormacro',`r,g,b')'
+  define(`m4fixcolor',`ifelse(`$2',,`ifelse(`$3',,,``$1' rgbstring($3)')',
+    index(`$2',`"'),0,``$1' `$2'' ,
+    ``$1' rgbstring(m4ctrunc(`$2'))')')
 
                                `dturn(arg,dlthick,attribs) 
                                 Turn arg relative degrees ccw
@@ -144,14 +145,14 @@ define(`dturn',`deleminit_(,ifelse(`$2',,dlthick,`$2'),`$2')
   F: S+vec_(0,-sgn*r)
   X: 0.5 between B and E
   ifelse(rgbstring(dfillcolor),`""',,`line thick 0 \
-    m4osh(m4innershade,outlined,`dfillcolor') \
-    m4osh(m4innershade,shaded,`dfillcolor') \
+    m4fixcolor(outlined,m4innershade,`dfillcolor') \
+    m4fixcolor(shaded,m4innershade,`dfillcolor') \
     from S to F then to D then to E then to H then to G then to J then to S')
   ifgpic(`m4tmpth = linethick; linethick=0
     shade(dfillgrey,`line from C to A then to B; line from E to D then to F')
     linethick = m4tmpth')
-  line thick lthick/(1bp__) m4osh(m4outline,outlined) from C to A then to B
-  line thick lthick/(1bp__) m4osh(m4outline,outlined) from E to D then to F
+  line thick lthick/(1bp__) m4fixcolor(outlined,m4outline) from C to A then to B
+  line thick lthick/(1bp__) m4fixcolor(outlined,m4outline) from E to D then to F
 # Loopover_(`Px',`"Px" at Px above;', A,B,C,D,E,F,S,X)
 # Loopover_(`Px',`"Px" at Px above;', G,H,J)
   `$4' popdef(`m4innershade',`m4outline')] with .S at Here
@@ -330,8 +331,8 @@ define(`Darc',
  `pushkeys_(ifelse(`$1',,`$2',`$5'),thick:dlthick;wid:dlthick*1.75;ht:dlthick;
     outline::N;innershade::N;ends::N;centre:Here:N;rad:darcrad;
     startdeg::;enddeg::;)dnl
-  pushdef(`m4ou',`m4osh(m4outline,outlined)')dnl
-  pushdef(`m4sh',`m4osh(m4innershade,outlined,`dfillcolor')')dnl
+  pushdef(`m4ou',`m4fixcolor(outlined,m4outline)')dnl
+  pushdef(`m4sh',`m4fixcolor(outlined,m4innershade,`dfillcolor')')dnl
   ifelse(`$1',,
    `darc(m4centre,m4rad,m4startdeg*dtor_,m4enddeg*dtor_,
       m4thick,m4wid,m4ht,m4ends,m4ou,m4sh)',
@@ -388,8 +389,8 @@ define(`Darrow',
 define(`Dline',
  `pushkeys_(`$2',thick:dlthick;outline::N;innershade::N;ends::N;name::N;)dnl
   ifelse(m4name,,,m4name:) dline(`$1',ifinstr(`$2',S;,t),ifinstr(`$2',E;,t),
-    m4thick,m4ends,m4osh(m4outline,outlined),
-                   m4osh(m4innershade,outlined,`dfillcolor'))
+    m4thick,m4ends,m4fixcolor(outlined,m4outline),
+                   m4fixcolor(outlined,m4innershade,`dfillcolor'))
   popdef(`m4thick',`m4outline',`m4innershade',`m4ends',`m4name') ')
 
 define(`m4ctrunc',`substr(`$1',1,eval(len(`$1')-2))')

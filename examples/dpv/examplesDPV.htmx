@@ -338,7 +338,7 @@ cfig(AmpTableDPV,
   Macros m4tt`'amp`,' delay</g>`,' and m4tt`'integrator</g>)
 
 cfig(FusesDPV,
-  Macros m4tt`'fuse</g> and m4tt`'cbreaker</g>)
+  Macros m4tt`'fuse</g>`,' m4tt`'cbreaker</g>`,' and m4tt`'breaker</g>)
 
 cfig(ArrestersDPV,
   The m4tt`'arrester</g> macro)

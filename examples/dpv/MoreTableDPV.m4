@@ -7,7 +7,8 @@ Heater: [
   hm = 2.05
   right_
 {
-  {lamp ; move; "`lamp'" ljust}
+  {lamp(,,shaded "yellow") ; move; "" "`lamp(,,'" ljust \
+    "`shaded \"yellow\")'" ljust}
   move right_ 1.5
   {lamp(,T) ; move;"`lamp(,T)'" ljust}
   move right_ 1.25
@@ -17,7 +18,8 @@ Heater: [
   }
   move down 0.4; right_
 {
-  {heater; move;"`heater'" ljust}
+  {heater(,,,,shaded "orangered"); move; "" "`heater(,,,,'" ljust \
+    "`shaded \"orangered\")'" ljust}
   move right_ hm
   {heater(,,,,E); move;"`heater(,,,,E)'" ljust}
   move right_ hm+0.4
@@ -35,8 +37,8 @@ More: [
   vm = 0.28
   
   {  {memristor ; move;"`memristor '" ljust}
-     move right_ hm
-     {heater; move;"`heater '" ljust}
+#    move right_ hm
+#    {heater; move;"`heater '" ljust}
      move right_ hm
      {tline ; move;"`tline '" ljust}
   }

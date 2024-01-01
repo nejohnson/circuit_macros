@@ -5,8 +5,8 @@ sinclude(../FlowchartDefs.m4def)
 
 down_
   smallsep = boxht/3
-  testw = fboxwid*7/4
-  testh = fboxht*9/4
+  testw = flowboxwid*7/4
+  testh = flowboxht*9/4
   Start: Fbox("Start",,rad boxht/8 shaded "red!30")
     arrow down_ smallsep "False" ljust
   Input: Fdata(`"Input: $f(), a, b, \epsilon$"',wid boxwid*5/4,,

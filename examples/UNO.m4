@@ -80,7 +80,7 @@ define(`ATMEGA16U2',`[
    107;nul,
    2;XTAL2(PC0),
    108;nul, 109;nul)
-   lg_pin(Pin109+(0,lg_pinsep),RESET,Pin24,wN,24,pinlen)
+   lg_pin(Pin109+(0,lg_pinsep),ifpostscript(,\tiny\sf) RESET,Pin24,wN,24,pinlen)
   ]')
 define(`Aleftpin',`move to Chip.sw+(0,m4Lx*lg_pinsep)
  Pin`$1': ifelse(`$2',nul,Here,dnl
@@ -112,7 +112,7 @@ define(`ATMEGA328P',`[
    303;nul,
    10;XTAL2,
    304;nul, 305;nul)
-   lg_pin(Pin305+(0,lg_pinsep),RESET,Pin1,wN,1,pinlen)
+   lg_pin(Pin305+(0,lg_pinsep),ifpostscript(,\tiny\sf) RESET,Pin1,wN,1,pinlen)
   ]')
 
 define(`rswitch',`dswitch(`$1',,WBoDCP)
