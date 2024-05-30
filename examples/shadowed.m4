@@ -1,15 +1,12 @@
 .PS
-# shadowed.m4
+# Shadowed.m4
 gen_init
 NeedDpicTools
-divert(-1)
-
-divert(0)dnl
 
 Boxes: [
 movewid = movewid/2
 B1: shadowed(,,
-    rad=0bp__; shadowthick=lthick*4; shadowcolor="lightgray"; shadowangle=-60; \
+    shadowthick=lthick*4; shadowcolor="lightgray"; shadowangle=-60; \
     attrib=fill_(0.85) "box")
 
 move
@@ -55,6 +52,12 @@ move
 
 move
  ColoredV(ellipse,,outlined "magenta" shaded "yellow" "Goodbye")
+
+move
+ ColoredV(box,
+   ((0,0,0,0, 0.25,0,0,0, 0.251,1,1,1, 0.8,1,1,1, 0.801,1,0,0, 1,1,0,0)),
+   ht 3/4 wid 1 rad 3/32)
+  "\textcolor{white}{Heading}" at last [].n below
 ] with .nw at Boxes.sw #+(0,-moveht)
 
 .PE
