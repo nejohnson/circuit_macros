@@ -32,6 +32,8 @@
 
 \newcommand{\LR}[1]{\hyperref[#1]{{#1}}\hskip1em}
 \newcommand{\fra}[1]{\hbox{\sl frac#1}}%
+\renewcommand{\Re}{\mathop{\rm Re}\nolimits}
+\renewcommand{\Im}{\mathop{\rm Im}\nolimits}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -40,7 +42,7 @@
 \noindent
 \LR{A} \LR{B} \LR{C} \LR{D} \LR{E} \LR{F} \LR{G} \LR{H} \LR{I} \LR{J}
 \LR{K} \LR{L} \LR{M} \LR{N} \LR{O} \LR{P}
-\LR{R} \LR{S} \LR{T} \LR{U} \LR{V} \LR{W} \LR{X} \LR{Y}
+\LR{R} \LR{S} \LR{T} \LR{U} \LR{V} \LR{W} \LR{X} \LR{Y} \LR{Z}
 \\
 
 \Letter{A}%
@@ -666,10 +668,11 @@
 \macrodef{darrow\_init}{darrow_init}{}%
   {darrow}%
   {Initialize darrow drawing parameters (reads library file {\tt darrow.m4})}%
-\macrodef{dashline}{dashline}{(\linespec,{\sl thickness}|{\sl color}|<->,
+\macrodef{dashline}{dashline}{(\linespec,{\sl thickness}|{\sl color}|<->|->|<-,
                                   {\sl dash len, gap len},G)}%
   {gen}%
-  {dashed line with dash at end ({\tt G} ends with gap)}%
+  {Dashed line with dash at end ({\tt G} ends with gap). Dashes are
+   adjusted to fit with given gap length. Dpic only.}%
 \macrodef{dbelow}{dbelow}{(at {\sl location})}%
   {darrow}%
   {below (displaced dlinewid/2)}%
@@ -1410,11 +1413,14 @@ n|e|s|w,{\sl length})}%
 
 \Letter{J}%
 
-\macrodef{jack}{jack}{(U|D|L|R|{\sl degrees},{\sl chars})}%
+\macrodef{jack}{jack}{(U|D|L|R|{\sl degrees},{\sl chars} [;{\sl keys}])}%
   {cct}%
-  {arg1: drawing direction; string arg2: {\tt R}: right orientation,
+  {arg1: drawing direction, normally R or L;
+   character sequence arg2: {\tt R}: right orientation,
+   {\tt X} external make or break contact points,
    one or more {\tt L[M][B]} for L and auxiliary contacts with make or break
-   points; {\tt S[M][B]} for S and auxiliary contacts
+   points; {\tt S[M][B]} for S and auxiliary contacts;
+   {\tt C[M][B]} for a centre contact
    \seesect{Composite:}}%
 \macrodef{j\_fet}{j_fet}{(\linespec,L|R,P,E)}%
   {cct}%
@@ -1511,9 +1517,11 @@ n|e|s|w,{\sl length})}%
 \macrodef{lg\_plen}{lg_plen}{}%
   {log}%
   {logic pin length in in {\tt L\_unit}s}%
-\macrodef{LH\_symbol}{LH_symbol}{([U|D|L|R|{\sl degrees}][I])}%
+\macrodef{LH\_symbol}{LH_symbol}{([U|D|L|R|{\sl degrees}][I],{\sl keys})}%
   {log}%
-  {logic-gate hysteresis symbol; {\tt I:} inverted}%
+  {logic-gate hysteresis symbol; {\tt I:} inverted. The keys are:
+    {\tt lgth={\sl expr};}, 
+    {\tt wdth={\sl fraction};} i.e. body width ={\sl fraction $\times$ height}}%
 \macrodef{lin\_ang}{lin_ang}{({\sl line-reference}[,d])}%
   {gen}%
   {the angle of a line or move from {\tt .start} to {\tt .end} of a linear
@@ -1581,9 +1589,10 @@ n|e|s|w,{\sl length})}%
 \macrodef{lt\_}{lt_}{}%
   {gen}%
   {left with respect to current direction}%
-\macrodef{LT\_symbol}{LT_symbol}{(U|D|L|R|{\sl degrees})}%
+\macrodef{LT\_symbol}{LT_symbol}{(U|D|L|R|{\sl degrees},{\sl keys})}%
   {log}%
-  {logic-gate triangle symbol}%
+  {logic-gate triangle symbol. The keys are:
+    {\tt wdth={\sl expr};}}% 
 \macrodef{L\_unit}{L_unit}{}%
   {log}%
   {logic-element grid size}%
@@ -2190,13 +2199,20 @@ degrees, attributes})}%
   {gen}%
   {Single-segment, single-headed special arrows with {\sl keys}:\\
        {\tt type=}{\tt O[pen]} (default)
-          | {\tt D[iamond]} | {\tt C[rowfoot]} | {\tt P[lain]}
-          | {\tt R[ight]} | {\tt L[eft]} {\tt ;}\\
+          | {\tt D[iamond]}
+          | {\tt C[rowfoot]}
+          | {\tt DI} (disk)
+          | {\tt P[lain]}
+          | {\tt PP[lain]}
+          | {\tt R[ight]}
+          | {\tt L[eft]} {\tt ;}\\
        {\tt wdth=}{\sl expression}{\tt ;} (default {\tt arrowwid})\\
        {\tt lgth=}{\sl expression}{\tt ;} (default {\tt arrowht})\\
-       {\tt shaft=}{\sl shaft attributes} (e.g., {\tt dashed}){\tt ;}\\
-       {\tt head=}{\sl head attributes} (e.g., {\tt shaded}){\tt ;}\\
+       {\tt head=}{\sl head attributes}{\tt ;} (e.g., {\tt shaded})\\
+       {\tt shaft=}{\sl shaft attributes}{\tt ;} (default: head attributes)\\
+       {\tt hook=[L|R|LR]} (left, right, or double hook, default none)\\
        {\tt name=}{\sl Name}{\tt ;} (default {\sl Sarrow\_})
+  The {\tt PP} key creates a doubled plain arrowhead
   \seesect{Macroarguments:}}%
 \macrodef{savem4dir}{savem4dir}{([`{\sl stack name}'])}%
   {gen}%
@@ -3177,4 +3193,38 @@ brushht})}%
   {cct}%
   {Y symbol for power-system diagrams
    {\sl keys:} {\tt size={\sl expression}; type=G}}%
+
+\Letter{Z}%
+
+\macrodef{zabs}{zabs}{({\sl complex value})}%
+  {dpictools}%
+  {$\;\;$ Absolute value of complex value $\sqrt{(val.x^2+val.y^2}$}%
+\macrodef{zarg}{zarg}{({\sl complex value})}%
+  {dpictools}%
+  {$\;\;$ Angle of complex value $\hbox{atan2}(val.y, val.x)$}%
+\macrodef{Zcos}{Zcos}{({\sl complex value})}%
+  {dpictools}%
+  {$\;\;$ Complex cosine
+    $(\cos(val.x)*\cosh(val.y), -\sin(val.x)*\sinh(val.y))$}%
+\macrodef{Zdiff}{Zdiff}{({\sl complex value, complex value})}%
+  {dpictools}%
+  {$\;\;$ Complex subtraction $(val1.x-val2.x, val1.y-val2.y)$}%
+\macrodef{Zexp}{Zexp}{({\sl complex value})}%
+  {dpictools}%
+  {$\;\;$ Complex exponential $((\cos(val.y), \sin(val.y))*e^{val.x})$}%
+\macrodef{Zinv}{Zinv}{({\sl complex value})}%
+  {dpictools}%
+  {$\;\;$ Complex inverse $((val.x, -val.y)/\hbox{zabs}(val))$}%
+\macrodef{Zprod}{Zprod}{({\sl complex value, complex value})}%
+  {dpictools}%
+  {$\;\;$ Complex multiplication
+   $(val1.x*val2.x-val1.y*val2.y, val1.y*val2.x+val1.x*val2.y)$}%
+\macrodef{Zsin}{Zsin}{({\sl complex value})}%
+  {dpictools}%
+  {$\;\;$ Complex sine
+   $(\sin(val.x)*\cosh(val.y), \cos(val.x)*\sinh(val.y))$}%
+\macrodef{Zsum}{Zsum}{({\sl complex value, complex value})}%
+  {dpictools}%
+  {$\;\;$ Complex addition $(val1.x+val2.x, val1.y+val2.y)$}%
+
 %  \end{tabbing}%

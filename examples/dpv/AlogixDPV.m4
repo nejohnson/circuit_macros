@@ -66,7 +66,7 @@ G: [
     with .w at last [].sw+(0,-10pt__)
 
 undefine(`extras')
-define(`extras')
+#efine(`extras')
 
 ifdef(`extras',`
   Q1: Autologix(Nor(Nor(A,And(B,C)),Nand(Not(B),D))) \

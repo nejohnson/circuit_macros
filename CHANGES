@@ -1,5 +1,8 @@
 CHANGES
 
+Version 10.7: Minor changes and additions to ics.m4 and macros polygon,
+  jack, LH_symbol, LT_symbol, opamp, amp, sarrow, dashline. Extra
+  examples.
 Version 10.6: New macro geiger. Corrected dpv .txt files.
   Tweaked macros ColoredV, ShadeObject, ebox, shadowed, shadedball, addtaps.
   Options for macros delay, resistor, source, relaycoil.  List of macros
@@ -83,9 +86,8 @@ Version 8.2: Tweaks to round, bi_tr, bi_trans, Darlington, along_. New
 Version 8.1: Additions to dpictools.pic. New macros parallel_, rgbstring,
   series_, stackdo_, Vsprod, sbs, scs, sus.  Options for diode.  Thyristor
   options and minor changes of functionality. Bugfix in winding macro.
-Version 8.0: New options for capacitor, cbreaker, diode, inductor,
-lswitch, Mux,
-  resistor, rotbox, transformer.  New macros addtaps, binary_, Demux,
+Version 8.0: New options for capacitor, cbreaker, diode, inductor, lswitch,
+  Mux, resistor, rotbox, transformer.  New macros addtaps, binary_, Demux,
   Header, HeaderPin, hex_digit, hexadecimal_, Pr_xy, Pr_xz, Pr_yz, SQUID,
   KelvinR, FTcap, tconn, and tapped.  Tweaked setrgb for svg output.
   Generalized setview in lib3D.
@@ -94,8 +96,7 @@ Version 7.9: Added accessibility features to the documentation.
   simplified expressions.  New macros savem4dir, restorem4dir. Options for
   vperp and Vperp.  Bug fix in source macro. Tweaked stacksplit_. Removed
   a name clash between libcct and liblog.
-Version 7.8: Logic gate options for arbitrary negated inputs; lg_pin
-options.
+Version 7.8: Logic gate options for arbitrary negated inputs; lg_pin options.
   New macro FlipFlopX for simplicity and generality; new macros
   Cintersect, LCintersect, LCtangent, stacksplit_; modified Loopover_.
 Version 7.7: SVG macro tweaks. Tweaked BOX_gate and bugfix in IOdefs in
@@ -112,8 +113,7 @@ Version 7.5: Usage has been simplified by making the initialization macros
   in composite macros. Bugfix in calls to BUFFER_gen.  Tweaked Point_
   for simpler output for common arguments. Reordered the arguments of
   round for consistency.
-Version 7.4: New macro lthick. Simplified shadebox. The ifroff macro
-renamed
+Version 7.4: New macro lthick. Simplified shadebox. The ifroff macro renamed
   to iftpic. New configuration file m4defaults.m4. Reworked darrow
   library for consistency with solid lines and arrows; new macro darc and
   wrappers Darc, Darrow, Dline; old version included in olddarrow.m4 to
@@ -150,8 +150,7 @@ Version 6.4: New macros Equidist3, f_box, rs_box, Darlington, View3D.
   Options for diode, inductor, transformer, consource.  Moved arrowhead
   initialization in pstricks.m4 and libcct.m4 for for more flexibility
   with diagrams embedded in latex files.
-Version 6.3: New options for mosfet, diode, earphone. Better color
-support.
+Version 6.3: New options for mosfet, diode, earphone. Better color support.
   Fixed system-dependent OR_gate problems. New macro cintersect.
 Version 6.2: Replaced scr with a variant of thyristor. Bug fix in
   bi_trans. Options for source.
@@ -160,15 +159,13 @@ Version 6.1: New macros ttmotor, thyristor. Options for source, bi_trans,
 Version 6.0: TikZ PGF compatibility.  Added transformer labels, optional
   FlipFlop labels. New macros dswitch, winding.  Tweaked nport, source,
   bi_trans, AND_gen, OR_gen, sinusoid, resistor.
-Version 5.9: Simplified internal flags for pic processor and
-postprocessor.
+Version 5.9: Simplified internal flags for pic processor and postprocessor.
   New antenna, cbreaker, dturn, and lbox macros.  Several changes to
   allow sprintf string arguments.  New options for buzzer, capacitor,
   dimension_, ebox, fuse, mosfet, source, and switch.  Fix of drjust.
   Better compatibility with pic macros.  Numerous changes to
   documentation.
-Version 5.8: Simplified installation. Revised and augmented logic-gate
-library.
+Version 5.8: Simplified installation. Revised and augmented logic-gate library.
   Cleaner libgen macro output.  Improved b_current, bi_trans, ground,
   dtee.  Dline and darrow corrected for gpic. New macros dashline,
   m4xtract.
@@ -181,8 +178,7 @@ Version 5.6: Better MetaPost, PDFLaTeX, and xfig support.  PDF examples.
   microphone, buzzer.  Negated logic gate inputs and IEEE box logic gates.
 Version 5.5: New macros potentiometer, variable, igbt, tline. Optional
   negated logic gate inputs. Options for diode, source.
-Version 5.4: New Mux, for_, arca.  Reworked gate macros FlipFlop,
-AND_gate,
+Version 5.4: New Mux, for_, arca.  Reworked gate macros FlipFlop, AND_gate,
   OR_gate, NOT_gate.  Improved lg_pintxt, boxdim, s_box, s_ht, s_wd,
   s_dp, nport, resistor, opamp.  Completely reworked bi_tr, mosfet;
   deleted smosfet.  Minor additions and changes to the manual.
@@ -198,13 +194,11 @@ Version 5.1: Signal-flow graph (directed graph) macros.  More consistent
   Modified ground, dimension_, par_, label macros, b_current, diode,
   transformer.  New macros gpar_, ujt, scr, contact, relay.  Document
   fixes and additions.  Changes to examples for portability.
-Version 5.0: Macros fuse, lpop, sinc; dpic-only sinusoid and fitcurve
-macros.
+Version 5.0: Macros fuse, lpop, sinc; dpic-only sinusoid and fitcurve macros.
   More robust mosfet, smosfet, b_current, bi_tr, j_fet, intersect_.
   Editorial changes to the manual. Examples in Xfig version 3.2 format.
   Web-based examples and updated links.
-Version 4.9: More robust NOT_gate.  Function pmod(), macro shade().
-Tweaks
+Version 4.9: More robust NOT_gate.  Function pmod(), macro shade(). Tweaks
   to diode, dend, crossover. Newer manual and web references.  Binary tree
   and flowchart macros.
 Version 4.8: More robust ebox, source, shadebox, gap.  Modified d_fet and
@@ -212,8 +206,7 @@ Version 4.8: More robust ebox, source, shadebox, gap.  Modified d_fet and
   Bug fixes in Fector, transformer, BUFFER_gate and in sum_, abs_, neg_,
   sign_ (!).
 Version 4.7: Fixed the excess-space bug in boxdims.sty.  Added Macros
-s_box,
-  s_init, scale changes to make the package more metric-friendly.
+  s_box, s_init, scale changes to make the package more metric-friendly.
   Reworked amp, integrator, opamp, diode, battery and a few other macros
   for robustness and clarity.  Minor document changes.
 Version 4.6: Percent-signs at the end of pstricks-generated lines.
@@ -221,8 +214,7 @@ Version 4.6: Percent-signs at the end of pstricks-generated lines.
 Version 4.5: Options for several 2-terminal macros.  Minor bug fixes and
   better robustness.  Documents edited for friendlier PC installation
   and use.
-Version 4.3: Macros pt__ and boxdim.  Additions to the manual.
-More robust
+Version 4.3: Macros pt__ and boxdim.  Additions to the manual.  More robust
   dimension_, tuned FlipFlop for xfig.  PC installation information.
 Version 4.2: Friendlier manual.  New Xfig prototype file to allow correct
   scaling.  Cleaned up b_current, added line_leng.  Changes and additions

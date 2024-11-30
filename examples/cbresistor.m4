@@ -1,7 +1,7 @@
 .PS
 # cbresistor.m4
 # https://tex.stackexchange.com/questions/709339/create-command-with-decoration-in-tikz
-# https://www.google.com/search?client=firefox-b-d&q=resistor+color+code
+# https://www.digikey.ca/en/resources/conversion-calculators/conversion-calculator-resistor-color-code
 cct_init
 divert(-1)
 

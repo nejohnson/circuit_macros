@@ -1,5 +1,5 @@
 
-* Circuit_macros Version 10.6, copyright (c) 2024 J. D. Aplevich under     *
+* Circuit_macros Version 10.7, copyright (c) 2024 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -118,7 +118,8 @@ USAGE
   near-immediate viewing of the results, three windows can be kept open:
   one in which to edit the source, one to process the source and produce
   postscript or pdf, and a viewer such as gv or GSview 5.0. A window
-  displaying the manual is also useful for composing a significant diagram.
+  displaying the manual is also useful when you are composing a significant
+  diagram.
 
 INSTALLATION AND TESTING: See the INSTALL file.
 
@@ -238,6 +239,10 @@ INTEGRATION WITH OTHER TOOLS:
 
   A set of examples and hints intended for his colleagues has been
   produced by Alan Robert Clark at http://ytdp.ee.wits.ac.za/cct.html
+
+  Examples and hints for logic circuits are at:
+  https://aprikose.sumomo.ne.jp/madchemiker/
+  Invoke this site using Google translate if you do not read Japanese.
 
   A video "Drawing Circuit Diagrams with Circuits Macros" by James Green
   showing how to use Circuit_macros with his setup is at 

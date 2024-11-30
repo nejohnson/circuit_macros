@@ -70,15 +70,15 @@ TEXPICS = \
   cbresistor.tex csc.tex Csource.tex Decoder.tex \
   Demultiplexer.tex diamond.tex Dini.tex Diodes.tex Drive.tex \
   EEP.tex Emarrows.tex Escher.tex EVplugs.tex \
-  ex01.tex ex02.tex ex03.tex ex04.tex ex05.tex ex06.tex ex08.tex \
+  ex01.tex ex03.tex ex04.tex ex05.tex ex08.tex \
   ex09.tex ex10.tex ex11.tex ex12.tex ex15.tex ex16.tex ex18.tex \
   ex21.tex exp.tex fet.tex Flow.tex Fuses.tex \
   Geometry.tex GrayCode.tex graysurf.tex Grounds.tex \
   Headers.tex Heathkit.tex \
   I2L.tex Incleps.tex Inductors.tex Jack.tex \
-  lcct.tex Logic.tex Loglog.tex MC.tex Mixer.tex MoreTable.tex \
-  MotorControl.tex Multiplexer.tex \
-  NLG.tex NPDT.tex Nport.tex Opamp.tex Optoiso.tex \
+  lcct.tex Logic.tex Loglog.tex LT3724.tex \
+  MC.tex Mixer.tex MoreTable.tex MotorControl.tex Multiplexer.tex \
+  NLG.tex NPDT.tex Nport.tex OneLine.tex Opamp.tex Optoiso.tex \
   Pconn.tex Plate.tex PushPull.tex pwrsupply.tex \
   Quantum.tex quick.tex \
   random.tex Rectifiers.tex recycle.tex relaycoil.tex Relay.tex \
@@ -133,9 +133,9 @@ LTXFILE=printf "|documentclass[11pt]{article}\n\
 	$(M4) $(CONF) $(DIMFILE) F_$*.dim $*.m4 > $*.pic
 .m4.tex:
 	@touch $(DIMFILE) F_$*.dim
-	$(M4) $(CONF) $(DIMFILE) F_$*.dim $*.m4 | $(PIC) $(MODE) > $*.tex
-#	$(M4) $(CONF) $(DIMFILE) F_$*.dim $*.m4 > $*.pic
-#	$(PIC) $(MODE) $*.pic > $*.tex
+#	$(M4) $(CONF) $(DIMFILE) F_$*.dim $*.m4 | $(PIC) $(MODE) > $*.tex
+	$(M4) $(CONF) $(DIMFILE) F_$*.dim $*.m4 > $*.pic
+	$(PIC) $(MODE) $*.pic > $*.tex
 .m4.dvi:
 	@touch $(DIMFILE) F_$*.dim
 	$(M4) pstricks.m4 $(DIMFILE) F_$*.dim $*.m4 | $(PIC) -p > $*.tex
@@ -201,7 +201,7 @@ LTXFILE=printf "|documentclass[11pt]{article}\n\
 	pdf2svg $*.pdf $*.svg
 	chmod 644 $*.svg
 #	rm $*.pdf
-
+	rm -f F_*
 
 #########################################################################
 

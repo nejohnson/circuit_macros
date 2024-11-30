@@ -158,7 +158,7 @@ hidden_thick
     line dashed from (-305/2,s*h) to (305/2,s*h)
     line dashed from (-305/2,s*30.6) to (305/2,s*30.6)
     line dashed from (-305/2,s*21.1) to (305/2,s*21.1)
-    line dashed from (-305/2+25+2,s*21.1) to (305/2,s*21.1)
+#   line dashed from (-305/2+25+2,s*21.1) to (305/2,s*21.1)
     line dashed  dashwid/2 from (-305/2+25,s*25/2) down -s*(40/2-25/2-2);
     if s<0 then { arc dashed dashwid/4 ccw rad 2 } \
     else { up; arc dashed dashwid/4 cw rad 2 }

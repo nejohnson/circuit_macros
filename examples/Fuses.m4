@@ -41,10 +41,13 @@ movewid = 0.25
   move
   jumper(,CJBED) ; {"`\tt $\ldots$(,CJBED)'" at last line.c+(0,-0.2) }
   move
-  jumper(,body=outlined "gray" shaded "gray";)
+  jumper(,body=outlined "gray" shaded "gray";); 
+# "`\tt $\ldots$(,body=outlined \"gray\" \textbackslash'" wid 168bp__ \
+#   at last line.start+(0,-20bp__) ljust \
+# "`\tt \hphantom{body=}shaded \"gray\";)'" ljust # svg kludge:
   "`\tt $\ldots$(,body=outlined \"gray\" \textbackslash'" wid 168bp__ \
-    at last line.start+(0,-20bp__) ljust \
-  "`\tt \hphantom{body=}shaded \"gray\";)'" ljust
+    at (last line.start,last "") ljust
+  "`\tt \hphantom{body=}shaded \"gray\";)'" at last "".sw+(0,-5bp__) below ljust
   }
 
 .PE

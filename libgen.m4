@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 10.6, copyright (c) 2024 J. D. Aplevich under     *
+* Circuit_macros Version 10.7, copyright (c) 2024 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -192,7 +192,7 @@ define(`latexcommand',
    `$2')')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 10.6: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 10.7: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -484,7 +484,7 @@ define(`intersect_',`((($3.x-$1.x)*($3.y-$4.y)-($3.y-$1.y)*($3.x-$4.x))/\
    (($2.x-$1.x)*($3.y-$4.y)-($2.y-$1.y)*($3.x-$4.x))\
    between `$1' and `$2')')
 
-                               `Dashed line drawn in detail
+                               `Dashed line drawn in detail (dpic only)
                                 dashline(
                                   linespec,
                                   thickness|<-|->|<->|color,
@@ -492,26 +492,25 @@ define(`intersect_',`((($3.x-$1.x)*($3.y-$4.y)-($3.y-$1.y)*($3.x-$4.x))/\
                                   gap len,G)
                                 Arg5=G ends (but does not start)
                                   the line with a gap
-                                Note: can change default direction'
-define(`dashline',`rpoint_(`$1')define(`m4opts',`$2')
-  define(`m4dsh',`ifelse(`$3',,dashwid,abs(`$3'))')dnl
-  define(`m4gap',`ifelse(`$4',,m4dsh/2,abs(`$4'))')dnl
-  define(`m4lar',)define(`m4rar',)dnl
-  ifelse(m4xtract(`m4opts',<->),1,`define(`m4lar',<-)define(`m4rar',->)',dnl
-    m4xtract(`m4opts',<-),1,`define(`m4lar',<-)',dnl
-    m4xtract(`m4opts',->),1,`define(`m4rar',->)')
+                                Shortens dash len as required to fit with
+                                  given gap len.'
+pushdef(`dashline',`line invis `$1'; M4S:last line.start; M4E:last line.end
+  m4dln=distance(M4S,M4E); move to M4S
+  pushdef(`m4opts',`patsubst($2,<->\|<-\|->)')dnl
+  pushdef(`m4dsh',`ifelse(`$3',,dashwid,abs(`$3'))')dnl
+  pushdef(`m4gap',`ifelse(`$4',,m4dsh/2,abs(`$4'))')dnl
   if (m4dsh+m4gap)==0 then { dashline_n = 1 } \
-  else {dashline_n = max(1,\
-    int(abs((rp_len ifelse(`$5',G,,+m4gap))/(m4dsh+m4gap))))}
-  dashline_f = (rp_len-(dashline_n ifelse(`$5',G,,-1))*m4gap)/dashline_n
-  for m4ti=1 to dashline_n do {
-    if m4ti==1 then { line m4opts m4lar to rvec_(dashline_f,0) } \
-    else { if m4ti==dashline_n then { line m4opts m4rar to rvec_(dashline_f,0)}\
-    else { line m4opts to rvec_(dashline_f,0) }}
-    ifelse(`$5',G,,
-     `if m4ti < dashline_n then {')move to rvec_(m4gap,0)ifelse(`$5',G,,})
-    } ')
-                                filled circle for rounded corners'
+  else {dashline_n = 1+int((m4dln ifelse(`$5',G,-m4gap))/(m4dsh+m4gap))}
+  dashline_f = (m4dln-m4gap*(dashline_n ifelse(`$5',G,,-1)))/dashline_n
+  M4dsh: (M4E-M4S)*(dashline_f/m4dln); M4gap: (M4E-M4S)*(m4gap/m4dln)
+ {if dashline_n==1 then { line `$2' to M4S+M4dsh } \
+  else { line m4opts ifinstr($2,<-,<-) to M4S+M4dsh; M4S: Here+M4gap
+    for m4ti=2 to dashline_n-1 do { line m4opts \
+      from M4S to M4S+M4dsh; M4S: Here+M4gap }
+    line m4opts ifinstr($2,->,->) from M4S to M4S+M4dsh }}
+  line invis to M4E popdef(`m4gap',`m4dsh',`m4opts') ')
+
+                               `filled circle for rounded corners'
 define(`round',`{ circle thick ifelse(`$2',,`linethick/2',(`$2')/2) \
   diameter ifelse(`$2',,`linethick',`($2)')/2 pt__ \
   ifelse(`$1',,`at Here',`$1') $3} ifelse(`$1',,,`; move to last circle .c')')
@@ -1307,17 +1306,17 @@ define(`arcdimension_',`arc invis `$1' ; {
                                   radv=expr;         vertex radius
                             Defined internal points: C, V[0], ... V[nsides]'
 define(`polygon',`[ C: Here; nsides=ifelse(`$1',,3,`$1')
-  a=360/nsides; b=(180-a)/2     # interior angles
-  pushkeys_(`$2',
-   `line::N; rot:90; side:linewid; radv:0; rad:m4`'side*sind(b)/sind(a);')dnl
-  for i=0 to nsides-1 do { V[i]: Rect_(m4rad,m4rot+a*i) }
+  a_poly=360/nsides; b_poly=(180-a_poly)/2     # interior angles
+  pushkeys_(`$2',`line::N; rot:90-((`$1'-1)%2)*180/(`$1'); side:linewid;
+    radv:0; rad:m4`'side*sind(b_poly)/sind(a_poly);')dnl
+  for i_poly=0 to nsides-1 do { V[i_poly]: Rect_(m4rad,m4rot+a_poly*i_poly) }
   V[nsides]: 0.5 between V[nsides-1] and V[0]
-#for i=0 to nsides do { sprintf("%g",i) at V[i] above }
+#for i_poly=0 to nsides do { sprintf("%g",i_poly) at V[i_poly] above }
   if m4radv!=0 then { move to V[nsides]
-    for i=0 to nsides-1 do { arcto(V[i],V[i+1],m4radv,m4line) }
+    for i_poly=0 to nsides-1 do { arcto(V[i_poly],V[i_poly+1],m4radv,m4line) }
     line m4line to V[nsides] } \
-  else { line m4line from V[nsides] to V[0]; for i=1 to nsides do {
-    continue to V[i] } }
+  else { line m4line from V[nsides] to V[0]; for i_poly=1 to nsides do {
+    continue to V[i_poly] } }
   `$3' popdef(`m4line',`m4rot',`m4side',`m4radv',`m4rad') ]')
 
                                 `shade(gray value,closed line specs)
@@ -1452,84 +1451,96 @@ m4postprocessor,xfig,
   ifdef(`r_',`shaded rgbstring(r_,g_,b_)',`fill ifelse(`$1',,0,`$1')')')')
 
                                 `sarrow(linespec,keys)
-                                 Single-segment single-headed special arrow
+                                 One-segment single-headed special arrow
                                  keys= type=O[pen] (default)
                                             D[iamond]
                                             C[rowfoot]
+                                            DI (disk)
                                             P[lain]
-                                            R[ight]
-                                            L[eft]
+                                            R[ight] (half plain head)
+                                            L[eft]  (half plain head)
+                                            PP[lain](double plain head)
                                        wdth=expr (default arrowwid)
                                        lgth=expr (default arrowht)
-                                       shaft= attributes (dashed etc)
-                                       head= attributes (shaded etc)
+                                       head=attributes (shaded etc)
+                                       shaft=attributes (default=head)
+                                       hook=[L|R|LR] (default none)
                                        name=Name (default Sarrow_)'
 define(`sarrow',
  `pushkeys_(`$2',`type:O:N; head::N; shaft:m4`'head:N; wdth:arrowwid;
-   lgth:arrowht; name:Sarrow_:N')dnl
+   lgth:arrowht; hook::N; name:Sarrow_:N')dnl
   arrow `$1' m4head invis
-  m4_dx = last arrow.end.x-last arrow.start.x
-  m4_dy = last arrow.end.y-last arrow.start.y
-  m4_t = last arrow.thick bp__
-m4name: [
-  ifelse(ifelse(m4type,L,L,m4type,R,R),,,`poppushdef(`m4wdth',(m4wdth*2))')
-  Point: Here; Shaft: Point-(m4_dx,m4_dy)
+  m4_sadx = last arrow.end.x-last arrow.start.x
+  m4_sady = last arrow.end.y-last arrow.start.y
+  m4_sath = last arrow.thick bp__
+{ m4name: [ dnl
+  ifelse(ifelse(m4type,L,L,m4type,R,R),,,`poppushdef(`m4wdth',(m4wdth*2))') dnl
+  Point: Here; Shaft: Point-(m4_sadx,m4_sady)
   C: (Shaft-Point)/distance(Shaft,Point)
-  X: m4affine(m4lgth,0,Point,C)
+  X: m4affine(m4lgth,0,Point,C)  # hookless butt
   if m4wdth == 0.0 then { po = 0.0 } \
-  else { po = min((m4_t/m4wdth)*sqrt((m4lgth)^2+(m4wdth)^2/4),m4lgth) }
-  P: m4affine(po,0,Point,C)
-  h = m4lgth-m4_t/2;
+  else { po = min((m4_sath/m4wdth)*sqrt((m4lgth)^2+(m4wdth)^2/4),m4lgth) }
+  Pl: m4affine(po,0,Point,C)      # line centre for point
+  h = m4lgth-m4_sath/2;
   x = h - po;
   if m4lgth == 0.0 then { v = 0.0 } else { v = ((m4wdth/2)/m4lgth)*x }
-  R: m4affine(h, v,Point,C);
-  L: m4affine(h,-v,Point,C);
+  Rl: m4affine(h, v,Point,C);
+  Ll: m4affine(h,-v,Point,C);
   if x == 0.0 then { t = 1 } else { t = m4lgth/x }
-  if m4lgth==0 then { y = 0 } else { y = m4lgth-po+m4_t*m4wdth/m4lgth/4 }
-  Ly: (P*(x-y)+L*y)/x
-  Ry: (P*(x-y)+R*y)/x
+  if m4lgth==0 then { y = 0 } else { y = m4lgth-po+m4_sath*m4wdth/m4lgth/4 }
+  Lo: (Pl*(x-y)+Ll*y)/x
+  Ro: (Pl*(x-y)+Rl*y)/x
+  Z: ifelse(m4hook,,`Shaft',`m4affine(-distance(Lo,Ro)/4,0,Shaft,C)')
   ifinstr(m4type,O,
-   `line from Shaft to (L+R)/2 m4shaft
-    line to L then to P then to R then to Here m4head',
+   `line from Z to (Ll+Rl)/2 m4shaft
+    line to Ll then to Pl then to Rl then to Here m4head',
+  m4type,DI,
+   `line from Z to (Ll+Rl)/2 m4shaft
+    circle diam distance(Point,X)-m4_sath at (Point+X)/2 m4head',
   m4type,D,
-   `poppushdef(`m4lgth',(m4lgth+m4_t))dnl
+   `poppushdef(`m4lgth',(m4lgth+m4_sath))dnl
     s = sqrt(m4lgth^2+m4wdth^2)/2
-    if m4wdth==0 then { pd = 0 } else { pd = m4_t*s/m4wdth }
+    if m4wdth==0 then { pd = 0 } else { pd = m4_sath*s/m4wdth }
     PD: m4affine(pd,0,Point,C)
-    line from Shaft to X m4shaft
-    if m4lgth==0 then { pb = 0 } else { pb = m4_t*s/m4lgth }
+    line from Z to X m4shaft
+    if m4lgth==0 then { pb = 0 } else { pb = m4_sath*s/m4lgth }
     PL: m4affine(m4lgth/2, m4wdth/2-pb,Point,C)
     PR: m4affine(m4lgth/2,-m4wdth/2+pb,Point,C)
     line to PL then to PD then to PR then to X \
       ifelse(m4head,,fill_(1),m4head)',
   m4type,P,
-   `line from Shaft to P m4shaft
-    line from Ly to P then to Ry m4head',
+   `line from Z to Pl m4shaft
+    line from Lo to Pl then to Ro m4head
+    ifinstr(m4type,PP,`Px: Pl-(Ll+Rl)/2
+      line from Lo-Px to Pl-Px then to Ro-Px m4head')',
   m4type,C,
-   `line from Shaft to Point m4head
-    Q: (-C.y,C.x)*((m4wdth-m4_t)/2)
-    Y: m4affine(m4lgth-m4_t/2,0,Point,C)
+   `Q: (-C.y,C.x)*((m4wdth-m4_sath)/2)
+    Y: m4affine(m4lgth-m4_sath/2,0,Point,C)
+    line from Z to Y m4shaft; line to Point m4head
     ifdpic(`spline 0.4 from Point+Q to Y+Q then to Y-Q then to Point-Q',
      `spline from Point+(Q.x,Q.y) to Y+(Q.x,Q.y) \
        then to Y-(Q.x,Q.y) then to Point-(Q.x,Q.y)') m4head',
   m4type,R,
-   `line from Shaft to P m4shaft
-    circle diam m4_t/2 at Here m4shaft thick last line.thick/2
-    line from 1bp__/distance(Ly,P) between P and Ly to P then to Ry m4shaft',
+   `line from Z to Pl m4shaft
+    circle diam m4_sath/2 at Here m4shaft thick last line.thick/2
+    line from 1bp__/distance(Lo,Pl) between Pl and Lo to Pl then to Ro m4shaft',
   m4type,L,
-   `line from Shaft to P m4shaft
-    circle diam m4_t/2 at Here m4shaft thick last line.thick/2
-    line from 1bp__/distance(Ry,P) between P and Ry to P then to Ly m4shaft')
-  popdef(`m4type',`m4head',`m4shaft',`m4wdth',`m4lgth',`m4name')dnl
-  ] with .Point at Here')
-define(`m4affine',
+   `line from Z to Pl m4shaft
+    circle diam m4_sath/2 at Here m4shaft thick last line.thick/2
+    line from 1bp__/distance(Ro,Pl) between Pl and Ro to Pl then to Lo m4shaft')
+  ifinstr(m4hook,L,`ZD: (Lo-Ro)/2
+    arc cw m4shaft from Z to Z+ZD with .c at Z+(ZD/2); ') dnl
+  ifinstr(m4hook,R,`ZD: (Ro-Lo)/2
+    arc    m4shaft from Z to Z+ZD with .c at Z+(ZD/2)') dnl
+  popdef(`m4type',`m4head',`m4shaft',`m4wdth',`m4lgth',`m4hook',`m4name')dnl
+  ] with .Point at Here } ')
+define(`m4affine', dnl (x,y,Orig,(cost,sint))  Orig+rot(cost,sint)*(x,y)
  ``$3' + (`$4'.x*(`$1')-`$4'.y*(`$2'),`$4'.y*(`$1')+`$4'.x*(`$2'))')
 
                                 `open_arrow(linespec, ht, wid, head attribs)
                                  arrow with outlined head, like sarrow(,type=O)'
 define(`open_arrow',`sarrow(`$1',
   type=O;ifelse(`$2',,,lgth=`$2';)ifelse(`$3',,,wdth=`$3';)head=`$4')')
-
 
                                 `elchop(E,A) chop for ellipses
                                  evaluates to "chop r" where r is the distance

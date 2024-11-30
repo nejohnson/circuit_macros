@@ -1,7 +1,7 @@
 divert(-1)
    liblog.m4                    Logic gates
 
-* Circuit_macros Version 10.6, copyright (c) 2024 J. D. Aplevich under     *
+* Circuit_macros Version 10.7, copyright (c) 2024 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -75,24 +75,28 @@ define(`rsvec_',`Here+svec_(`$1',`$2')')
                                  convenience for drawing NOT circles'
 define(`NOT_circle',`circle diam N_diam*L_unit N_attr')
 
-                                `LH_symbol([U|D|L|R|degrees][I])
+                                `LH_symbol([U|D|L|R|degrees][I],keys)
                                  I=inverted
-                                 logical hysteresis symbol'
+                                 logical hysteresis symbol
+                                 keys: hght=expr; (H_ht)
+                                       wdth=fraction; (body wdth=frac*hght) '
 define(`LH_symbol',`[ define(`m4LH',patsubst(`$1',I))dnl
+  pushkeys_(`$2',`hght:H_ht; wdth:0.6;')dnl
   define(`m4Hs',ifinstr(`$1',I,-)H_ht)setdir_(m4LH,R)dnl
   line to svec_(H_ht,0) \
     then to svec_(1.1*H_ht,m4Hs)
-  line from rsvec_(0.4*H_ht,0) \
-         to rsvec_(-0.6*H_ht,0) \
-    then to rsvec_(-0.7*H_ht,-(m4Hs))
- `$2'; resetdir_ ] ')
+  line from rsvec_((1-m4wdth)*H_ht,0) \
+         to rsvec_(-m4wdth*H_ht,0) \
+    then to rsvec_(-(m4wdth+0.1)*H_ht,-(m4Hs))
+ `$2'; resetdir_ popdef(`m4hght',`m4wdth') ]')
 
-                                `LT_symbol(U|D|L|R|degrees)
-                                 triangle_symbol'
-define(`LT_symbol', `[ setdir_(`$1',R)
-  line to svec_(0,H_ht*5/8) then to svec_(H_ht,0) \
-    then to svec_(0,-H_ht*5/8) then to Here
-  `$2'; resetdir_ ] ')
+                                `LT_symbol(U|D|L|R|degrees,keys)
+                                 triangle_symbol
+                                 keys: wdth=expr; (H_ht) '
+define(`LT_symbol', `[ setdir_(`$1',R) pushkeys_(`$2',`wdth:H_ht')
+  line to svec_(0,m4wdth*5/8) then to svec_(m4wdth,0) \
+    then to svec_(0,-m4wdth*5/8) then to Here
+  `$2'; resetdir_ popdef(`m4wdth') ] ')
 
                                 `BOX_gate(inputs,output,swid,sht,label,
                                    attributes)

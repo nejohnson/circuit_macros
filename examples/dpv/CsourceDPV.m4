@@ -1,6 +1,7 @@
 .PS
 # Csource.m4
 cct_init(svg_font(sans-serif,11bp__,2bp__))
+maxpswid = 10
 
 # The default line separation is a bit small if the top line contains
 # subscripts, so we space stacked lines explicitly:

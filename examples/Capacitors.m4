@@ -33,7 +33,7 @@ vm = 0.28
    {variable(`capacitor',NN,-30,dimen_/3); move
 #    Stacking the strings normally does not work because the .pdf uses the
 #    length of the last line.
-   "`{\tt variable(}{\rm}{\tt capacitor}{\rm}{\tt,}'" ljust
+   "`{\tt variable({\sf\char96}capacitor{\sf\char39},}'" ljust
    "`{\enskip\tt NN,-30,dimen\_/3)}'" ljust at last ""+(0,-12pt__)
    }
 }

@@ -2,6 +2,7 @@
 # OpAmpFilter.m4
 cct_init
 command "{\small\sf"
+linewid = linewid*0.9
 
   define(`SpecOpAmp',`$1: [ right_
     lwtmp = linewid; linewid = 1*scale

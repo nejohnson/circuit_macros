@@ -77,28 +77,28 @@ define(`ic74LS138',`[ Chip: box wid_ lg_chipwd ht_ 11*lg_pinsep
     `$1']')
 
 define(`ic4017',`[ Chip: DIP_chip_outline(16)
-  Loopover_(`x',
+  foreach_(`x',
    `lg_pin(Chip.nw-(0,lg_pinsep*m4Lx),x,Pin`'m4Lx,w,m4Lx)',
     PL, Q3, I3, I0, CLE, Q0, TC, GND)
-  Loopover_(`x',
+  foreach_(`x',
    `lg_pin(Chip.se+(0,lg_pinsep*m4Lx),x,Pin`'eval(m4Lx+8),e,eval(m4Lx+8))',
     MR, U/D, Q1, I1, I2, Q2, CLK, Vcc)
    `$1']')
 
 define(`ic4510',`[ Chip: DIP_chip_outline(16)
-  Loopover_(`x',
+  foreach_(`x',
    `lg_pin(Chip.nw-(0,lg_pinsep*m4Lx),x,Pin`'m4Lx,w,m4Lx)',
     PL, Q3, I3, I0, CLE, Q0, TC, GND)
-  Loopover_(`x',
+  foreach_(`x',
    `lg_pin(Chip.se+(0,lg_pinsep*m4Lx),x,Pin`'eval(m4Lx+8),e,eval(m4Lx+8))',
     MR, U/D, Q1, I1, I2, Q2, CLK, Vcc)
    `$1']')
 
 define(`icVS1053',`[ Chip: DIP_chip_outline(32)
-  Loopover_(`x',
+  foreach_(`x',
    `lg_pin(Chip.nw-(0,lg_pinsep*m4Lx),x,Pin`'m4Lx,w,m4Lx)',
     LOUT,ROUT,GBUF,AGND,AGND,DREG,Vcc,3V3,GND,MISO,MOSI,sclk,RST,CS,DCS,DCS)
-  Loopover_(`x',
+  foreach_(`x',
    `lg_pin(Chip.se+(0,lg_pinsep*m4Lx),x,Pin`'eval(m4Lx+16),e,eval(m4Lx+16))',
     SDCD,RX,TX,7,6,5,4,3,2,1,0,GND,3V3,AGND,MIC`'svg_it(-),MIC`'svg_it(+))
    `$1']')
@@ -111,16 +111,16 @@ define(`ArduinoUno',`[
 
  Connector: box wid m4bwid ht m4bht
 #
- plen = ifelse(`$4',,`2*L_unit',`$4')
+ m4pl = ifelse(`$3',,`2*L_unit',`$3')
 #
-Loopover_(`x',`ifelse(x,nul,,
- `Pin`'eval(5+m4Lx): line left_ plen from Connector.nw-(0,(5+m4Lx)*lg_pinsep)
+foreach_(`x',`ifelse(x,nul,,
+ `Pin`'eval(5+m4Lx): line left_ m4pl from Connector.nw-(0,(5+m4Lx)*lg_pinsep)
   { "x" ljust at last line.start }')',
  IOREF, RESET,svg_it(+)3V3,svg_it(+)5V, GND, GND, VIN,
  nul, A0, A1, A2, A3, A4, A5)
 #
-Loopover_(`x',`ifelse(x,nul,,
- `Pin`'eval(22-m4Lx): line right_ plen from Connector.ne-(0,m4Lx*lg_pinsep)
+foreach_(`x',`ifelse(x,nul,,
+ `Pin`'eval(22-m4Lx): line right_ m4pl from Connector.ne-(0,m4Lx*lg_pinsep)
   { "x" rjust at last line.start }')',
  SCL, SDA, AREF, GND, D13, D12, ~D11, ~D10, ~D9, D8,
  nul, D7, ~D6, ~D5, D4, ~D3, D2, TX D1, RX D0)
@@ -134,16 +134,16 @@ define(`ArduinoLeonardo',`[
 #
  Connector: box wid m4bwid ht m4bht
 #
- plen = ifelse(`$4',,`2*L_unit',`$4')
+ m4pl = ifelse(`$3',,`2*L_unit',`$3')
 #
-Loopover_(`x',`ifelse(x,nul,,
- `Pin`'eval(5+m4Lx): line left_ plen from Connector.nw-(0,(5+m4Lx)*lg_pinsep)
+foreach_(`x',`ifelse(x,nul,,
+ `Pin`'eval(5+m4Lx): line left_ m4pl from Connector.nw-(0,(5+m4Lx)*lg_pinsep)
   { "x" ljust at last line.start }')',
  IOREF, RESET,svg_it(+)3V3,svg_it(+)5V, GND, GND, VIN,
  nul, A0, A1, A2, A3, A4, A5)
 #
-Loopover_(`x',`ifelse(x,nul,,
- `Pin`'eval(22-m4Lx): line right_ plen from Connector.ne-(0,m4Lx*lg_pinsep)
+foreach_(`x',`ifelse(x,nul,,
+ `Pin`'eval(22-m4Lx): line right_ m4pl from Connector.ne-(0,m4Lx*lg_pinsep)
   { "x" rjust at last line.start }')',
  SCL, SDA, AREF, GND,
  ~D13, D12, ~D11, ~D10, ~D9, D8,
@@ -157,15 +157,15 @@ define(`RPi',`[
    define(`m4bht',`ifelse(`$2',,`21*lg_pinsep',`$2')')dnl
 #
  GPIO: box wid m4bwid ht m4bht
- plen = ifelse(`$4',,`6*L_unit',`$4')
+ m4pl = ifelse(`$3',,`6*L_unit',`$3')
 #
 define A_LeftGPIO {
- exec sprintf("Pin%g: line left_ plen from GPIO.nw-(0,%g)",\
+ exec sprintf("Pin%g: line left_ m4pl from GPIO.nw-(0,%g)",\
   2*(`$'1)-1,(`$'1)*lg_pinsep)
   { "`$'3" ljust at last line.start }
   "`$'2" at last line.c above }
 #
-Loopover_(`x',`ifelse(x,nul,,`A_LeftGPIO(m4Lx,patsubst(x,;,`,'))')',
+foreach_(`x',`ifelse(x,nul,,`A_LeftGPIO(m4Lx,patsubst(x,;,`,'))')',
   ;3V3,
   2;SDA1, 3;SCL1, 4;GPIO_GCLK,
   ;GND,
@@ -180,12 +180,12 @@ Loopover_(`x',`ifelse(x,nul,,`A_LeftGPIO(m4Lx,patsubst(x,;,`,'))')',
   ;GND )
 #
 define A_RightGPIO {
- exec sprintf("Pin%g: line right_ plen from GPIO.ne-(0,%g)",\
+ exec sprintf("Pin%g: line right_ m4pl from GPIO.ne-(0,%g)",\
   2*(`$'1),(`$'1)*lg_pinsep)
   { "`$'3" rjust at last line.start }
   "`$'2" at last line.c above }
 #
-Loopover_(`x',`ifelse(x,nul,,`A_RightGPIO(m4Lx,patsubst(x,;,`,'))')',
+foreach_(`x',`ifelse(x,nul,,`A_RightGPIO(m4Lx,patsubst(x,;,`,'))')',
   ;5V,
   ;5V,
   ;GND,
@@ -209,17 +209,17 @@ define(`USB_C_Socket',`[
  define(`m4bht',`ifelse(`$2',,`14*lg_pinsep',`$2')')dnl
 #
  Base: box wid m4bwid ht m4bht rad 5/3*lg_pinsep
- plen = ifelse(`$4',,`6*L_unit',`$4')
+ m4pl = ifelse(`$3',,`6*L_unit',`$3')
 #
- Loopover_(`x',
+ foreach_(`x',
   `B`'eval(13-m4Lx): dnl
-  line left_ plen from Base.n-(m4bwid/2,(m4Lx+0.5)*lg_pinsep)
+  line left_ m4pl from Base.n-(m4bwid/2,(m4Lx+0.5)*lg_pinsep)
    {"x" ljust at last line.start}',
   GND, RX1`'svg_it(+), RX1`'svg_it(-), VBUS, SBU2, D`'svg_it(-),
   D`'svg_it(+), CC2, VBUS, TX2`'svg_it(-), TX2`'svg_it(+), GND)
 #
- Loopover_(`x',
-  `A`'m4Lx: line right_ plen from Base.n+(m4bwid/2,-(m4Lx+0.5)*lg_pinsep)
+ foreach_(`x',
+  `A`'m4Lx: line right_ m4pl from Base.n+(m4bwid/2,-(m4Lx+0.5)*lg_pinsep)
    {"x" rjust at last line.start}',
   GND, TX1`'svg_it(+), TX1`'svg_it(-), VBUS, CC1, D`'svg_it(+),
   D`'svg_it(-), SBU1, VBUS, RX2`'svg_it(-), RX2`'svg_it(+), GND)
@@ -235,26 +235,26 @@ define(`HDMI_micro',`[
   then right m4bwid/3 down m4bwid/3 \
   then down m4bht-2*m4bwid/3 then down m4bwid/3 left m4bwid/3 \
   then left m4bwid*2/3 then to Here]
- plen = ifelse(`$4',,`6*L_unit',`$4')
+ m4pl = ifelse(`$3',,`6*L_unit',`$3')
 #
- Loopover_(`x',
-  `Pin`'m4Lx: line left_ plen from Base.nw-(0,m4bwid/3+(m4Lx-1/2)*lg_pinsep)
+ foreach_(`x',
+  `Pin`'m4Lx: line left_ m4pl from Base.nw-(0,m4bwid/3+(m4Lx-1/2)*lg_pinsep)
    {"x" ljust at last line.start}
    "m4Lx" at last line.c above',
   HPD, UTILITY, D2`'svg_it(+), D2_SH, D2`'svg_it(-),
   D1`'svg_it(+), D1_SH, D1`'svg_it(-),D0`'svg_it(+), D0_SH,
   D0`'svg_it(-), CLK`'svg_it(+), CLK_SH, CLK`'svg_it(-),
   CEC, GND, SCL, SDA,svg_it(+)5V)
-L1: line from Base.nw+(m4bwid*2/3-lg_pinsep,0) up plen
+L1: line from Base.nw+(m4bwid*2/3-lg_pinsep,0) up m4pl
  svg_rot(90,"21",at last line.c +(-4bp__,0))
  svg_rot(90,"SH2",at last line.start + (4bp__,-8bp__))
- line from Base.nw+(m4bwid*2/3-2*lg_pinsep,0) up plen
+ line from Base.nw+(m4bwid*2/3-2*lg_pinsep,0) up m4pl
  svg_rot(90,"20",at last line.c+(-4bp__,0))
  svg_rot(90,"SH1",at last line.start + (4bp__,-8bp__))
- line from Base.sw+(m4bwid*2/3-lg_pinsep,0) down plen
+ line from Base.sw+(m4bwid*2/3-lg_pinsep,0) down m4pl
  svg_rot(90,"23",at last line.c+(-4bp__,0))
  svg_rot(90,"SH4",at last line.start + (4bp__,14bp__))
- line from Base.sw+(m4bwid*2/3-2*lg_pinsep,0) down plen
+ line from Base.sw+(m4bwid*2/3-2*lg_pinsep,0) down m4pl
  svg_rot(90,"22",at last line.c+(-4bp__,0))
  svg_rot(90,"SH3",at last line.start + (4bp__,14bp__))
 #
@@ -283,13 +283,13 @@ define(`DIP_chip_outline',
                        type=I|Q;      (default I for uniform-length pins;
                                        Q: staggered) '
 define(`DIP',`[ pinct= ifelse(`$1',,8,`$1')
- Loopover_(`Z',`pushkey_(`$2',patsubst(Z,:.*),patsubst(Z,.*:))',
+ foreach_(`Z',`pushkey_(`$2',patsubst(Z,:.*),patsubst(Z,.*:))',
    bodywid: 5*L_unit,
    bodylen: m4pinpitch*int(pinct/2+0.5),
    pinpitch:2*L_unit,
    pinwid:  1.2*L_unit,
    pinlen:  L_unit)
- Loopover_(`Z',`pushkey_(`$2',patsubst(Z,:.*),patsubst(Z,.*:),N)',
+ foreach_(`Z',`pushkey_(`$2',patsubst(Z,:.*),patsubst(Z,.*:),N)',
    direct:U,
    type:I)
  setdir_(m4direct,U)
@@ -307,5 +307,60 @@ define(`DIP',`[ pinct= ifelse(`$1',,8,`$1')
  `$3'; resetdir_
  popdef(`m4bodywid',`m4bodylen',`m4pinpitch',`m4pinwid',`m4pinlen',`m4direct',
         `m4type') ]'))
+
+                           `There is more than one way to draw an IC and
+                            label its pins; here is one:'
+
+                           `LT3724( keys ) IC in a [] block
+                            keys: pinsep=expr; (svg_baselineskip*2.5)
+                                  pincount=expr; (8 per side)
+                                  hght=expr; ((pincount+1)*pinsep)
+                                  wdth=expr; (0.6*hght)'
+                            `8 pins per side; pin labels
+                             VIN, SHDN, CSS, BURST_EN, VFB, VC, SYNC, FSET,
+                             SGND, SENSEM, SENSEP, PGND, VCC, SW, TG, BOOST' 
+define(`LT3724',`[ pushkeys_(`$1',`pinsep:svg_baselineskip*2.5; pincount:8;
+   hght:(m4`'m4pincount+1)*m4`'pinsep; wdth:0.6*m4`'hght')dnl
+  Chip: box wid wdth ht hght shaded rgbstring(.94,.68,.76) "`LT3724'"
+  foreach_(`m4hx',`ifelse(m4hx,nil,,
+   `patsubst(m4hx,^[^:]*:): Chip.nw-(0,m4Lx*hght/(m4pincount+1))
+   "patsubst(m4hx,:.*)" ljust at Chip.nw-(0,m4Lx*hght/(m4pincount+1))')',
+  V`'svg_sub(IN):VIN, SHDN, C`'svg_sub(SS):CSS, BURST_EN,
+  V`'svg_sub(FB):VFB, V`'svg_sub(C):VC, SYNC, f`'svg_sub(SET):FSET)
+  line right_ textht*4 from SHDN+(textoffset,textht/2+2bp__)
+  foreach_(`m4hx',`ifelse(m4hx,nil,,
+   `patsubst(m4hx,^[^:]*:): Chip.se+(0,m4Lx*hght/(m4pincount+1))
+   "patsubst(m4hx,:.*)" rjust at Chip.se+(0,m4Lx*hght/(m4pincount+1))')',
+  SGND, SENSE`'svg_sup(-):SENSEM, SENSE`'svg_sup(+):SENSEP, PGND,
+  V`'svg_sub(CC):VCC, SW, TG, BOOST)
+  `$2' popdef(`m4pinsep',`m4pincount',`m4hght',`m4wdth') ]')
+
+
+                           `Here is another way to draw an IC and
+                            label its pins:'
+
+                           `LT3757( keys ) IC in a [] block
+                            keys: pinsep=expr; (svg_baselineskip*2.5)
+                                  pincount=expr; (8 per side)
+                                  hght=expr; ((pincount+1)*pinsep)
+                                  wdth=expr; (0.6*hght)'
+                            `8 pins per side; pin labels
+                             top: VIN; left: SHU, SYNC, RT, SS;
+                             right: GATE, SENSE, FBX;
+                             bottom: VC, GND, INTVCC'
+define(`LT3757',`[ pushkeys_(`$1',`pinsep:svg_baselineskip*2.5; pincount:8;
+   hght:(m4`'pincount+1)*m4`'pinsep; wdth:0.6*m4`'hght')dnl
+ Chip: box wid wdth ht hght shaded rgbstring(0.65,0.52,0.325) "`LT3757'" above
+  VIN: Chip.n; "V`'svg_sub(IN)" at VIN below
+  foreach_(`LL',`m43757label(nw,sw,ljust,patsubst(LL,:,`,'))',
+    SHU:2:"SHDN/UVLO", SYNC:5, RT:7, SS:8)
+  line from SHU+(2bp__,5bp__) right_ 24bp__
+  foreach_(`LL',`m43757label(se,ne,rjust,patsubst(LL,:,`,'))',
+    FBX:1, SENSE:3, GATE:5)
+  foreach_(`LL',`m43757label(sw,se,+(0,textht/3) above,patsubst(LL,:,`,'))',
+    VC:2:"V`'svg_sub(C)", GND:5, INTVCC:8:"INTV`'svg_sub(CC)")
+  `$2' popdef(`m4pinsep',`m4pincount',`m4hght',`m4wdth') ]')
+define(`m43757label',``$4': `$5'/(m4pincount+1) between Chip.`$1' and Chip.`$2' 
+  ifelse(`$6',,"`$4'",`$6') at `$4' `$3'')
 
 divert(0)dnl

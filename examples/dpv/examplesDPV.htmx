@@ -184,7 +184,8 @@ There are other issues:
       m4tt`'target="_blank"</g> unless
       arg 3 = B)
     <li>m4tt svgLinkString</g> as above but for strings attached to objects
-    <li> Greek and other symbols:
+    <li> Greek and other symbols (typically of the form &#nnn; so care is
+      required when used in a macro argument):
 
 <!--
   Reference:
@@ -529,6 +530,9 @@ cfig(TubediagsDPV,
       from F. Langford-Smith`,' <i>Radiotron Designers Handbook</i>`,' fourth
       edition`,' Harrison`,' NJ: Radio Corporation of America`,' 1952)
 
+cfig(LT3757DPV,
+  LT3757 controller)
+
 cfig(UNODPV,
   An Arduino UNO circuit adapted and redrawn)
 
@@ -575,7 +579,7 @@ cfig(ABlogixDPV,
   The m4tt`'Autologix</g> macro can draw inputs on the left but
       the added drawing complexity may require hand tuning with
       second-argument options: m4tt`'L</g> puts the inputs on the left`,'
-      m4tt`'R reverses their order`,' m4tt`'V</g> scans the input arguments
+      m4tt`'R</g> reverses their order`,' m4tt`'V</g> scans the input arguments
       in reverse order`,' and m4tt`'offset=</g>`'<i>value</i> displaces
       the array of inputs)
 

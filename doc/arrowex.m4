@@ -1,9 +1,10 @@
 .PS
 # arrowex.m4
+# https://tex.stackexchange.com/questions/727004/how-do-i-create-hook-arrows-in-tikz-diagram-instead-of-plain-arrows
 gen_init
 
   movewid = 1
-  moveht = 13bp__
+  moveht = 12bp__
 
   ifdpic(
    `{{ arrow -> 0 }; move; "\tt arrow -> 0" ljust }
@@ -21,8 +22,17 @@ gen_init
   {{ sarrow(,type=Plain)}; move;
    {"`\tt arrowwid=8bp\_\_; arrowht=10bp\_\_; sarrow(,type=Plain)'" ljust }}
   move down_; right_
+  {{ sarrow(,type=PP;hook=R;)}; move;
+   {"`\tt sarrow(,type=PP;hook=R;)'" ljust }}
+  move down_; right_
   {{ sarrow(,type=Open)}; move;
    {"`\tt sarrow(,type=Open)'" ljust }}
+  move down_; right_
+  {{ sarrow(,type=DI;head=colored "blue")}; move;
+   {"`\tt sarrow(,type=DI;head=colored \"blue\")'" ljust }}
+  move down_; right_
+  {{ sarrow(,type=Open;head=fill_(0))}; move;
+   {"`\tt sarrow(,type=Open;head=fill\_(0))'" ljust }}
   move down_; right_
   {{ sarrow(,type=Crow;shaft=dashed)}; move
    {"`\tt sarrow(,type=Crow;shaft=dashed)'" ljust }}

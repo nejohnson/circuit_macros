@@ -174,7 +174,8 @@ There are other issues:
       m4tt`'target="_blank"</g> unless
       arg 3 = B)
     <li>m4tt svgLinkString</g> as above but for strings attached to objects
-    <li> Greek and other symbols:
+    <li> Greek and other symbols (typically of the form &#nnn; so care is
+      required when used in a macro argument):
 
 <!--
   Reference:

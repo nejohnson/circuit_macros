@@ -80,16 +80,16 @@
   }
 
 \bfig{
+    \centerline{\getpic{Antennas}}
+    \caption{Antenna symbols
+    \src{Antennas.m4}.}
+  }
+
+\bfig{
     \centerline{\getpic{Switches}}
     \caption{The switch macros; {\tt switch(,,,L|B|D)} is a wrapper
       for {\tt lswitch}, {\tt bswitch}, and {\tt dswitch}
     \src{Switches.m4}.}
-  }
-
-\bfig{
-    \centerline{\getpic{Antennas}}
-    \caption{Antenna symbols
-    \src{Antennas.m4}.}
   }
 
 \bfig{
@@ -161,7 +161,7 @@
 \ifmpost\else\bfig{
     \centerline{\getpic{cbresistor}}
     \caption{Color-coded through-hole resistors.  All are
-      10 percent tolerance except for the last,
+      10 percent tolerance except the last,
       which illustrates 5 percent
     \src{cbresistor.m4}.}
   }\fi
@@ -245,12 +245,6 @@
     \centerline{\getpic{ex01}}
     \caption{Two simple labeled circuits
     \src{ex01.m4}.}
-  }
-
-\bfig{
-    \centerline{\getpic{ex02}}
-    \caption{Elements at obtuse angles
-    \src{ex02.m4}.}
   }
 
 \bfig{
@@ -350,9 +344,21 @@
   }
 
 \bfig{
+    \centerline{\getpic{LT3724}}
+    \caption{IC controller and auxiliary elements of a step-down converter
+    \src{LT3524.m4}.}
+  }
+
+\bfig{
     \centerline{\getpic{ex04}}
     \caption{Labels on non-manhattan elements
     \src{ex04.m4}.}
+  }
+
+\bfig{
+    \centerline{\getpic{Drive}}
+    \caption{Synchronous machine driven by variable-speed drive and rectifier
+    \src{Drive.m4}.}
   }
 
 \bfig{
@@ -360,12 +366,6 @@
     \caption{Realization of a controlled source
         (illustrating stacked element labels)
     \src{Csource.m4}.}
-  }
-
-\bfig{
-    \centerline{\getpic{Drive}}
-    \caption{Synchronous machine driven by variable-speed drive and rectifier
-    \src{Drive.m4}.}
   }
 
 \bfig{
@@ -387,9 +387,9 @@
   }
 
 \bfig{
-    \centerline{\getpic{Rectifiers}}
-    \caption{Rectifier circuits and waveforms
-    \src{Rectifiers.m4}.}
+    \centerline{\getpic{OneLine}}
+    \caption{Single line distribution diagram
+    \src{OneLine.m4}.}
   }
 
 \begin{sidewaysfigure} %\rotatebox{90}{% \begin{landscape} %ignore%
@@ -568,26 +568,21 @@
     \caption{Embellishments: the top row illustrates 
      {\tt shadowed(box|circle|ellipse|line,[at {\sl position}],{\sl keys})}
      and the second row
-     {\tt ColoredV(box|circle|ellipse,({\sl r,g,b})|(({\sl colorseq})),{\sl attributes})}
+     {\tt ColoredV(box|circle|ellipse,({\sl r,g,b})|(({\sl colorseq})),
+       {\sl attributes})}
     \src{Shadowed.m4}.}
   }\fi\fi
 
 \bfig{
-    \centerline{\getpic{ex06}}
-    \caption{Crosshatching
-    \src{ex06.m4}.}
+    \centerline{\getpic{Loglog}}
+    \caption{A graph and crosshatching example drawn using the pic language 
+    \src{Loglog.m4}.}
   }
 
 \bfig{
     \centerline{\getpic{Geometry}}
     \caption{Some geometrical constructions
     \src{Geometry.m4}.}
-  }
-
-\bfig{
-    \centerline{\getpic{Loglog}}
-    \caption{A graph drawn using the pic language 
-    \src{Loglog.m4}.}
   }
 
 \ifmpost\else\ifpostscript\else\bfig{

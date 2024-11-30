@@ -56,7 +56,7 @@ define(`HeaderPin',`
 
 define(`ATMEGA16U2',`[
   Chip: box wid 10*lg_pinsep ht 25*lg_pinsep
-  Loopover_(`x',
+  foreach_(`x',
    `Arightpin(patsubst(x,;,`,'))',
    6;PD0, 7;PD1, 8;PD2, 9;PD3, 10;PD4, 11;PD5, 12;PD6, 13;PD7,
    131;nul,
@@ -64,7 +64,7 @@ define(`ATMEGA16U2',`[
    132;nul,
    133;nul,
    14;PB0, 15;PB1, 16;PB2, 17;PB3, 18;PB4, 19;PB5, 20;PB6, 21;PB7)
-  Loopover_(`x',
+  foreach_(`x',
    `Aleftpin(patsubst(x,;,`,'))',
    33;PAD,
    100;nul,
@@ -91,14 +91,14 @@ define(`Arightpin',`move to Chip.se+(0,m4Lx*lg_pinsep)
 
 define(`ATMEGA328P',`[
   Chip: box wid 10*lg_pinsep ht 23*lg_pinsep
-  Loopover_(`x',
+  foreach_(`x',
    `Arightpin(patsubst(x,;,`,'))',
    2;PD0, 3;PD1, 4;PD2, 5;PD3, 6;PD4, 11;PD5, 12;PD6, 13;PD7,
    100;nul,
    23;PC0, 24;PC1, 25;PC2, 26;PC3, 27;PC4, 28;PC5,
    101;nul,
    14;PB0, 15;PB1, 16;PB2, 17;PB3, 18;PB4, 19;PB5)
-  Loopover_(`x',
+  foreach_(`x',
    `Aleftpin(patsubst(x,;,`,'))',
    201;nul, 202;nul, 203;nul, 204;nul, 205;nul, 206;nul, 207;nul, 208;nul,
    209;nul,
@@ -204,7 +204,7 @@ divert(0)dnl
 USB: [ K: box invis wid dimen_/2 ht 5*lg_pinsep
   "USB" rjust at K.e
   line thick 1.5 from K.nw to K.ne then to K.se then to K.sw
-  Loopover_(`x',
+  foreach_(`x',
    `Pin`'m4Lx: K.ne-(0,m4Lx/5*K.ht)
     "x" at Pin`'m4Lx ljust above',
    1 XUSB, 2 D`'svg_it(-), 3 D`'svg_it(+), 4 UGND)
@@ -282,7 +282,7 @@ USB: [ K: box invis wid dimen_/2 ht 5*lg_pinsep
    continue to (Here,ICSP1.P2.end) then to ICSP1.P2.end
    line from ICSP1.P5.end down 2*del; continue to (TPPB6.x+2*del,Here.y)
    TRESET2: Here
-   continue to (Here.x,D3.end.y+del) then to (RN1C.end.x-2.5*del,D3.end.y+del)
+   continue to (Here.x,D3.end.y+del) then to (RN1C.end.x-2*del,D3.end.y+del)
    continue to (Here,U3.Pin24) then to U3.Pin24.end
   G4: ground(at ICSP1.P6.end,,E); {"GND" at last line.c below }
    line from ICSP1.P4.end right del then up U3.Pin16.y-ICSP1.P4.y \

@@ -141,7 +141,7 @@ movewid = 0.25
         "svg_tt(`circle=\"M\")')" ljust}
     move right_
     dswitch(,,WBcDIGC,circle="M")
-      {"svg_tt(`(,,WBcDIGC,')" ljust at last line.start+(0,-15bp__) \
+      {"svg_tt(`(,,WBcDIGC,')" wid 72bp__ ljust at last line.start+(0,-15bp__) \
         "svg_tt(`circle=\"M\")')" ljust}
     }
 

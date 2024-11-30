@@ -82,7 +82,7 @@ This section describes the basic process of adding circuit diagrams to
 \latex documents to produce postscript or pdf files.  On some operating
 systems, project management software with graphical interfaces can
 automate the process, but the steps can also be performed by a script,
-makefile, or by hand for simple documents as described in~\SR{Quickstart:}.
+makefile, or for simple documents, by hand as described in~\SR{Quickstart:}.
 
 The diagram source file is processed as illustrated in
 \FR{Flowdiag}.  A configuration file is read by \Mfour,
@@ -130,11 +130,12 @@ labeled circuits.
 %  \vspace*{-\baselineskip}%
    \caption{The file {\tt quick.m4} and resulting diagram.
      There are several ways of drawing the same picture; for example,
-      nodes (example: {\tt Origin: Here}) can be defined and circuit branches
-      drawn between them; or absolute coordinates can be used (e.g.,
-      {\tt source(up\_ from (0,0) to (0,0.75))} ).  Element sizes
-      can be varied and non-two-terminal elements included (\FR{QTrans})
-      as described in later sections.\label{quick}}%
+     nodes can be defined (examples: {\tt Origin:$\;$(0,0)} or {\tt
+     Northwest:$\;$Origin+(0,elen\_)}) and circuit branches drawn between them;
+     or absolute coordinates can be used (e.g., {\tt source(up\_
+     from (0,0) to (0,0.75))} ).  Element sizes can be varied and
+     non-two-terminal elements included (\FR{QTrans}) as described in
+     later sections.\label{quick}}%
    \end{figure}
 
 \subsubsection{\protect{Using \Mfour}%
@@ -211,7 +212,7 @@ The effect of the second \Mfour command above is shown in \FR{ConfigA}.
      {\tt m4 pstricks.m4 quick.m4 > quick.pic}.
    \label{ConfigA}}
    \end{figure}
-Configuration files {\tt pstricks.m4} or {\tt pgf.m4}
+Configuration files {\tt pstricks.m4} and {\tt pgf.m4}
 cause library {\tt libgen.m4}
 to be read, thereby defining the macro {\tt cct\_init}.
 The diagram source file is then read and
@@ -337,7 +338,7 @@ This method processes the picture source each time \latex is run, so for
 large documents containing many diagrams, the \verb|\mtotex|
 lines could be commented out after debugging the corresponding graphic.
 A derivative of this method that allows the insertion of
-\pic code into a \Tikz picture is described in \SR{Tikzwithpic:}.
+\pic-produced code into a \Tikz picture is described in \SR{Tikzwithpic:}.
 
 \item
 It might be convenient for the source of small diagrams to be part
@@ -498,7 +499,7 @@ circular graph nodes, for example.  Otherwise
 \noindent
 truncates the line by {\tt x} at the start and {\tt y} at the end.
 
-Any of the above means of specifying line (or arrow) direction and length
+Any of the above means of specifying line direction and length
 will be called a \linespec.
 
 Lines can be concatenated to create multsegmented objects.
@@ -1740,7 +1741,7 @@ The first argument of both macros establishes the drawing direction.
 \begin{figure}[H]
    \input JackMan
    \vspace{-1ex}
-   \caption{The {\tt jack(U|D|L|R|{\sl degrees}, {\sl chars})}
+   \caption{The {\tt jack(U|D|L|R|{\sl degrees}, {\sl chars} [;{\sl keys}])}
     and {\tt plug(U|D|L|R|{\sl degrees},[2|3][R])} components
     and their defined points.}
    \label{Jack}
@@ -3022,38 +3023,53 @@ to equal {\tt ({\sl expression})}; if the substring is not found, {\tt
 m4wdth} is given the default value {\tt (dimen\_*2).} The enclosing
 parentheses are omitted if the fourth argument of {\tt pushkey\_} is
 nonblank as would be required if {\tt m4wdth} were to be non-numeric.
-Argument 1 can contain several such substrings separated by semicolons.
+%Argument 1 can contain several such substrings separated by semicolons.
 
 In addition, the macro
 
 {\tt pushkeys\_({\sl string, keysequence})}
 
 \noindent
-applies {\tt pushkey\_()} multiple times to its {\sl keysequence}
+applies {\tt pushkey\_()} to each of the terms of its {\sl keysequence}
 (second) argument.
-Each term of the second argument consists of the rightmost three
-arguments of {\tt pushkey\_} separated by the colons (:) rather than commas.
-
-%For example, suppose that a macro contains the line
-%
-%{\tt pushkeys\_(`\$1', wdth:dimen\_/2; type::N)}
-%
-%\noindent
-%and is invoked as {\tt {\sl macro}(type=Basic;wdth=0.2, $\ldots$)}.
-%The first argument is scanned, resulting in
-%{\tt m4wdth} defined to be
-%{\tt (0.2)} and {\tt m4type} to be {\tt Basic}.
+Each term of the semicolon-separated second argument sequence
+consists of the rightmost three
+arguments of {\tt pushkey\_} separated by colons (:) rather than commas.
+Normal good practice cancels pushed key definitions at macro exit,
+for example,
+{\tt popdef(\LQ{}m4{}{\sl string1}\RQ,\LQ{}m4{}{\sl string2}\RQ, \ldots ).}
 
 The macros {\tt setkey\_()} and {\tt setkeys\_()} are similar to
 {\tt pushkey\_()} and {\tt pushkeys\_()} respectively but use the
 m4 {\tt define} command rather than {\tt pushdef}.
 
-For example, the macro
+For example, consider the elementary example of a custom box macro:
+
+\begin{verbatim}
+define(`custombox',
+`pushkeys_(`$1',wdth:boxwid:; hgt:boxht:; name::N; text::N)
+ ifelse(m4name,,,m4name:) box wid m4wdth ht m4hgt ifelse(m4text,,,"m4text")
+ popdef(`m4wdth',`m4hgt',`m4name',`m4text')')
+\end{verbatim}
+
+Then {\tt custombox(wdth=2; name=B1; text=Hello)}
+first causes the macros {\tt m4wdth, m4hgt, m4name,} and {\tt m4text}
+to be created, with values {\tt (2), (boxht), B1,} and {\tt Hello}
+respectively, and {\tt custombox} evaluates to
+
+{\tt B1:\ box wid (2) ht (boxht) "Hello"}.
+
+%The key prefix {\tt m4} of the automatically created parameter macros can be
+%redefined if necessary since it is given in the distribution by the line
+%{\tt define(`key\_prefix',`m4')}.
+
+As another example, the macro
 {\tt sarrow({\sl linespec}, {\sl keys})}
 can generate the custom arrows shown below the three native arrows
 in \FR{arrowex}.  The defined keys are
- {\tt type=}; {\tt lgth=}; {\tt wdth=}; {\tt shaft=}; and {\tt head=}. 
-Many variations of these arrowheads are possible.
+ {\tt type=}; {\tt wdth=}; {\tt lgth=};
+ {\tt shaft=}; {\tt head=}; {\tt hook=}; and {\tt name=}. 
+Many variations of these arrowheads could be created by adding keys.
 \begin{figure}[H]
    \input arrowex
    \caption{The three \dpic native arrows and others generated by
@@ -3061,26 +3077,8 @@ Many variations of these arrowheads are possible.
    \label{arrowex}
    \end{figure}
 
-As another example, consider the elementary example of a custom box macro:
 
-\begin{verbatim}
-define(`custombox',
-`pushkeys_(`$1',wdth:boxwid:; hgt:boxht:; label::N; text::N)
- ifelse(m4label,,,m4label:) box wid m4wdth ht m4hgt "m4text" ')
-\end{verbatim}
-
-Then {\tt custombox(wdth=2; label=B1; text=Hello)}
-first causes the macros {\tt m4wdth, m4hgt, m4label,} and {\tt m4text}
-to be created, with values {\tt (2), (boxht), B1,} and {\tt Hello}
-respectively, and {\tt custombox} evaluates to
-
-{\tt B1:\ box wid (2) ht (boxht) "Hello"}.
-
-The key prefix {\tt m4} of the automatically created parameter macros can be
-redefined if necessary since it is given in the distribution by the line
-{\tt define(`key\_prefix',`m4')}.
-
-
+\enlargethispage{\baselineskip}
 \xection{Interaction with \latex\label{Interaction:}}
 The sizes of typeset labels and other \tex boxes are generally unknown
 prior to processing the diagram by \latex.
@@ -3331,7 +3329,7 @@ the rotation of text by \PSTricks postprocessing is illustrated by the file
 which contains both horizontal text and text rotated $90^\circ$ along the
 vertical line.
 This rotation of text is also implemented by the macro
-{\tt rs\_boxs([angle={\sl degrees};] {\sl text}[,{\sl expr, expr $\ldots$}])},
+{\tt rs\_box([angle={\sl degrees};] {\sl text}[,{\sl expr, expr $\ldots$}])},
 which is similar
 to {\tt s\_box} but rotates its argument by~$90^\circ,$ a default angle
 that can be changed by preceding invocation with
@@ -3605,6 +3603,8 @@ to modify them.
 Maintaining reasonable compatibility with both \gpic\ and \dpic
 and, especially, with different postprocessors, has
 resulted in some macros becoming more complicated than is preferable.
+Furthermore, some of the newer macros make use of \dpic\ facilities
+not available with \gpic.
 
 Here are some hints, gleaned from experience and from comments I have
 received.

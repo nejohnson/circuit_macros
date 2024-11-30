@@ -1,7 +1,7 @@
 divert(-1)
    svg.m4                       Initialization for svg output.
 
-* Circuit_macros Version 10.6, copyright (c) 2024 J. D. Aplevich under     *
+* Circuit_macros Version 10.7, copyright (c) 2024 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -77,6 +77,7 @@ Some fairly safe choices: Arial, Helvetica, Times, Courier, Verdana, Georgia,
   Palatino, Garamond, Bookman, Cursive, Trebuchet MS, Arial Black, Impact.
 '
                           `svgfontratio(fontname)
+
                            reasonable dptextratio values for common fonts'
 define(`svgfontratio',`ifinstr(
 `$1',Times,0.66,
@@ -95,6 +96,8 @@ define(`svgfontratio',`ifinstr(
 `$1',Arial Black,0.71,
 `$1',Impact,0.79,
 dptextratio)')
+
+define(`svg_baselineskip',`(textht/svgfontratio)')
 
 `see http://www.ascii.cl/htmlcodes.htm
  and http://webdesign.about.com/od/localization/l/blhtmlcodes-gr.htm'

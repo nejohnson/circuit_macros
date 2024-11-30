@@ -86,7 +86,8 @@ CCTDPV = \
  ex01DPV.svg ex02DPV.svg ex03DPV.svg ex04DPV.svg ex05DPV.svg ex06DPV.svg \
  ex08DPV.svg ex09DPV.svg ex10DPV.svg ex11DPV.svg ex12DPV.svg \
  ex15DPV.svg ex16DPV.svg ex18DPV.svg ex21DPV.svg \
- expDPV.svg fetDPV.svg graysurfDPV.svg keyboardDPV.svg lcctDPV.svg \
+ expDPV.svg fetDPV.svg graysurfDPV.svg keyboardDPV.svg \
+ lcctDPV.svg LT3757DPV.svg \
  pwrsupplyDPV.svg quickDPV.svg randomDPV.svg recycleDPV.svg relaycoilDPV.svg \
  roseDPV.svg sfgDPV.svg shapesDPV.svg SmithchartDPV.svg paletteDPV.svg \
  thyristorDPV.svg ujtDPV.svg UNODPV.svg wormDPV.svg XORDPV.svg Np.svg
