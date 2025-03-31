@@ -8,6 +8,9 @@
   sources have LaTeX formatting replaced by svg macros from configuration
   file svg.m4 for font manipulation and special characters.
 
+  Type "make paletteDPV.svg" in this directory to generate a file of elements
+  that can be manipulated by Inkscape.
+
   The source files consist of the .m4 diagram sources and
   examplesDPV.htmx which is processed through m4 by the Makefile to
   produce examplesDPV.html.

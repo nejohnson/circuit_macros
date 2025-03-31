@@ -27,6 +27,8 @@ QLATEX = latex -interaction=batchmode
 # M4LIBS = svg.m4 windows.m4
 # DPIC = ../dpic/bison/distsrc/Windows/dpic
 
+TR = | tr '!' '\134'
+
 .SUFFIXES: .pic .svg .m4 .xsvg
 .pic.svg:
 	$(DPIC) -v $*.pic > $*.svg
@@ -39,12 +41,11 @@ QLATEX = latex -interaction=batchmode
 	touch F_$*.dim
 	$(M4) pgf.m4 F_$*.dim $*.m4 > $*.pic
 	$(DPIC) -g $*.pic >> $*.tex
-#	echo "\documentclass[crop,tikz,multi=false]{standalone}" > F_$*.tex
-	echo "\documentclass[tikz]{standalone}" > F_$*.tex
-	echo "\usepackage{boxdims,siunitx,amssymb}" >> F_$*.tex
-	echo "\begin{document}" >> F_$*.tex
-	echo "\input $*.tex" >> F_$*.tex
-	echo "\end{document}" >> F_$*.tex
+	echo "!documentclass[tikz]{standalone}" $(TR)> F_$*.tex
+	echo "!usepackage{boxdims,siunitx,amssymb}" $(TR)>> F_$*.tex
+	echo "!begin{document}" $(TR)>> F_$*.tex
+	echo "!input $*.tex" $(TR)>> F_$*.tex
+	echo "!end{document}" $(TR)>> F_$*.tex
 	pdf$(QLATEX) F_$*
 	$(M4) pgf.m4 F_$*.dim $*.m4 > $*.pic
 	$(DPIC) -g $*.pic >> $*.tex
@@ -77,7 +78,7 @@ CCTDPV = \
  MultiplexerDPV.svg \
  NLGDPV.svg NPDTDPV.svg NportDPV.svg OpampDPV.svg OptoisoDPV.svg \
  PconnDPV.svg PlateDPV.svg PushPullDPV.svg QuantumDPV.svg \
- RectifiersDPV.svg RelayDPV.svg ResistorsDPV.svg RotboxDPV.svg\
+ RectifiersDPV.svg Reg723DPV.svg RelayDPV.svg ResistorsDPV.svg RotboxDPV.svg\
  SchottkyDPV.svg SevensegmentDPV.svg ShiftRDPV.svg SierpinskiDPV.svg \
  SixpoleDPV.svg SourcesDPV.svg Spec555DPV.svg SwitchesDPV.svg \
  TTLnandDPV.svg TgateDPV.svg ThreeDPV.svg \
@@ -119,6 +120,13 @@ examplesDPVs.html: examplesDPVs.htmx
 
 SED = sed -e '/^\%/d'
 TEST = test
+
+tst1:
+	@if test -f test.pic; then printf "\n\nUsage: make clean tst\n\n"; exit 1;fi
+	m4 $(M4LIBS) test.m4 | $(SED) > test.pic
+	$(DPIC) -v $(TEST).pic > $(TEST).svg
+	make tstDPV.html
+
 tst:
 	@if test -f test.pic; then printf "\n\nUsage: make clean tst\n\n"; exit 1;fi
 	m4 $(M4LIBS) test.m4 | $(SED) > test.pic
@@ -175,4 +183,4 @@ clean:
 	@printf "\n"
 
 clobber: clean
-	rm -f test.m4
+	rm -f test.m4 paletteDPV.svg

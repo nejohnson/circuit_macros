@@ -25,7 +25,8 @@ PICTEX = \
   VariableMan.tex WindingsMan.tex Workflow.tex XformMan.tex \
   arrowex.tex \
   bitr.tex bi_trans.tex bistableMan.tex \
-  currents.tex eboxdims.tex fbfilter.tex fetMan.tex heaterMan.tex \
+  currents.tex eboxdims.tex fbfilter.tex fetMan.tex \
+  heaterMan.tex heatsinkMan.tex \
   lrarrows.tex MoreTableMan.tex mplex.tex opampex.tex quick.tex \
   sampleIC.tex stringdims.tex thyristorMan.tex ujtMan.tex \
   woodchips.tex

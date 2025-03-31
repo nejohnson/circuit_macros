@@ -10,7 +10,7 @@ flowcharts, picture overlay, ASME Y14.5' >
 <link rel="shortcut icon" href="../Circuit_macros.ico" type="image/x-icon" />
 </HEAD>
 
-`<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HRS8TQGRE8"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -18,7 +18,7 @@ flowcharts, picture overlay, ASME Y14.5' >
   gtag('js', new Date());
 
   gtag('config', 'G-HRS8TQGRE8');
-</script>'
+</script>
 
 
 <!-- m4 macros: ------------------------------------------------------------

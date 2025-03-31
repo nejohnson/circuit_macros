@@ -474,8 +474,10 @@ cfig(ex12DPV,
    A CMOS NAND gate`,' a test circuit`,' and an XMOSFET example)
 
 cfig(pwrsupplyDPV,
-  An elementary power supply circuit with colored elements`,'
-      and a multiple-winding transformer with 3-phase rectifier)
+  An unregulated power supply)
+
+cfig(Reg723DPV,
+  A 723 regulator circuit)
 
 cfig(TTLnandDPV,
    TTL NAND gate illustrating a transistor with multiple emitters)

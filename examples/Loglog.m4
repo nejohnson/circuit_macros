@@ -93,12 +93,12 @@ G: box invis wid 1i ht F.ht
   ell = F.ht-0.6i
   r = 0.3i
   offset = 8bp__
-  hatch = 0.1i
-  dhs = hatch * sqrt(2)
+  pitch = 0.1i
+  dhs = pitch * sqrt(2)
   qmell = F.ht - ell
   kwid = F.wid-qmell-r
 
-  hatchbox(wid G.e.x-F.w.x ht F.ht,hatch) with .sw at F.sw
+  hatchbox(wid G.e.x-F.w.x ht F.ht,pitch) with .sw at F.sw
   box invis fill_(1) ht ell wid E.e.x-F.w.x with .nw at F.nw
 
   box wid G.e.x-F.w.x ht F.ht with .sw at F.sw thick linethick*3/2
@@ -114,13 +114,13 @@ G: box invis wid 1i ht F.ht
     "$t$" at (B`'T,B.n) + (-offset/2,offset)
     sprintf("$\overbrace{\phantom{\hbox to %gin{}}}^{\hbox{$k$}}$",kwid/scale) \
       at B.nw + (kwid/2,0) above
-    hatchbox(wid kwid ht ell,hatch,,90) with .nw at B.nw
+    hatchbox(wid kwid ht ell,pitch,,90) with .nw at B.nw
     line from B.ne to B.se thick linethick*3/2
    ',F,E)
 
   line from (G.w,ET) right G.wid
   line from ET + (0,r) left ET.x-E.w.x
-  hatchbox(wid r ht r,hatch,,0) with .se at ET
+  hatchbox(wid r ht r,pitch,,0) with .se at ET
 
   "$q$" at F.sw + (-offset,offset/3)
   "$\ell$" at (F.w,FT) + (-offset,offset/3)

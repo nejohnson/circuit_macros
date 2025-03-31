@@ -10,18 +10,18 @@ define(`NL',`; move down $1; right_')
    {source(,I) ; move ; "`source(,I)'" ljust} NL
    {C:source(,i) ; move ; "`source(,i)'" ljust} NL
    {D:source(,ti) ; move ; "`source(,ti)'" ljust} NL
+   {source(,dci) ; move ; "`source(,dci)'" ljust} NL
    {source(,ii) ; move ; "`source(,ii)'" ljust} NL
    {source(,V) ; move ; "`source(,V)'" ljust} NL
    {source(,v) ; move ; "`source(,v)'" ljust} NL
    {source(,tv) ; move ; "`source(,tv)'" ljust} NL
+   {source(,dcv) ; move ; "`source(,dcv)'" ljust} NL
    {source(,SC) ; move ; "`source(,SC)'" ljust} NL
    {source(,AC); move ; "`source(,AC)'" ljust} NL
    {source(,X) ; move ; "`source(,X)'" ljust} NL
    {source(,G) ; move ; "`source(,G)'" ljust} NL
    {source(,Q) ; move ; "`source(,Q)'" ljust} NL #(0.3)
    {source(,F) ; move ; "`source(,F)'" ljust} NL
-   {geiger(,,,,fill_(0.9)); move;
-     "`geiger(,,,,'" ljust "`fill_(0.9))'" ljust} NL
 }
    move right_ 2.0
 
@@ -59,6 +59,8 @@ define(`NL',`; move down $1; right_')
    {consource(,tv) ; move ;  "`consource(,tv)'" ljust} NL(0.3)
    {proximity ; move ;
      "`proximity'" ljust "` = consource(,P)'" wid 80bp__ ljust} NL(0.35)
+   {geiger(,,,,fill_(0.9)); move;
+     "`geiger(,,,,'" ljust "`fill_(0.9))'" ljust} NL
 
  command "</g>" # end font
 .PE

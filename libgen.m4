@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 10.7, copyright (c) 2024 J. D. Aplevich under     *
+* Circuit_macros Version 10.8, copyright (c) 2025 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -192,7 +192,7 @@ define(`latexcommand',
    `$2')')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 10.7: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 10.8: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -481,8 +481,7 @@ define(`Intersect_',`intersect_($1.start,$1.end,$2.start,$2.end)')
                                `intersect_(Start1,End1,Start2,End2)
                                 Intersection of lines joining named positions'
 define(`intersect_',`((($3.x-$1.x)*($3.y-$4.y)-($3.y-$1.y)*($3.x-$4.x))/\
-   (($2.x-$1.x)*($3.y-$4.y)-($2.y-$1.y)*($3.x-$4.x))\
-   between `$1' and `$2')')
+   (($2.x-$1.x)*($3.y-$4.y)-($2.y-$1.y)*($3.x-$4.x)) between `$1' and `$2')')
 
                                `Dashed line drawn in detail (dpic only)
                                 dashline(
@@ -697,10 +696,30 @@ define(`RRot_',`Here+(Rot_($1,$2))')
 define(`vscal_',`prod_($1,$2),prod_($1,$3)')
                                 Relative position
 define(`rpos_',`Here+`$1'')
-                                Absolute and relative vector determined by
-                                current direction numbers
+                                Absolute vector determined by current
+                                direction numbers
+
+define(`robustcode_',0)         Choose robust or terse code
+ifelse(robustcode_,0,`
+                                This provides the cleanest code for
+                                debug but can cause problems when inside
+                                a dpic loop:
 define(`vec_',
  `(sum_(prod_($1,m4a_),prod_($2,m4c_)),sum_(prod_($1,m4b_),prod_($2,m4d_)))')
+',
+`
+                                This is most robust when mixed with pure
+                                pic code, at the expense of long expressions
+                                that are more complicated for debug:
+define(`vec_',`vec_r($@)')
+')
+                                Force robust code for use in pic loops:
+define(`vec_r',
+ `(((`$1')*cos(rp_ang)-(`$2')*sin(rp_ang)),\
+   ((`$1')*sin(rp_ang)+(`$2')*cos(rp_ang)))')
+define(`rvec_r',`Here+vec_r($1,$2)')
+
+                                Relative vector
 define(`rvec_',`Here+vec_($1,$2)')
 
                                 Sine and cosine of integer degrees with
@@ -962,7 +981,7 @@ define(`f_box',`box ifelse(`$2',,
 define(`dotrad_',(0.02*scale))
 define(`dot',`[ define(`m4ft',`ifelse(`$3',,0,(`$3'))')dnl
   pushkeys_(`$2',`rad:m4nul:N;circle:fill_(m4ft):N')dnl
-  ifelse(m4rad,m4nul,`popdef(`m4rad')pushdef(`m4rad',
+  ifelse(m4rad,m4nul,`poppushdef(`m4rad',
    `ifinstr(`$2',=,`dotrad_',`ifelse(`$2',,`dotrad_',(`$2'))')')')dnl
   ifdef(`r_',`rgbfill(r_+(1-r_)*m4ft, g_+(1-g_)*m4ft, b_+(1-b_)*m4ft,
     circle rad m4rad )',
@@ -1035,63 +1054,52 @@ define(`shadowed',`define(`m4object',`ifelse(`$1',,box,`$1')')dnl
   popdef(`m4attrib',`m4rad',`m4shadowthick',`m4shadowcolor',`m4shadowangle') ')
 
                                `hatchbox(boxspec,hatchsep,hatchspec,angle)
+                                Hatched manhattan box in a [] block
                                   or
                                 hatchbox(keys)
-                                Manhattan box with hatching at angle degrees
+                                Box in current direction (or boxdir) with
+                                  hatching at angle degrees relative to boxdir
                                 keys:
                                   wid=expr;
                                   ht=expr;
                                   box=attributes; (e.g. dashed outline "color")
-                                  fillcolor="color"|(r,g,b);
                                   hatchsep=expr;
                                   hatchspec=attributes;
-                                  angle=expr; '
-define(`hatchbox',`[
-   pushkeys_(`$1',`wid:boxwid:N; ht:boxht:N; box::N;fillcolor::N;
-     hatchsep:0.075*scale; hatchspec::N; angle:45')
-  b = ifelse(`$4',,m4angle,`$4')
-  a = pmod((ifelse(b,,45,b)+90),180)-90
-  if a >=0 then { B: box ifinstr(`$1',=,`wid m4wid ht m4ht m4box dnl
-    ifelse(m4fillcolor,,,m4colorfix(shaded,m4fillcolor))',
-    invis `$1') with .nw at (0,0) } \
-  else { B: box ifinstr(`$1',=,`wid m4wid ht m4ht m4box dnl
-    ifelse(m4fillcolor,,,m4colorfix(shaded,m4fillcolor))',
-    invis `$1') with .sw at (0,0) }
-  ds = m4hatchsep
+                                  angle=degrees;
+                                  boxdir=degrees; '
+define(`hatchbox',`[ pushkeys_(`$1',`wid:boxwid:N; ht:boxht:N; box::N;
+     hatchsep:m4`'ht*3/20; hatchspec:`$3':N; boxdir:rp_ang*rtod_; angle:45;')
+  m4_b = ifelse(`$4',,m4angle,`$4')
+  m4_a = pmod((ifelse(m4_b,,45,m4_b)+90),180)-90 # 1st or 4th quadrant
+  B: box wid m4wid ht m4ht ifinstr(`$1',=,,`$1') invis with .c at (0,0)
+  setdir_(ifinstr(`$1',=,m4boxdir))
+  Bx: rotbox(B.wid,B.ht,ifinstr(`$1',=,m4box,`$1')) with .C at B.c
+  m4_hs = ifelse(`$2',,m4hatchsep,`$2')
   ifelse(m4hatchspec,,`thicktemp = linethick; thinlines_')
-  ca = cosd(a); sa = sind(a)
-  if abs(a) < 0.1 then { for y = ds to B.ht by ds do {
-    line from B.nw-(0,y) to B.ne-(0,y) } } \
-  else { if abs(abs(a)-90) < 0.1 then { for x = ds to B.wid by ds do {
-    line from B.nw+(x,0) to B.sw+(x,0) } } \
-  else { d = min(B.wid,B.ht)/5
-    if a>=0 then { T: B.nw
-      for lp=1 to 0 by -1 do { T: T+(ds*sa,-ds*ca); Q: T+(ca*d,sa*d)
-        S: (0,intersect_(T,Q,B.nw,B.sw).y)
-        if (-S.y) > B.ht then { S: (intersect_(T,Q,B.sw,B.se).x,-B.ht) }
-        F: (intersect_(T,S,B.nw,B.ne).x,0)
-        if F.x > B.wid then { F: (B.wid,intersect_(T,S,B.ne,B.se).y) }
-        lp=((-F.y)<=B.ht && F.x<=B.wid)
-        # Use this with dpic-2017.08.24 or later:
-        line from S*lp to F*lp m4hatchspec
-        }
-    } else { T: B.sw
-      for lp=1 to 0 by -1 do { T: T+(-ds*sa,ds*ca); Q: T+(-ca*d,-sa*d)
-        S: intersect_(T,Q,B.nw,B.sw)
-        if S.y > B.ht then { S: (intersect_(T,Q,B.nw,B.ne).x,B.ht) }
-        F: intersect_(T,S,B.sw,B.se)
-        if F.x > B.wid then { F: (B.wid,intersect_(T,S,B.ne,B.se).y) }
-        lp=(F.y<=B.ht && F.x<=B.wid)
-        # Use this with dpic-2017.08.24 or later:
-        line from S*lp to F*lp `$3'
-        line from S*lp to F*lp m4hatchspec
-        }
-      } } }
+  m4_ca = cosd(m4_a); m4_sa = sind(abs(m4_a))
+  if abs(m4_a) < 0.1 then { for y = m4_hs to B.ht by m4_hs do {
+    U: B.nw-(0,y); V: B.ne-(0,y)
+    line from vec_(U.x,U.y) to vec_(V.x,V.y) m4hatchspec } } \
+  else { if abs(abs(m4_a)-90) < 0.1 then { for x = m4_hs to B.wid by m4_hs do {
+    U: B.nw+(x,0); V: B.sw+(x,0)
+    line from vec_(U.x,U.y) to vec_(V.x,V.y) m4hatchspec } } \
+  else { m4_d = max(B.wid,B.ht)/5
+    dnl                     DT is hatchline rotated -90 deg
+    T: B.nw; DT: (m4_hs*m4_sa,-m4_hs*m4_ca); DQ: (m4_ca*m4_d,m4_sa*m4_d)
+    for m4_lp=1 to 0 by -1 do { T: T+DT; Q: T+DQ
+      S: (B.w.x, intersect_(T,Q,B.nw,B.sw).y)
+      if S.y < B.s.y then { S: (intersect_(T,Q,B.sw,B.se).x, B.s.y) }
+      F: (intersect_(T,S,B.nw,B.ne).x, B.n.y)
+      if F.x > B.e.x then { F: (B.e.x, intersect_(T,S,B.ne,B.se).y) }
+      m4_lp = (F.y >= B.s.y && F.x <= B.e.x)
+      if m4_lp then { line from vec_(S.x,sign(m4_a)*S.y) \
+        to vec_(F.x,sign(m4_a)*F.y) m4hatchspec }
+      } }}
   ifelse(m4hatchspec,,`linethick_(thicktemp)')
-  box wid B.wid ht B.ht at B m4box ifinstr(`$1',=,,`$1')
-  popdef(`m4wid',`m4ht',`m4box',`m4fillcolor',
-         `m4hatchsep',`m4hatchspec',`m4angle') dnl
-  `$5' ]' )
+  By: rotbox(B.wid,B.ht,ifinstr(`$1',=,patsubst(m4box,shaded[^;]*),`$1')) \
+    with .C at B.c; `$5'
+  resetdir_; popdef(`m4wid',`m4ht',`m4box',`m4hatchsep',`m4hatchspec',
+   `m4angle',`m4boxdir') undef m4ng ]' )
 
                                 `lbox(wid,ht,attributes)
                                  box oriented in current direction;
@@ -1118,8 +1126,8 @@ define(`lbox',`pushdef(`m4bwd',ifelse(`$1',,boxwid,(`$1')))dnl
                                  If a spline is used, the bounding box is
                                  approximate'
 define(`rotbox',`[
-  pushdef(`m4bw2',ifelse(`$1',,(boxwid/2),`(($1)/2)'))dnl
-  pushdef(`m4bh2',ifelse(`$2',,(boxht/2) ,`(($2)/2)'))dnl
+  m4bw2 = ifelse(`$1',,(boxwid/2),`(($1)/2)')
+  m4bh2 = ifelse(`$2',,(boxht/2) ,`(($2)/2)')
   C: Here
   N: vec_(0, m4bh2)
   S: vec_(0,-m4bh2)
@@ -1152,7 +1160,7 @@ define(`rotbox',`[
   NW: vec_(-m4bw2, m4bh2)
   SW: vec_(-m4bw2,-m4bh2)
   Line: line from E to NE then to NW then to SW then to SE then to E `$3'')
-  popdef(`m4bw2',`m4bh2') `$5' ]')
+  `$5' ]')
 
                                 `rotellipse(wid,ht,attributes)
                                  ellipse oriented in current direction and
@@ -1469,7 +1477,7 @@ m4postprocessor,xfig,
 define(`sarrow',
  `pushkeys_(`$2',`type:O:N; head::N; shaft:m4`'head:N; wdth:arrowwid;
    lgth:arrowht; hook::N; name:Sarrow_:N')dnl
-  arrow `$1' m4head invis
+  arrow `$1' patsubst(m4head,fill [0-9.]*\|shaded "[^"]*") invis
   m4_sadx = last arrow.end.x-last arrow.start.x
   m4_sady = last arrow.end.y-last arrow.start.y
   m4_sath = last arrow.thick bp__
@@ -1941,6 +1949,11 @@ define(`ColoredV',`[NeedDpicTools pushdef(`m4obj',ifelse(`$1',,box,`$1'))
                                   only)
                                  The "1:" after rgb is a divisor for the values
                                  (xcolor manual p 16)'
+                                 `This macro can be fragile when used as
+                                  an m4 macro argument.  Then something like
+                                  the following delays expansion:
+                                  define rgbpurp {rgbstring(0.5,0,1)}
+                                  curve(,,,rail=outlined rgbpurp)'
 ifelse(
 m4postprocessor,pstricks,`define(`rgbstring',`ifelse(`$2',,`"$1"',
  `sprintf("{rgb,1:red,%7.5f;green,%7.5f;blue,%7.5f}",`$1',`$2',`$3')')')',

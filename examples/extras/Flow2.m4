@@ -8,7 +8,7 @@ down_
   testw = flowboxwid*7/4
   testh = flowboxht*9/4
   Start: Fbox("Start",,rad boxht/8 shaded "red!30")
-    arrow down_ smallsep "False" ljust
+    arrow down_ smallsep
   Input: Fdata(`"Input: $f(), a, b, \epsilon$"',wid boxwid*5/4,,
     shaded "blue!30")
     arrow down_ smallsep

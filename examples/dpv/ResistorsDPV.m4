@@ -28,7 +28,7 @@ vm = 0.28
    {resistor(,,E) ; move ;"`...(,,E) svg_equiv ebox'" ljust}
 }
    move down vm*1.1; right_
-{  {ebox(,,,0.9) ; move ;"`ebox(,,,0.9)'" ljust}
+{  {resistor(,,T) ; move ;"`...(,,T)'" ljust}
    move right_ hm
    {ebox(,wdth=0.2;box=dashed shaded "green";text="X") ; move
    "`ebox(,wdth=0.2;box=dashed shaded \"green\";'" ljust \

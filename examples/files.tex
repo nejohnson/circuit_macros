@@ -1,5 +1,5 @@
-% The format of this file must be strictly retained to avoid problems
-% in the generation of examples.html
+% The format of this file must be strictly retained (including long lines)
+% to avoid problems in the generation of examples.html
 \bfig{
     \centerline{\getpic{quick}}
     \caption{The quick-start example from the manual
@@ -254,6 +254,25 @@
   }
 
 \bfig{
+    \centerline{\getpic{pwrsupply}}
+    \caption{An elementary power supply circuit with colored elements,
+      and a multiple-winding transformer with 3-phase rectifier
+    \src{pwrsupply.m4}.}
+  }
+
+\bfig{
+    \centerline{\getpic{PS50}}
+    \caption{An unregulated 50V power supply
+    \src{PS50.m4}.}
+  }
+
+\bfig{
+    \centerline{\getpic{Reg723}}
+    \caption{A 723 regulator circuit with a heat sink
+    \src{Reg723.m4}.}
+  }
+
+\bfig{
     \centerline{\getpic{Mixer}}
     \caption{A balanced mixer, using {\tt mosfet} and a custom transformer
     \src{Mixer.m4}.}
@@ -308,13 +327,6 @@
     \centerline{\getpic{ex12}}
     \caption{ A CMOS NAND gate, a test circuit, and an XMOSFET example
     \src{ex12.m4}.}
-  }
-
-\bfig{
-    \centerline{\getpic{pwrsupply}}
-    \caption{An elementary power supply circuit with colored elements,
-      and a multiple-winding transformer with 3-phase rectifier
-    \src{pwrsupply.m4}.}
   }
 
 \bfig{
@@ -423,7 +435,7 @@
     \centerline{\getpic{Tubediags}}
     \caption{Electron-tube diagrams: a few bottom-view base diagrams,
       a generic triode test circuit, and a 25-watt audio amplifier adapted
-      from F.\ Langford-Smith, {\it Radiotron Designer's Handbook,} fourth
+      from F.~Langford-Smith, {\it Radiotron Designer's Handbook,} fourth
       edition, Harrison, NJ: Radio Corporation of America, 1952
     \src{Tubediags.m4}.}
   }
@@ -519,7 +531,7 @@
 
 \ifmpost\else\ifpostscript\else\bfig{
     \centerline{\getpic{EEP}}
-    \caption{A test of experimental single-line diagram macros
+    \caption{A test of single-line diagram macros
     \src{EEP.m4}.}
   }\fi\fi
 
@@ -568,8 +580,7 @@
     \caption{Embellishments: the top row illustrates 
      {\tt shadowed(box|circle|ellipse|line,[at {\sl position}],{\sl keys})}
      and the second row
-     {\tt ColoredV(box|circle|ellipse,({\sl r,g,b})|(({\sl colorseq})),
-       {\sl attributes})}
+     {\tt ColoredV(box|circle|ellipse,({\sl r,g,b})|(({\sl colorseq})),{\sl attributes})}
     \src{Shadowed.m4}.}
   }\fi\fi
 

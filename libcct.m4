@@ -1,7 +1,7 @@
 divert(-1)
   libcct.m4
 
-* Circuit_macros Version 10.7, copyright (c) 2024 J. D. Aplevich under     *
+* Circuit_macros Version 10.8, copyright (c) 2025 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -28,12 +28,12 @@ TWO-TERMINAL ELEMENTS are constructed as follows, with variations:
 
    # Visible lines:
    { line to rvec_(rp_len/2-m4h/2,0)
-     (element body lines)
+   # The body drawn within a block:
+     {[ element body lines ] with .internal position at Here }
      line to rvec_(rp_len/2-m4h/2,0) }
 
-   # The invisible body block:
+   # Some elements overlay a block to define the body size.
    {[box invis ht_ m4v wid_ m4h ] at rvec_(rp_len/2,0)}
-   # Some elements omit this block but draw the visible lines within a block.
 
    # The final invisible line:
    line to rvec_(rp_len,0) invis
@@ -43,8 +43,8 @@ A side effect of the eleminit_ macro is to change the current drawing angle.
 NON-TWO-TERMINAL ELEMENTS are usually constructed within a block:
 
    set dimension parameters
-   [ set size and direction from the initial linespec argument
-     set orientation
+   [ set size and direction from the initial linespec argument if any
+     set orientation (left or right)
      draw internal elements
      define internal locations
      ]
@@ -71,7 +71,7 @@ CUSTOMIZATIONS:
    expanded just before exit from the [] block to allow custom additions
    to the elements.
 
-   Subcomponents of a circuit element are drawn selectively according
+   Subcomponents of some circuit elements are drawn selectively according
    to a "dna_" string and a sequence of calls to sc_draw(`dna_',arg2,arg3,arg4).
    If the second argument of sc_draw is a substring of the first, it is deleted
    from the first and the third argument is expanded, otherwise the fourth
@@ -215,6 +215,7 @@ define(`capacitor',
                                         H: squared
                                         N: IEEE (default)
                                         B: not burnable
+                                        T: thermistor
                                         V: varistor variant
                                         R: to right of drawing direction'
 define(`resistor',
@@ -222,8 +223,8 @@ define(`resistor',
  define(`m4type',ifelse(`$3',,N,`$3',R,N,`$3')`')dnl
  define(`m4neg',sc_draw(`m4type',R,-))dnl
  define(`m4cycles',`ifelse(`$2',,3,(`$2'))')dnl
- define(`m4cyclewid',`ifelse(`$4',,(dimen_/6),`($4)')')dnl
- define(`m4lgth',`(m4cycles*m4cyclewid)')dnl
+ define(`m4cwid',`ifelse(`$4',,(dimen_/6),`($4)')')dnl
+ define(`m4lgth',`(m4cycles*m4cwid)')dnl
  ifelse(
   `$2',E,  # This is obsolete but kept for now
    `ebox(`$1',shift(shift($@)))',
@@ -231,27 +232,27 @@ define(`resistor',
   `define(`m4nN',`eval(2*m4cycles)')dnl  Default resistor:
    define(`m4v',2)dnl
    if m4lgth > rp_len then { eleminit_(to rvec_(m4lgth,0)) }
-   tr_xy_init(last line.c, m4cyclewid/4, m4neg)dnl
+   tr_xy_init(last line.c, m4cwid/4, m4neg)dnl
    { line from last line.start to tr_xy(-m4nN,0)\
      for_(2,m4nN,2,
        `then to tr_xy(eval(2*m4x-3-m4nN), m4v) \
         then to tr_xy(eval(2*m4x-1-m4nN),-m4v) \')dnl
         then to tr_xy(m4nN, 0) \
         then to last line.end   # This could be replaced for obtuse directions:
-     [box invis ht_ m4cyclewid*m4v/2 wid_ m4cyclewid*m4nN/2] at 2nd last line.c
+     [box invis ht_ m4cwid*m4v/2 wid_ m4cwid*m4nN/2] at 2nd last line.c
      }',
  m4type,Q,
   `define(`m4nQ',`eval(2*m4cycles)') define(`m4v',2)dnl
-   if m4cyclewid*m4nQ/2 > rp_len then {
-     eleminit_(to rvec_(m4cyclewid*m4nQ/2,0)) }
-   tr_xy_init(last line.c, m4cyclewid/4, m4neg)dnl
+   if m4cwid*m4nQ/2 > rp_len then {
+     eleminit_(to rvec_(m4cwid*m4nQ/2,0)) }
+   tr_xy_init(last line.c, m4cwid/4, m4neg)dnl
    { line from last line.start to tr_xy(-m4nQ,0)\
      for_(2,m4nQ,2,
       `then to tr_xy(eval(2*m4x-2-m4nQ), m4v*2) \
        then to tr_xy(eval(2*m4x-m4nQ),0) \')dnl
        then to tr_xy(m4nQ, 0) \
        then to last line.end
-     [box invis ht_ m4cyclewid*m4v/2 wid_ m4cyclewid*m4nQ/2] \
+     [box invis ht_ m4cwid*m4v/2 wid_ m4cwid*m4nQ/2] \
        at 2nd last line.c + ta_xy(0,m4v)
      }',
  m4type,ES,
@@ -266,7 +267,7 @@ define(`resistor',
      line from rvec_(m4cwd,0) to rvec_(rp_len/2+m4cwd/2,0)}',
  m4type,H,
   `define(`m4nH',`eval(2*m4cycles-1)')dnl
-   define(`m4hh',`m4cyclewid*6/5/4') define(`m4v',7/3)dnl
+   define(`m4hh',`m4cwid*6/5/4') define(`m4v',7/3)dnl
    if m4hh*m4nH/2 > rp_len then { eleminit_(to rvec_(m4hh*m4nH/2,0)) }
    tr_xy_init(last line.c, m4hh, m4neg)dnl
    { line from last line.start to tr_xy(-m4nH,0)\
@@ -280,6 +281,16 @@ define(`resistor',
      [move from tr_xy(-m4nH,0) to tr_xy(m4nH,0) \
        then to tr_xy(m4nH,m4v) then to tr_xy(-m4nH,m4v)] \
        at 2nd last line.c+vec_(0,m4neg`'m4hh*m4v/2) }',
+ m4type,T,
+  `resistor(`$1',`$2',sc_draw(`m4type',T),`$4')
+   [ tl=m4lgth/2+m4cwid
+     spline ifdpic(ctension_) from rvec_(ifdpic(0,-tl*3/40),m4cwid*4/3)\
+     to rvec_( tl/3,m4cwid*4/3) then to rvec_( tl,m4cwid*8/9) \
+     then to rvec_( tl,-m4cwid*8/9) then to rvec_( tl/3,-m4cwid*4/3) \
+     then to rvec_(-tl/3,-m4cwid*4/3) then to rvec_(-tl,-m4cwid*8/9) \
+     then to rvec_(-tl,m4cwid*8/9) then to rvec_(-tl/3,m4cwid*4/3) \
+     then to rvec_(ifdpic(0,tl*3/40),m4cwid*4/3) `$4'
+     ] with .c at last line.c ',
  m4type,V,
   `define(`m4ht',`(m4lgth/2)')dnl
    {line to rvec_(max(0,rp_len/2-m4lgth/2),0)
@@ -294,7 +305,7 @@ define(`resistor',
    [lbox(m4lbwd+lthick*4,m4lbht+lthick*4,thick linethick/2)] with .c at M4LBC',
  m4type,AC,
   `ebox(`$1')
-   { ACsymbol(at last [],m4cyclewid*3.5/4,m4cyclewid/2,R)
+   { ACsymbol(at last [],m4cwid*3.5/4,m4cwid/2,R)
      [] wid 2nd last [].wid ht 2nd last [].ht at 2nd last [] } ')
  ifelse(m4type,E,`ebox(`$1')',
   `line invis from M4S to M4E') ')
@@ -558,7 +569,7 @@ define(`transformer', `[ P1: Here define(`m4drt',m4_dir_)
   m4xpand(m4drt`'_)
  `$6' ]')
 define(`m4trdot',`{`$6'dot(at (0.5 between `$1' and `$2') \
-      +vec_(`$3'(`$4'+m4hlw)/2,`$5'dimen_/16), dotrad_/2)}')
+      +vec_(`$3'((`$4')/2+m4hlw),`$5'dimen_/16), dotrad_/2)}')
 
                                 `delay( linespec, width, attributes or keys )
                                  keys:
@@ -623,23 +634,33 @@ define(`xtal',`eleminit_(`$1') pushkey_(`$2',type,N,N)
    line from rvec_(m4wd,0) to rvec_(rp_len/2+m4wd/2,0) }
  line to rvec_(rp_len,0) invis ')
 
-                  `source( linespec,V|v|tv|I|i|ti|ii|AC|B|F|G|H|Q|L|N|
-                                    P|R|S[C[r]|E[r]]]|T|X|U|other,
-                     diameter, R, attributes, body name)
+                  `source( linespec, chars,
+                       diameter, R, attributes, body name)
+                    chars:
+                     AC = AC source;
+                     B = bulb;
+                     F = fluorescent;
+                     G = generator;
+                     H = step function;
+                     I = current source;
+                     i = alternate current source;
+                     ii = double arrowhead current source;
+                     ti = truncated-bar current source;
+                     dci = DC current source;
+                     L = lamp;
+                     N = neon; NA = neon 2; NB = neon 3;
+                     P = pulse;
+                     Q = charge;
+                     R = ramp;
+                     S[C[r]|E[r]] = sinusoid;
+                       SC = quarter arc; SE = arc; r = right orientation;
+                     T = triangle;
+                     U = square-wave;
                      V = voltage source;
                      v = alternate voltage source;
-                     tv = truncated-bar alternate voltage source;
-                     tv = truncated bar alternate voltage source;
-                     i = alternate current source;
-                     ti = truncated-bar alternate current source;
-                     I = current source;
-                     ii = double arrowhead current source;
-                     AC = AC source; B = bulb; F = fluorescent; G =
-                     generator; H = step function; L = lamp;
-                     N = neon; NA = neon 2; NB = neon 3; 
-                     P = pulse; Q = charge; R = ramp; r = right
-                     orientation; S = sinusoid; SC = quarter arc; SE =
-                     arc; T = triangle; U = square-wave; X = interior X;
+                     tv = truncated bar voltage source;
+                     dcv = DC voltage source;
+                     X = interior X;
                      other = custom interior label or waveform;
                      arg 4: R = reversed polarity; 
                      arg 5 modifies the circle with e.g., color or fill
@@ -653,7 +674,7 @@ define(`source',`ifelse(`$4',R,
  `$2',Q,`m4_sourceGQ(`$6',$@)',
  `{ line to rvec_(rp_len/2-m4h,0)
     move to rvec_(m4h,0)
-  { Src_C: circle rad m4h `$5' at Here }
+  { Src_C: circle rad m4h ifelse(`$2',dci,invis) `$5' at Here }
   ifelse(`$2',,,
   `$2',F,`{ line from rvec_(-m4h,0) \
           to rvec_(-m4h/2,0)}
@@ -665,6 +686,13 @@ define(`source',`ifelse(`$4',R,
           to rvec_(m4h/2,0)}',
   `$2',I,`{arrow from rvec_(-m4h*3/4,0) \
           to rvec_(m4h*3/4,0)}',
+  `$2',dci,`{arrow from rvec_(-m4h*3/4,0) \
+          to rvec_(m4h*3/4,0)}
+          ifdef(`dcigapangle_',,`define(`dcigapangle_',20)')dnl
+          {arc from Src_C+vec_(Rect_(m4h,270+dcigapangle_/2)) \
+            to Src_C+(Rect_(m4h,90-dcigapangle_/2)) with .c at Src_C}
+          {arc from Src_C+vec_(Rect_(m4h,90+dcigapangle_/2)) \
+            to Src_C+(Rect_(m4h,270-dcigapangle_/2)) with .c at Src_C} ',
   `$2',ti,`{line thick 2*linethick from rvec_(0,-m4h) \
           to rvec_(0,m4h) chop m4h/4}',
   `$2',ii,`{line from rvec_(-m4h,0) \
@@ -704,6 +732,8 @@ define(`source',`ifelse(`$4',R,
           to rvec_(m4h/5,0)
           { line to  rvec_(0,m4h) with .c at Here } }
           { dot(at rvec_(-m4h/2,-m4h/2)) } ',
+  `$2',dcv,`{ line to  rvec_(0,m4h) with .c at rvec_(-m4h/5,0) }
+          { line to  rvec_(0,m4h) with .c at rvec_(m4h/5,0) } ',
   `$2',NB,`{ line from rvec_(-m4h,0) \
           to rvec_(-m4h/2,0)
           { line to  rvec_(0,m4h) with .c at Here } }
@@ -723,8 +753,8 @@ define(`source',`ifelse(`$4',R,
                round }')
              {line from rvec_(m4h/2,0) \
           to rvec_(m4h,0)}}',
-  `$2',V,`{"ifsvg(-,`$_-$')" at rvec_(-m4h/2,0) ifsvg(+(0,textht/10))}
-          {"ifsvg(svg_small(+),`$_+$')" \
+  `$2',V,`{"ifsvg(-,`\scriptsize$-$')" at rvec_(-m4h/2,0) ifsvg(+(0,textht/10))}
+          {"ifsvg(svg_small(+),`\scriptsize$+$')" \
               at rvec_( m4h/2,0) ifsvg(+(0,textht/10))}',
   `$2',tv,`{line thick 2*linethick from rvec_(-m4h,0) \
           to rvec_(m4h,0) chop m4h/4}',
@@ -815,43 +845,47 @@ define(`ttmotor',`eleminit_(`$1')
   { [box invis ht_ m4r*2 wid_ (m4r+m4w)*2] at last circle.c }
   line to rvec_(rp_len,0) invis ')
 
-                                `consource( linespec ,V|I|v|i|P, R, attributes )
+                                `consource( linespec ,V|I|tv|v|ti|i|P, R,
+                                   attributes )
                                  Controlled source
                                  Arg3:
                                   V= voltage
                                   I= current
                                   v= voltage type 2
+                                  tv= voltage type 3
                                   i= current type 2
+                                  ti= current type 3
                                   P= proximity sensor
                                  arg 4 can be used to modify the body with e.g.
-                                   color or fill'
+                                   color, fill, or ;internal symbols
+                                   e.g. consource(,,,; "S" at C)'
 define(`consource',`ifelse(`$3',R,
  `reversed(`consource',`$1',`$2',,shift(shift(shift($@))))',
  `eleminit_(`$1')
   {line to rvec_(rp_len/2-csdim_,0)
-   M4CSN: rvec_(csdim_,csdim_)
-   M4CSS: rvec_(csdim_,-csdim_)
-   M4CSE: rvec_(2*csdim_,0)
-   M4CSW: Here 
-   {line to M4CSN then to M4CSE then to M4CSS then to Here `$4'}
-   ifelse(`$2',I,
-    `{arrow from rvec_(csdim_/4,0) \
-          to rvec_(csdim_*7/4,0)}',
-   `$2',ti,
-    `{line thick 2*linethick from M4CSN to M4CSS chop csdim_/4}',
-   `$2',i,
-    `{line from M4CSN to M4CSS}',
-   `$2',V,
-    `{"iflatex(`$-$',-)" at rvec_(csdim_*0.5,0) ifsvg(+(0,textht/10))}
-     {"iflatex(`$+$',+)" at rvec_(csdim_*1.5,0) ifsvg(+(0,textht/10))}',
-   `$2',tv,
-    `{line thick 2*linethick to M4CSE chop csdim_/4} ',
-   `$2',v,
-    `{line to M4CSE} ',
-   `$2',P,
-    `{ Proxim(2*csdim_) at rvec_(csdim_,0) }')
-   line from M4CSE to rvec_(rp_len/2+csdim_,0) }
-  {[box invis ht_ 2*csdim_ wid_ 2*csdim_] at rvec_(rp_len/2,0)}
+    {[ N: rvec_(csdim_,csdim_)
+       S: rvec_(csdim_,-csdim_)
+       E: rvec_(2*csdim_,0)
+       W: Here; C: rvec_(csdim_,0) 
+     {line to N then to E then to S then to W `$4'}
+     ifelse(`$2',I,
+      `{arrow to E chop csdim_/4}',
+     `$2',ti,
+      `{line thick 2*linethick from N to S chop csdim_/4}',
+     `$2',i,
+      `{line from N to S}',
+     `$2',V,
+      `{"iflatex(`\scriptsize$-$',-)" \
+        at rvec_(csdim_*0.5,0) ifsvg(+(0,textht/10))}
+       {"iflatex(`\scriptsize$+$',+)" \
+        at rvec_(csdim_*1.5,0) ifsvg(+(0,textht/10))}',
+     `$2',tv,
+      `{line thick 2*linethick to E chop csdim_/4} ',
+     `$2',v,
+      `{line to E} ',
+     `$2',P,
+      `{ Proxim(2*csdim_) at rvec_(csdim_,0) }') ] with .W at Here}
+    line from last [].E to rvec_(rp_len/2+csdim_,0)}
   line to rvec_(rp_len,0) invis ')')
 
                   `geiger( linespec, r, diameter, R, attributes, body name)
@@ -994,8 +1028,10 @@ define(`fuse',`eleminit_(`$1')
    popdef(`m4wd',`m4d',`m4ht',`m4fusetype')dnl
    line to rvec_(rp_len,0) invis ')
 
-                                `arrester( linespec, [G|E|S][D[L|R]],
-                                   len[:arrowhead ht], ht[:arrowhead wid],
+                                `arrester( linespec,
+                                   [chars][D[L|R]],
+                                   body len[:arrowhead ht],
+                                   body ht[:arrowhead wid],
                                    attributes )
                                  arg2 chars:
                                    G= spark gap (default)
@@ -1019,42 +1055,49 @@ define(`arrester',
   ifelse(m4rdna,,`define(`m4rdna',G)')dnl
   define(`m4rL',ifinstr(`$2',L,-))dnl
   define(`m4rR',ifinstr(`$2',R,-))dnl
-  define(`m4aht',`m4Rightstr(`$3',arrowht*2/3)')dnl
-  define(`m4awd',`m4Rightstr(`$4',arrowwid*4/3)')dnl
-  define(`m4wd',
-   `ifinstr(m4rdna,C,`m4Leftstr(`$3',dimen_/3)',
+  define(`m4aht',`(m4Rightstr(`$3',arrowht*2/3))')dnl
+  define(`m4awd',`(m4Rightstr(`$4',
+    ifelse(m4rdna,g,dotrad_*2,m4rdna,M,dotrad_*2,arrowwid*4/3)))')dnl
+  define(`m4wd',`(ifinstr(        dnl body length
+    m4rdna,C,`m4Leftstr(`$3',dimen_/3)',
     m4rdna,F,`m4Leftstr(`$3',dimen_/3)',
     m4rdna,s,`m4Leftstr(`$3',dimen_/4)',
     m4rdna,E,`m4Leftstr(`$3',dimen_*5/8)',
-    `m4Leftstr(`$3',dimen_/2)')')dnl
-  define(`m4ht',
-   `ifinstr(Loopover_(`Z',`ifinstr(m4rdna,Z,T)',C,A,s),T,
-      `m4Leftstr(`$4',dimen_/4)',
-    ifinstr(m4rdna,F,T),T,`m4Leftstr(`$4',dimen_/3)',
-    `m4Leftstr(`$4',dimen_/5)')')dnl
+    `m4Leftstr(`$3',dimen_/2)'))')dnl
+  define(`m4ht',`(ifinstr(        dnl body height
+    Loopover_(`Z',`ifinstr(m4rdna,Z,T)',C,A,s),T,`m4Leftstr(`$4',dimen_/4)',
+    m4rdna,F,`m4Leftstr(`$4',dimen_/3)',
+    `m4Leftstr(`$4',dimen_/5)'))')dnl
   ifinstr(`$2',D,
    `[ define(`m4LL',m4rL)dnl
       ifinstr(m4rdna,S,
-       `R: arrester(ifelse(`$1',,`to rvec_(dimen_,0)'),m4rdna,shift(shift($@)))
+       `R: arrester(ifelse(`$1',,`to rvec_(m4wd*2,0)',`$1'),m4rdna,
+          shift(shift($@)))
         Gb: line from R.c+vec_(0,m4LL m4ht/2) to R.c+vec_(0,m4LL (-m4ht*3/2))
         A: R.start; B: R.end; C: R.c; G: Here ',
       m4rdna,E,
-       `R: arrester(ifelse(`$1',,`to rvec_(dimen_,0)'),m4rdna,shift(shift($@)))
+       `R: arrester(ifelse(`$1',,`to rvec_(m4wd*8/5,0)',`$1'),m4rdna,
+          shift(shift($@)))
         Gb: line from R.c+vec_(0,m4LL m4wd/8) to R.c+vec_(0,m4LL (-m4wd*3/4))
         A: R.start; B: R.end; C: R.c; G: Here ',
-      `M4ErrorMsg(`D argument of Arrester() applies to types S, E only!') ') ]',
-   `eleminit_(`$1',elen_)
+      `M4ErrorMsg(`D argument of Arrester() applies to types S, E only!') ')
+      `$6' ]',
+   `eleminit_(`$1',elen_)           dnl 2-terminal elements:
     {line to rvec_(max(0,rp_len/2-m4wd/2),0)
     {[ Orig: Here
-    ifinstr(m4rdna,G,
-     `{arrow to rvec_(m4aht,0) wid m4awd ht m4aht}
+    ifinstr(m4rdna,G,`
+      {sarrow(to rvec_(m4aht,0),\
+        wdth=m4awd;lgth=m4aht;head=shaded "black" `$5';)}
       move to rvec_(m4wd,0)
-      arrow to rvec_(-m4aht,0) wid m4awd ht m4aht',
+      sarrow(to rvec_(-m4aht,0),\
+        wdth=m4awd;lgth=m4aht;head=shaded "black" `$5';)',
     m4rdna,g,
-     `{dot(at rvec_(dotrad_,0))}; dot(at rvec_(m4wd-dotrad_,0))',
+     `{dot(at rvec_(m4awd/2,0),rad=m4awd/2;circle=fill_(0) `$5')}
+      dot(at rvec_(m4wd-m4awd/2,0),rad=m4awd/2;circle=fill_(0) `$5')',
     m4rdna,M,
-     `{dot(at rvec_(dotrad_,0))}
-      {dot(at rvec_(m4wd/2,0))};  dot(at rvec_(m4wd-dotrad_,0))',
+     `{dot(at rvec_(m4awd/2,0),rad=m4awd/2;circle=fill_(0) `$5')}
+      {dot(at rvec_(m4wd/2,0),rad=m4awd/2;circle=fill_(0) `$5')}
+      dot(at rvec_(m4wd-m4awd/2,0),rad=m4awd/2;circle=fill_(0) `$5')',
     m4rdna,C,
      `lbox(m4wd/3,m4ht,`$5'); move to rvec_(m4wd/3,0)
       lbox(m4wd/3,m4ht,`$5')',
@@ -1071,10 +1114,10 @@ define(`arrester',
       {arc ifelse(m4rR,-,c)cw from Here to rvec_(m4ht,m4rR m4ht) \
         with .c at rvec_(m4ht,0)}
       line to rvec_(m4ht,0)',
-    m4rdna,P,
-     `{open_arrow(to rvec_(m4aht,0),m4awd,m4aht)}
+    m4rdna,P,`
+      {sarrow(to rvec_(m4aht,0),wdth=m4awd;lgth=m4aht; `$5';)}
       move to rvec_(m4wd,0)
-      open_arrow(to rvec_(-m4aht,0),m4awd,m4aht)',
+      sarrow(to rvec_(-m4aht,0),wdth=m4awd;lgth=m4aht; `$5';)',
     m4rdna,s,
      `{line to rvec_(m4ht/2*(sqrt(2)-1),0)}
       {arc from rvec_(0,-m4ht/2) to rvec_(0,m4ht/2) \
@@ -1089,11 +1132,14 @@ define(`arrester',
       line from rvec_(m4wd,m4ht/2) to rvec_(m4wd,-m4ht/2)',
     m4rdna,S,
       `{lbox(m4wd,m4ht,`$5')}
-       arrow to rvec_(m4wd/2,0) wid m4awd ht m4aht',
+       sarrow(to rvec_(m4wd/2,0),\
+        wdth=m4awd;lgth=m4aht;head=shaded "black";) ',
     m4rdna,E,
      `{circle diam m4wd at rvec_(m4wd/2,0) `$5'}
-      {arrow to rvec_(m4wd*3/8,0) wid m4awd ht m4aht}
-      {arrow <- from rvec_(m4wd*5/8,0) to rvec_(m4wd,0) wid m4awd ht m4aht}
+      {sarrow(to rvec_(m4wd*3/8,0),\
+        wdth=m4awd;lgth=m4aht;head=fill_(0);)}
+      {sarrow(from rvec_(m4wd,0) to rvec_(m4wd*5/8,0),\
+        wdth=m4awd;lgth=m4aht;head=fill_(0);)}
       dot(at rvec_(m4wd*6/8,m4wd/4),dotrad_*2/3) ')
       ] with .Orig at Here }
     line from rvec_(m4wd,0) to rvec_(max(0,rp_len/2+m4wd/2),0) }
@@ -1452,6 +1498,38 @@ define(`antenna',`[ T: Here
         to T')
    `$5'; resetdir_ ] with .T ifelse(`$1',,`at Here',`$1')
  move to last [].T')
+
+                           `heatsink(at position, keys, U|D|L|R|degrees)
+                             keys: lgth=expr; hght=expr; fin=attributes;
+                                base=attributes; fincount=expr;
+                          Arg3: drawing direction (default: R)'
+define(`heatsink',`[ setdir_(`$3',R)
+ pushkeys_(`$2',`lgth:dimen_*3/4; hght:m4`'lgth/3; fin::N;
+   base::N; fincount:6;')dnl
+ SW: (0,0); NW: vec_(0,m4hght); SE: vec_(m4lgth,0); NE: vec_(m4lgth,m4hght)
+  B: line from SW to SE m4base
+  T: line from SE+(NE-SE)/4 to SW+(NW-SW)/4 m4base
+  for i=0 to m4fincount-1 do {
+    move to (0.5+i)/m4fincount between T.end and T.start 
+    line to Here+(NW-SW)*3/4 m4base m4fin }
+ `$4'; resetdir_ popdef(`m4lgth',`m4hght',`m4fin',`m4base',`m4fincount')
+ ] ifelse(`$1',,`at Here',`$1')')
+
+                           `adjust(at position,keys)
+                            Adjustment screw in a [] block
+                            keys:
+                             size=expr;
+                             angle=degrees; slot angle
+                             slotwid=expr; slot width
+                             circle=attributes; shade, outline etc'
+define(`adjust',`[ pushkeys_(`$2',
+   `size:dimen_/4; angle:60; circle::N; slotwid:m4`'size/3')
+  C: circle diam m4size at (0,0) m4circle
+  ap = asin(m4slotwid/m4size)*rtod_
+  line from (Rect_(m4size/2,m4angle-ap)) to (Rect_(m4size/2,m4angle-180+ap))
+  line from (Rect_(m4size/2,m4angle+180-ap)) to (Rect_(m4size/2,m4angle+ap))
+  popdef(`m4size',`m4angle',`m4circle',`m4slotwid')
+  ] ifelse(`$1',,`at Here',`$1') ')
 
                                 `switch( linespec,L|R,[O|C][D],L|B|D,attribs )
                                  Wrapper for bswitch, lswitch, dswitch
@@ -1876,8 +1954,8 @@ SW: rvec_(adc_ht/2,-adc_ht/2)
   `$7']')
 
                                `diode(linespec,
-                               B|b|CR|D|F|G|L|LE[R]|P[R]|S|Sh|T|U|V|v|w|Z|chars,
-                                 [R][E])
+                               B|b|CR|D|F|G|L|LE[R]|P[R]|S|Sh|T|U|V|v|w|Z|z|
+                                 chars,[R][E])
                                  Adding K to arg2 draws open arrowheads
                                  Adding M draws a mid-arrowhead crossbar
                                  Arg 3: R=reversed polarity, E=enclosure'
@@ -1891,7 +1969,7 @@ define(`diode',
   define(`m4cts',`ifelse(
     dma_,,LACR,
     dma_,B,uLAZQuR,
-    dma_,b,uLAzQuR,
+    dma_,b,uLAzoQuR,
     dma_,CR,LACRrb,
     dma_,D,LuAHdQR,
     dma_,F,LFR,
@@ -1909,6 +1987,7 @@ define(`diode',
     dma_,v,LACvdR,
     dma_,w,LAdvXdR,
     dma_,Z,LAZR,
+    dma_,z,LAzR,
     dma_)')
   ifelse(dma_,B,`define(`m4dh',2*m4dh)',
     dma_,D,`define(`m4dv',2*m4dv)',
@@ -1922,6 +2001,7 @@ define(`diode',
   define(`m4dm',
    `ifelse(dma_,S,`m4dv/4',
            dma_,Z,`(m4dv/4-linethick pt__/2)',
+           dma_,z,`(m4dv/4-linethick pt__/2)',
            dma_,v,`m4dv/4',
            dma_,w,`m4dv/4',
                   0)')dnl
@@ -1956,7 +2036,8 @@ define(`diode',
                                  [u|d]v varicap diode-capacitor curved plate
                                  Y bilateral core
                                  Z zener bar
-                                 z zener bar outlined
+                                 z zener bar angled
+                                 zo zener bar outlined
                                 arg 2: f= fill the arrowhead
                                        M=arrowhead crossbar
                                        R=right orientation
@@ -2087,13 +2168,18 @@ define(`m4gen_d',`{dnl
             to rvec_(0,-m4dv/2-m4dy) \
        then to rvec_(0, m4dv/2+m4dy) \
        then to rvec_(m4dv/4,m4dv/2+m4dy)}')
-  sc_draw(`ddna_',z,dnl            Outlined zener bar
+  sc_draw(`ddna_',zo,dnl           Outlined zener bar
    `{line from rvec_(-m4dv/4,-m4dv/2-m4dy-lthick*2) \
             to rvec_( lthick*0.7,-m4dv/2-m4dy) \
        then to rvec_( lthick*0.7, m4dv/2+m4dy+lthick) }
     {line from rvec_( m4dv/4, m4dv/2+m4dy+lthick*2) \
             to rvec_(-lthick*0.7, m4dv/2+m4dy) \
        then to rvec_(-lthick*0.7,-m4dv/2-m4dy-lthick) }')
+  sc_draw(`ddna_',z,dnl            Zener bar
+   `{line from rvec_(-m4dv/4,-m4dv/2-m4dy) \
+            to rvec_(0,      -m4dv/3-m4dy) \
+       then to rvec_(0,       m4dv/3+m4dy) \
+       then to rvec_( m4dv/4, m4dv/2+m4dy)}')
   ifinstr(ddna_,Q,dnl              left arrowhead
    `sc_draw(`ddna_',Qc,`define(`m4Qc')')sc_draw(`ddna_',Q,`undefine(`m4Qc')')dnl
     define(`m4dn',`ifelse(m4a,u,m4dv/2,m4a,d,-m4dv/2,0)')dnl
@@ -2125,6 +2211,7 @@ define(`m4gen_d',`{dnl
    `line from 0.5 between M4_s and M4_e to M4_e \
       chop m4dh ifelse(m4a,,/2,m4a,d,/2+m4dv/4) chop 0')
   ')dnl
+
                                 `em_arrows( type|keys,angle,length )
                                  type=N|I|E [D|T]
                                    N=nonionizing, I=ionizing, E=simple;
@@ -2376,9 +2463,9 @@ define(`Darlington', `[ rpoint_(dimen_/10) define(`m4DR',`ifinstr(`$1',R,-)')
      pushdef(`dotrad_',(dotrad_/2))dnl
      ifelse(ifinstr(m4Da,B1,T,m4Da,R1,T,m4Da,R2,T),T,`dot(at Q2.E)')
      ifelse(ifinstr(m4Da,R2,T,m4Da,Z,T),T,
-      `dot(at Q2.Bulk.c+vec_(0,m4DR`'m4_U))')
+      `M4D1: dot(at Q2.Bulk.c+vec_(0,m4DR`'m4_U))')
      ifelse(ifinstr(m4Da,B1,T,m4Da,R1,T),T,`ifinstr(m4Da,R2,
-      `dot(at Q2.E+vec_(-m4_U,0))')')
+      `M4D2: dot(at Q2.E+vec_(-m4_U,0))')')
      ifinstr(m4Da,B1,
       `ifinstr(m4Da,R1,`dot(at Q2.E-vec_(3*m4_U,0))')
        B1: Q2.E+vec_(-3*m4_U,m4DR`'5.2*m4_U)
@@ -2400,10 +2487,9 @@ define(`Darlington', `[ rpoint_(dimen_/10) define(`m4DR',`ifinstr(`$1',R,-)')
          ifinstr(m4Da,E,,`corner;E: Here; line from Q1.E to E')
          point_(hp_ang)')')')
    ifinstr(m4Da,R2,
-    `move to Q2.Bulk.c+vec_(0,m4DR`'m4_U)
-     line to rvec_(-4*m4_U,0); corner
+    `line from M4D1 to M4D1+vec_(-4*m4_U,0); corner
      pushdef(`dimen_',((dimen_)*0.6))dnl
-     R2: resistor(to Q2.E+vec_(-m4_U/0.6,0),,m4DE2) popdef(`dimen_')
+     R2: resistor(to M4D2,,m4DE2) popdef(`dimen_')
      point_(hp_ang)')
    ifinstr(m4Da,D,
     `DE: Q1.E + vec_(m4_U*3/2,m4DR`'(-m4_U*3/2))

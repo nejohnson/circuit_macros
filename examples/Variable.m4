@@ -17,7 +17,7 @@ Orig: Here
   { move right cskip+elen_+hskip
     line invis right_ elen_ "\tt C"; move right_ hskip
     line invis right_ elen_ "\tt S" }
-  Loopover_(`char',
+  foreach_(`char',
    `move down skp ifelse(char,A,*0.5)
     { line invis right_ cskip "\tt char"
       variable(`capacitor(,C)',char); move right_ hskip

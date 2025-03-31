@@ -26,7 +26,8 @@ vm = 0.28
    {E:resistor(,,E) ; move ; "`\tt $\ldots$(,{,}E) $\equiv$ ebox'" ljust}
 }
    move down vm*1.1; right_
-{  {ebox(,,,0.9) ; move ;"`{\tt ebox(,{,},0.9)}'" ljust}
+{  
+   {T:resistor(,,T) ; move ; "`\tt $\ldots$(,{,}T)'" ljust}
    move right_ hm
    {ebox(,wdth=0.2;box=dashed shaded "green";text="H") ; move
    "`\shortstack[l]{\tt ebox(,wdth=0.2;box=dashed shaded \"green\";\\' \

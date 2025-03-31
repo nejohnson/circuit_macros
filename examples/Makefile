@@ -79,7 +79,8 @@ TEXPICS = \
   lcct.tex Logic.tex Loglog.tex LT3724.tex \
   MC.tex Mixer.tex MoreTable.tex MotorControl.tex Multiplexer.tex \
   NLG.tex NPDT.tex Nport.tex OneLine.tex Opamp.tex Optoiso.tex \
-  Pconn.tex Plate.tex PushPull.tex pwrsupply.tex \
+  Pconn.tex Plate.tex PS50.tex PushPull.tex pwrsupply.tex \
+  Reg723.tex \
   Quantum.tex quick.tex \
   random.tex Rectifiers.tex recycle.tex relaycoil.tex Relay.tex \
   Resistors.tex Rotbox.tex \

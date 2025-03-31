@@ -2,7 +2,7 @@ divert(-1)
  
   libSLD.m4                    Draft macros for single-line diagram elements
 
-* Circuit_macros Version 10.7, copyright (c) 2024 J. D. Aplevich under     *
+* Circuit_macros Version 10.8, copyright (c) 2025 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *

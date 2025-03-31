@@ -23,7 +23,9 @@ movewid = 2pt__
    }
 
    move right_ 2.0
-{  {diode(,K) ; move ; "`diode(,K)'" ljust}
+{  {diode(,z) ; move ; "`diode(,z)'" ljust}
+   move down 0.2; right_
+   {diode(,K) ; move ; "`diode(,K)'" ljust}
    move down 0.2; right_
    {diode(,ZK) ; move ; "`diode(,ZK)'" ljust}
    move down 0.2; right_

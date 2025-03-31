@@ -402,13 +402,12 @@ if you wish to produce similar diagrams.
 
 The libraries contain hints and explanations that might help in debugging
 or if you wish to modify any of the macros.  Macros are generally named
-using the obvious circuit element names so that programming becomes something
-of an extension of the \pic language.  Some macro names end in an underscore
-to reduce the chance of name clashes.  These can be invoked in the
-diagram source but there is no long-term guarantee that their names and
-functionality
-will remain unchanged. Finally, macros intended only for internal use
-begin with the characters {\tt m4}.
+using the obvious circuit element names so that programming becomes
+something of an extension of the \pic language.  Some macro names end
+in an underscore to reduce the chance of name clashes.  These can be
+invoked in the diagram source but there is no long-term guarantee that
+their names and functionality will remain unchanged. Finally, macros
+intended only for internal use begin with the characters {\tt m4}.
 
 \xection{\Pic essentials\label{Pic:}}
 
@@ -1000,8 +999,8 @@ to draw a single cycle of a sinusoid or approximate sinusoid.
    \end{figure}
 As a convenience,
 the macro {\tt ACsymbol(at {\sl position, length, height,}
-  [n:][A]U|D|L|R|{\sl degrees})} is included as an interface to
-the {\tt sinusoid} macro.  For example to add the sumbol
+  [n:][A]U|D|L|R|{\sl degrees})} defines an interface to
+the {\tt sinusoid} macro.  For example, to add the symbol
 ``\input{ACsymbol.tex}'' to an ebox:
 \par
 {\tt ebox; $\lbrace$\ ACsymbol(at last [],{,},dimen\_/8) $\rbrace$}
@@ -1012,8 +1011,9 @@ For direct current (\input{DCsymbol.tex}), there is also
 and for power-system diagrams, macros
 {\tt Deltasymbol(at {\sl position, keys,} U|D|L|R|{\sl degrees})},
 and
-{\tt Ysymbol(at {\sl position, keys,} U|D|L|R|{\sl degrees})},
+{\tt Ysymbol(at {\sl position, keys,} U|D|L|R|{\sl degrees})}.
 
+\enlargethispage{\baselineskip}
 Fuses, breakers, and jumpers are in \FR{Fuses},
 and switches with numerous controls in \FR{Switches}.
 %Switches with numerous controls are in \FR{Switches},
@@ -1051,16 +1051,18 @@ of which the {\tt E} and {\tt S} types may be either 2-terminal or as
 3-terminal (composite) elements described in \SR{Composite:}.
 \begin{figure}[H]
    \input ArrestersMan
-   \caption{Variations of the {\tt arrester({\sl linespec, chars,}
-     {\sl wid}[{\tt :}{\sl arrowhead ht}],
-     {\sl ht}[{\tt :}{\sl arrowhead wid}])}
-     macro. Putting {\tt D} in argument 2 for the {\tt S} or {\tt E}
+   \caption{Variations of the macro {\tt arrester({\sl linespec, chars,}
+     {\sl body len}[{\tt :}{\sl arrowhead ht}],
+     {\sl body ht}[{\tt :}{\sl arrowhead wid}],
+     {\sl attributes})}.
+     Putting {\tt D} in argument 2 for the {\tt S} or {\tt E}
      configuration creates a 3-terminal composite element
-     with terminals {\sl A, B}, and {\sl G.}}
+     with terminals {\sl A, B}, and {\sl G,} in which case the first
+     argument determines length and direction but not position.}
    \label{Arresters}
    \end{figure}
 
-\enlargethispage{\baselineskip}
+\pagebreak
 \FR{Variable} shows some two-terminal elements with
 arrows or lines overlaid to indicate variability using the macro
 \par
@@ -1194,7 +1196,7 @@ math mode.  A simple circuit example with labels is shown in \FR{Loop}.
    \label{Loop}
    \end{figure}
 Most commonly, only
-the first three arguments are needed, and blank arguments are ignored.
+the first three label arguments are needed, and blank arguments are ignored.
 The fourth argument can be {\tt above,} {\tt below,} {\tt left,} or {\tt
 right} to supplement the default relative position.
 The macro {\tt dlabel} performs these functions for an
@@ -1285,7 +1287,8 @@ along a line with slope of~-30 degrees,
    \end{figure}
 and ``{\tt rpoint\_(to Z)}'' sets
 the current direction cosines to point from the current location to location Z.
-Macro {\tt vec\_(x,y)}
+
+To implement rotations, macro {\tt vec\_(x,y)}
 evaluates to the position {\tt (x,y)} rotated as defined by the
 argument of the previous
 {\tt setdir\_, Point\_, point\_} or {\tt rpoint\_} command.
@@ -1805,7 +1808,20 @@ is first drawn and then blanked in appropriate places using the background
    \label{Windings}
    \end{figure}
 
-\pagebreak
+\enlargethispage{\baselineskip}
+A few compositie macros have no terminals at all. {\tt ACsymbol}
+ and {\tt DCsymbol} have been mentioned; some others are {\tt Ysymbol,}
+ {\tt Deltasymbol,} {\tt adjust,} and the {\tt heatsink} shown in \FR{heatsink}.
+\begin{figure}[H]
+   \input heatsinkMan
+   \caption{The elements {\tt ACsymbol, DCsymbol, Ysymbol, Deltasymbol,
+     adjust,} and
+    {\tt heatsink(at {\sl position, keys,}
+      U|D|L|R|{\sl degrees})} have similar argument sequences.}
+   \label{heatsink}
+   \end{figure}
+
+%\pagebreak
 \subsection{Semiconductors\label{Semiconductors:}}%
 \FR{Bip} shows the variants of bipolar transistor macro
 {\tt bi\_tr(\linespec,L|R,P,E)}
@@ -2003,15 +2019,15 @@ a multisegment line, as illustrated in \FR{Corners}.
    \caption{Producing mitred angles and corners.}
    \label{Corners}
    \end{figure}
-This is normally
+This detail is normally
 not an issue for circuit diagrams unless the figure is magnified or thick
 lines are drawn.  Rounded corners can be obtained by setting post-processor
 parameters, but the figure shows the effect of
 macros {\tt round} and {\tt corner}.
 The macros
-{\tt mitre\_({\sl Position1,Position2,Position3,length,attributes})}
+{\tt mitre\_({\sl Position1, Position2, Position3, length, attributes})}
 and
-{\tt Mitre\_({\sl Line1,Line2,length,attributes})}
+{\tt Mitre\_({\sl Line1, Line2, length, attributes})}
 may assist as shown.
 Otherwise, a right-angle line can be extended
 by half the line thickness (macro {\tt hlth}) as shown on the upper row
@@ -2027,8 +2043,11 @@ Sequential actions can be performed using either the
  [by {\sl expression}] do $\lbrace$ {\sl actions} $\rbrace$}
 
 \noindent
-or at the
-\Mfour processing stage.  The {\tt libgen} library defines the macro
+or at the \Mfour processing stage, which is executed and finished
+before \dpic or \gpic begin.  An m4 macro inside a \pic loop is
+expanded only once and the resulting expansion executed with each
+\pic repetition.  As an alternative,
+the {\tt libgen} library defines the m4 macro
 
 {\tt for\_({\sl start}, {\sl end}, {\sl increment}, `{\sl actions}')}
 
@@ -2037,7 +2056,8 @@ for this and other purposes.  Nested loops are allowed and the innermost loop
 index variable is {\tt m4x.}
 The first three arguments must be
 integers and the {\sl end} value must be reached exactly; for example,
-\verb|for_(1,3,2,`print In`'m4x')| prints locations {\sl In1} and {\sl In3},
+\verb|for_(1,3,2,`print In`'m4x')| prints predefined locations
+{\sl In1} and {\sl In3},
 but \verb|for_(1,4,2,`print In`'m4x')| does not terminate since the
 index takes on values 1, 3, 5, $\ldots$.
 
@@ -2051,6 +2071,8 @@ Repetitive actions can also be performed with the {\tt libgen} macro
 which evaluates {\sl actions} and increments counter {\tt m4Lx}
 for each instance of {\sl variable} set to {\sl value1, value2, $\ldots$}
 
+\enlargethispage{\baselineskip}
+\vspace*{-0.5\baselineskip}
 \xection{Logic gates\label{Logicgates:}}
 Library {\tt liblog.m4} contains a selection of basic and advanced logic
 gates and structures.  The default size and style parameters defined
@@ -2079,7 +2101,8 @@ normal or negated ({\tt Not}-circled) inputs.
    \label{Logic}
    \end{figure}
 
-Input locations retain their positions relative to the gate body
+%Input locations retain their positions relative to the gate body
+Inputs retain their positions relative to the body
 regardless of gate orientation, as in \FR{FF}.
 \begin{figure}[H]
    \vspace*{-\baselineskip}
@@ -2381,7 +2404,7 @@ managing lists of pin locations and labels can be tedious and repetitive.
 The many-argument macro
  {\tt lg\_pin( {\sl location, label, Picname,} n|e|s|w [L|M|I|O][N][E],
   {\sl pinno, optional length})}
-can be used to draw a variety of pins as illustrated in the \FR{sampleIC}.
+can be used to draw a variety of pins as illustrated in \FR{sampleIC}.
 To draw the left-side pins, for example, one can write
 \begin{verbatim}
   lg_pin( U.nw-(0,lg_pinsep), Vin, Pin1, w )
@@ -2422,7 +2445,7 @@ which executes the given actions successively with
 \input SLDsMan
  Standard single-line diagrams for power distribution employ many of
  the normal two-terminal elements along with others that are unique to
- the context.  This distribution contains a library of draft single-line
+ the context.  This distribution contains a library of single-line
  diagram (SLD) elements that can be loaded with the
  command {\tt include(libSLD.m4)}.
  The {\tt examples.pdf} and {\tt examplesSVG.html}
@@ -2473,7 +2496,7 @@ elements in \FR{SLDTwoTerms}.
 \begin{figure}[H]
    \vspace*{-\baselineskip}
    \SLDTransformers
-   \caption{The SLD draft transformers
+   \caption{The SLD transformers
      drawn by {\tt sl\_transformer({\sl linespec, key-value pairs,
      stem object, stem object, type {\tt S} circle object,
      type {\tt S} circle object})},
@@ -2628,7 +2651,7 @@ such as
 
 \begin{verbatim}
   resistor
-T: [linewid = linewid*1.5; up_; Q: bi_tr] with .Q.B at Here
+T: [linewid *= 1.5; up_; Q: bi_tr] with .Q.B at Here
   ground(at T.Q.E)
   resistor(up_ dimen_ from T.Q.C)
 \end{verbatim}
@@ -3534,7 +3557,7 @@ is not necessarily in the use of a specific language but in the
 element data encoded in the macros, which have been developed with
 reference to standards and refined over decades, and which now total
 thousands of lines.  The learning curve of \pic\ compares well with
-other possibilities, but some of the macros have become less readable
+other possibilities but some of the macros have become less readable
 as more options and flexibility have been added, and if starting
 over today, perhaps I would change some details.  Compromises have
 been made to preserve the compatability of some of the older macros
@@ -3687,10 +3710,7 @@ part of an argument must be protected by parentheses or quotes.  Thus,
 
 \noindent produces an error, whereas
 
-{\tt shadebox(box with .n at w`,'h)}
-
-\noindent and
-
+{\tt shadebox(box with .n at w`,'h)} and
 {\tt shadebox(box with .n at (w,h))}
 
 \noindent do not. The parentheses are preferred.
@@ -3707,6 +3727,16 @@ Changing this line to
 
 \noindent
 cured the problem because the protecting parentheses are not stripped away.
+
+As a second example, the expansion of
+{\tt rgbstring(}{\sl red frac,green frac,blue frac}{\tt )}
+for postprocessor PSTricks or pgf contains a comma, so this macro is fragile
+when part of an argument of another macro.  One cure is to
+replace {\tt rgbstring(\ldots)} in the problematic argument
+by a name, {\tt newcolor} say, and define a pic macro:
+{\tt define newcolor \lbr{}rgbstring(\ldots)\rbr}
+so that {\tt newcolor} gets replaced by the color specification
+when needed during dpic execution.
 
 \item 
 \bflistitem{Default directions and lengths}{defaultdir}
@@ -3739,7 +3769,12 @@ for example,
 {\tt Point\_(45); source(to rvec\_(0.5,0))}
 
 \item 
-\bflistitem{Processing sequence}{sequence}
+%\bflistitem{Processing sequence}{sequence}
+%It is easy to forget that \Mfour finishes before \pic processing
+%begins. Consequently, it may be puzzling that the following mix of
+%a \pic loop and the \Mfour macro {\tt s\_box} does not appear to produce
+%the required result:
+\bflistitem{Mixing m4 and dpic code}{mixing}
 It is easy to forget that \Mfour finishes before \pic processing
 begins. Consequently, it may be puzzling that the following mix of
 a \pic loop and the \Mfour macro {\tt s\_box} does not appear to produce
@@ -3754,6 +3789,19 @@ repaired by using an \Mfour loop:
 {\tt for\_(1,5,1,`s\_box(A[m4x]); move')}
 
 Note that the loop index variable {\tt m4x} is automatically defined.
+
+Another potential problem is that macros like {\tt vec\_()} and {\tt
+rvec\_()} attempt to produce the simplest output possible, depending on
+their arguments, in order to facilitate debugging.  This is accomplished
+by checking for multiplication by 0, 1, or -1 and simplifying
+accordingly, and also checking for addition or subtraction of 0.
+However, their arguments may change inside a pic loop, for example,
+causing difficulties.  A recent switch in {\tt libgen.m4} (that is,
+{\tt define(\LQ{}robustcode\_\RQ,1)}), will avoid these changes, if
+you must, for robustness at the expense of longer output expressions.
+The robust macros {\tt vec\_r()} and {\tt rvec\_r()} are also provided.
+Better strategies may be to avoid argument-sensitive m4 macros in pic
+loops or to use m4 loops instead.
 
 \item 
 \bflistitem{Quotes}{quotes}

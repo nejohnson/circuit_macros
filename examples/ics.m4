@@ -318,13 +318,16 @@ define(`DIP',`[ pinct= ifelse(`$1',,8,`$1')
                             keys: pinsep=expr; (0.25)
                                   pincount=expr; (8 per side)
                                   hght=expr; ((pincount+1)*pinsep)
-                                  wdth=expr; (0.6*hght)'
-                            `8 pins per side; pin labels
+                                  wdth=expr; (0.6*hght)
+                                  box=attributes; (shaded light blue)
+                            8 pins per side; pin labels
                              VIN, SHDN, CSS, BURST_EN, VFB, VC, SYNC, FSET,
                              SGND, SENSEM, SENSEP, PGND, VCC, SW, TG, BOOST' 
 define(`LT3724',`[ pushkeys_(`$1',`pinsep:0.25; pincount:8;
-   hght:(m4`'m4pincount+1)*m4`'pinsep; wdth:0.6*m4`'hght')dnl
-  Chip: box wid wdth ht hght shaded rgbstring(.94,.68,.76) "`LT3724'"
+   hght:(m4`'pincount+1)*m4`'pinsep; wdth:0.6*m4`'hght;
+   box:shaded LTtmpcolr:N')dnl
+   define LTtmpcolr {rgbstring(0.9,0.96,1)}
+  Chip: box wid m4wdth ht m4hght m4box "`LT3724'" ; undefine LTtmpcolr
   foreach_(`m4hx',`ifelse(m4hx,nil,,
    `patsubst(m4hx,^[^:]*:): Chip.nw-(0,m4Lx*hght/(m4pincount+1))
    "patsubst(m4hx,:.*)" ljust at Chip.nw-(0,m4Lx*hght/(m4pincount+1))')',
@@ -337,8 +340,7 @@ define(`LT3724',`[ pushkeys_(`$1',`pinsep:0.25; pincount:8;
    "patsubst(m4hx,:.*)" rjust at Chip.se+(0,m4Lx*hght/(m4pincount+1))')',
   SGND, SENSE$^-$:SENSEM, SENSE$^+$:SENSEP, PGND,
   V$_{\hbox{\tiny CC}}$:VCC, SW, TG, BOOST)
-  `$2' popdef(`m4pinsep',`m4pincount',`m4hght',`m4wdth') ]')
-
+  `$2' popdef(`m4pinsep',`m4pincount',`m4hght',`m4wdth',`m4box') ]')
 
                            `Here is another way to draw an IC and
                             label its pins:'

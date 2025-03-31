@@ -12,18 +12,18 @@ define(`NL',`; move down $1; right_')
    {source(,I) ; move ; "`\tt source(,I)'" ljust} NL
    {C:source(,i) ; move ; "`\tt source(,i)'" ljust} NL
    {D:source(,ti) ; move ; "`\tt source(,ti)'" ljust} NL
+   {source(,dci) ; move ; "`\tt source(,dci)'" ljust} NL
    {source(,ii) ; move ; "`\tt source(,ii)'" ljust} NL
    {source(,V) ; move ; "`\tt source(,V)'" ljust} NL
    {source(,v) ; move ; "`\tt source(,v)'" ljust} NL
    {source(,tv) ; move ; "`\tt source(,tv)'" ljust} NL
+   {source(,dcv) ; move ; "`\tt source(,dcv)'" ljust} NL
    {source(,SC) ; move ; "`\tt source(,SC)'" ljust} NL
    {source(,AC); move ; "`\tt source(,AC)'" ljust} NL
    {source(,X) ; move ; "`\tt source(,X)'" ljust} NL
    {source(,G) ; move ; "`\tt source(,G)'" ljust} NL
    {source(,Q) ; move ; "`\tt source(,Q)'" ljust} NL #(0.3)
    {source(,F) ; move ; "`\tt source(,F)'" ljust} NL
-   {geiger(,,,,fill_(0.9)); move;
-     "`\tt \shortstack[l]{geiger(,{,},{,}\\ fill\_(0.9))}'" ljust} NL
 }
    move right_ 2.0
 {
@@ -59,6 +59,8 @@ define(`NL',`; move down $1; right_')
    {consource(,tv) ; move ;  "`\tt consource(,tv)'" ljust} NL(0.3)
    {proximity ; move ;
      "`\tt \shortstack[l]{proximity\\ = consource(,P)}'" ljust} NL(0.35)
+   {geiger(,,,,fill_(0.9)); move;
+     "`\tt \shortstack[l]{geiger(,{,},{,}\\ fill\_(0.9))}'" ljust} NL
 
 iflatex(`ifpsfrag(,`latexcommand(})')')
 .PE

@@ -142,6 +142,7 @@ Plant: box wid boxwid*3/2 ht boxht*5/4
 
 # . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . #
 
+ifelse(0,1,`
 Multiblock: [
 boxht = 0.4
 boxwid = boxht
@@ -218,7 +219,85 @@ UR:(D.e,UL) + (0.1,0)
 ] with .nw at last [].sw + (0,-0.3)
   "(d) Nonlinear feedforward (for performance) and small-signal feedback
      (for stability)" below ljust at Nonlinear.sw+(0,-5pt__)
+')
+# Gimbal.m4
+# https://tex.stackexchange.com/questions/734796/how-to-create-a-gimbal-model-for-one-axis-using-tikz
 
-#print PID.n.y - Nonlinear.s.y
+#gen_init
+#svg_font(sans-serif,9bp__)
+Gimbal: [
+textht = 9bp__
+circlerad = 8bp__
+linewid = linewid*4/3
+toffset = textht*3/2
+textoffset = textht/2
+
+ Ir: arrow right_ linewid*3/2
+  { "Current" ljust at Ir.start+(0,toffset) "reference" ljust
+    "svg_it(i)svg_sub(reference)" ljust at Ir.start-(0,toffset*2/3) }
+ Ka: box "svg_it(K)svg_sub(a)"
+  { "Current" at Ka.s -(0,toffset) "amplifier gain" }
+  arrow right_ linewid*3/2
+  { "Motor" at last arrow+(0,toffset) "current" }
+ Kt: box "svg_it(K)svg_sub(t)"
+  { "Motor torque" at Kt.s -(0,toffset) "constant" }
+  arrow
+ S1: circle; {"-" at S1.n above ljust; "+" at S1.w above rjust }
+  arrow
+ GI: box #"\frac{1}{J`'svg_sub(s)}";
+  { "svg_it(1)" at GI above
+    "svg_it(J)svg_sub(s)" wid toffset*5/4 at GI below 
+    line right_ last "".e.x - last "".w.x with .c at GI }
+  arrow "svg_omega`'svg_sub(h)" above 
+  { "Gimbal inertia" at GI.s -(0,toffset) }
+ S2: circle at Here+(0,3/2*boxht)
+  {"-" at S2.e above ljust; "+" at S2.s below rjust }
+  { arrow <- right_; "svg_omega`'svg_sub(b)" above rjust }
+  arrow left_ from S2.w to (GI.e,S2)
+ Bv: box "svg_it(B)svg_sub(v)"
+  arrow left_ "svg_it(T)svg_sub(viscous)" below
+ S3: circle "+"
+  { arrow <- from S3.w; "svg_it(T)svg_sub(ext)" above ljust }
+  arrow from S3 to S1 chop
+ Fc: box ht boxht*3/2 at Bv+(0,boxht*7/4)
+  arrow from S2.n to (S2,Fc) then to Fc.e
+  arrow from Fc.w to (S3,Fc) then to S3.n
+  "svg_it(T)svg_sub(friction)" at (S3,Fc) above
+  [ Orig: Here; V: arrow thick 0.4 from Orig up_ Fc.ht*5/12
+   H: arrow thick 0.4 right_ Fc.wid*5/6 with .c at Orig
+    line thick 1.2 up Fc.ht/2 with .c at Orig
+    spline 0.55 thick 1.2 down_ boxht/5 right_ boxht/9 \
+      then right_ boxwid/9 then right_ boxwid/4 up_ boxwid/8 
+    { "svg_it(F)svg_sub(c)" above }
+    spline 0.55 thick 1.2 from last line.start up_ boxht/5 left_ boxht/9 \
+      then left_ boxwid/9 then left_ boxwid/4 down_ boxwid/8 
+    { "svg_it(-F)svg_sub(c)" below }
+    ] with .Orig at Fc
+ Gl: box wid boxwid*7/4 with .e at GI.e+(0,-boxht*2)
+  { "svg_omega`'svg_sub(g)svg_sup(2)" at Gl above
+    "svg_it(s)svg_sup(2) + 2`'svg_zeta`'svg_omega`'svg_sub(g)s +
+     svg_omega`'svg_sub(g)svg_sup(2)" at Gl below
+    line right_ Gl.wid*7/8 with .c at Gl }
+  { "Gyro lowpass" at Gl.s -(0,toffset) }
+  arrow from Gl.e to (S2,Gl) then to S2.s
+ Gd: box wid boxwid*2 at (Kt,Gl)
+  { "svg_small((svg_it(d)svg_sup(2)/12)s`'svg_sup(2) - (svg_it(d)/2)s + 1,85)" \
+     at Gd above
+    "svg_small((svg_it(d)svg_sup(2)/12)s`'svg_sup(2) + (svg_it(d)/2)s + 1,85)" \
+     at Gd below
+    line right_ Gd.wid*7/8 with .c at Gd }
+  { "Gyro delay" at Gd.s -(0,toffset) }
+  arrow left_ from Gl.w to Gd.e
+  arrow left_ from Gd.w chop 0 chop
+ S4: circle "+"
+  {"Gyro noise" at (S4,last ""); arrow from last "".n to S4.s }
+ Rm: arrow left_ from S4.w to (Ir.start,S4)
+  { "Rate" ljust at Here+(0,toffset) "measurement" ljust }
+    "svg_omega`'svg_sub(measured)" ljust at Here-(0,toffset*2/3)
+  
+# command "</g>"
+] with .nw at last [].sw + (0,-0.25)
+  "(c) Single-axis gimbal model" below ljust at Gimbal.sw+(0,-5pt__)
+
 command "</g>"
 .PE

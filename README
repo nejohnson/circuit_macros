@@ -1,5 +1,5 @@
 
-* Circuit_macros Version 10.7, copyright (c) 2024 J. D. Aplevich under     *
+* Circuit_macros Version 10.8, copyright (c) 2025 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -117,9 +117,9 @@ USAGE
   from within the tex document source as described in the manual. For
   near-immediate viewing of the results, three windows can be kept open:
   one in which to edit the source, one to process the source and produce
-  postscript or pdf, and a viewer such as gv or GSview 5.0. A window
-  displaying the manual is also useful when you are composing a significant
-  diagram.
+  postscript or pdf, and a viewer such as gv, GSview 5.0, or Okular, for
+  example. A window displaying the manual is also useful when you are
+  composing a significant diagram.
 
 INSTALLATION AND TESTING: See the INSTALL file.
 

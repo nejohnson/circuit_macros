@@ -8,7 +8,7 @@ divert(-1)
                                 `cbresistor(linespec, keys)
                                  keys:
                                    lgth=expr; wdth=expr;
-                                   body=body attributes, e.g. shaded "green"
+                                   body=body attributes; e.g. shaded "green"
                                    type=A|B; pinched body shape
                                    colors=color:color:...;
                                      Up to 6 colors, a color may be nul '

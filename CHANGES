@@ -1,5 +1,8 @@
 CHANGES
 
+Version 10.8: New macros vec_r, rvec_r, adjust, and heatsink.
+  Small changes and additions to sarrow, arrester, Darlington, resistor,
+  diode, hatchbox, transformer, source, consource.
 Version 10.7: Minor changes and additions to ics.m4 and macros polygon,
   jack, LH_symbol, LT_symbol, opamp, amp, sarrow, dashline. Extra
   examples.

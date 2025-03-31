@@ -78,7 +78,7 @@ blskip = 0.1
   "\SI{12}{\volt}" at VOUT+(0,-blskip*1.2) ljust
   "\SI{50}{\watt}" at VOUT+(0,-blskip*1.2*2) ljust
 
-  "High voltage step-down regulator" ljust at (M1.e.x+10bp__,QR.n.y) \
+  "Step-down regulator" ljust at (M1.e.x+10bp__,QR.n.y) \
   "\SI{48}{\volt} TO \SI{12}{\volt}, \SI{50}{\watt}" ljust
   ]
 #showbox_

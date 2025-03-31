@@ -77,6 +77,14 @@
    Tap names are Tap1, Tap2, $\cdots$ by default  or
    Name1, Name2, $\cdots$ if specified 
    \seesect{Composite:}}%
+\macrodef{adjust}{adjust}{([at {\sl position}], {\sl keys})}%
+  {cct}%
+  { Ajdustment screwhead in a [ ] block.
+   {\sl keys:}
+    {\tt size={\sl expression;}}
+    {\tt angle={\sl degrees;}}
+    {\tt slotwid={\sl expression;}}
+    {\tt circle={\sl attributes;}}}%
 \macrodef{along\_}{along_}{({\sl linear object name})}%
   {gen}%
   {short for {\tt between {\sl name}.start and {\sl name}.end}}%
@@ -198,9 +206,9 @@
   {$\;\;$ Find the index in {\sl array[1:n]} of the first occurrence
    of the minimum array element value.  The value is assigned if arg4 is
    nonblank; see {\tt arraymax}.}%
-\macrodef{arrester}{arrester}{(\linespec,{\sl chars},
-                                   {\sl len}[:{\sl arrowhead ht}],
-                                   {\sl ht}[:{\sl arrowhead wid}],
+\macrodef{arrester}{arrester}{(\linespec, {\sl chars}[D[L|R]],
+                                   {\sl body len}[:{\sl arrowhead ht}],
+                                   {\sl body ht}[:{\sl arrowhead wid}],
                                    {\sl attributes} )}%
   {cct}%
 {Arg2 {\sl chars:}\\
@@ -218,8 +226,9 @@
     {\sl Modifiers appended to arg2:}\\
     {\tt R=} right orientation\\
     {\tt L=} left orientation\\
-    {\tt D=} add terminals {\sl A, B, G} for {\tt S, E} only\\
-    Arg5 applies to options C, E, S
+    {\tt D=} for {\tt S, E} only, create a 3-terminal composite element
+      with terminals {\sl A, B, G,} placed as a block since Arg1 now determines
+      length and direction but not position.\\
     \seesect{Twoterminal:}}%
 \macrodef{arrowline}{arrowline}{(\linespec)}%
   {cct}%
@@ -473,10 +482,21 @@
 \macrodef{cmyktorgb}{cmyktorgb}{({\sl c, m, y, k, r, g, b})}%
   {dpictools}%
   {$\;\;$ cmyk values in percent, i.e., 0 to 100, to rgb.}%
-\macrodef{consource}{consource}{(\linespec,V|I|v|i,R,{\sl attributes})}%
+\macrodef{consource}{consource}{(\linespec, V|I|tv|v|ti|i|P, R,
+    {\sl attributes})}%
   {cct}%
-  {voltage or current controlled source with alternate forms;
-   {\tt R}: reversed polarity\seesect{Twoterminal:}}%
+  {controlled source or sensor with alternate forms;
+   {\tt V}: voltage;
+   {\tt I}: current;
+   {\tt v}: voltage type 2;
+   {\tt tv}: voltage type 3;
+   {\tt i}: current type 2;
+   {\tt ti}: current type 3;
+   {\tt P}: proximity sensor;
+   {\tt R}: reversed polarity.
+  Body internal locations N, S, E, W, and C are defined.
+  Arg 4 can be used to modify the body or to add internal symbols, e.g.\\
+    {\tt consource(,{,},fill\_(0.9); "S" at C)}\seesect{Twoterminal:}}%
 \macrodef{ColoredV}{ColoredV}{%
    (box|circle|ellipse,({\sl r,g,b})|(({\sl colorseq}))[:{\sl nlines}],%
      {\sl attributes})}%
@@ -626,7 +646,7 @@
    B1= internal base lead\\
    D= damper diode\\
    R1= Q1 bias resistor; E1= ebox\\
-   R2= Q2 bias resistor; E1= ebox\\
+   R2= Q2 bias resistor; E2= ebox (require R1 or E1)\\
    Z= zener bias diode 
     \seesect{Semiconductors:}}%
 \macrodef{darrow}{darrow}{(\linespec,
@@ -719,7 +739,7 @@
 \macrodef{deleminit\_}{deleminit_}{}%
   {darrow}%
   {sets drawing direction for dlines}%
-\macrodef{Deltasymbol}{Deltasymbol}{(at {\sl position},keys,
+\macrodef{Deltasymbol}{Deltasymbol}{(at {\sl position, keys,}
     U|D|L|R|{\sl degrees}) (default {\tt U} for up)}%
   {cct}%
   {Delta symbol for power-system diagrams.
@@ -784,7 +804,7 @@
   {gen}%
   {macro for dimensioning diagrams; {\sl arrowhead=}{\tt -> | <-}}%
 \macrodef{diode}{diode}{(\linespec,
-B|b|CR|D|G|L|LE[R]|P[R]|S|Sh|T|U|V|v|w|Z|chars,
+B|b|CR|D|G|L|LE[R]|P[R]|S|Sh|T|U|V|v|w|Z|z|chars,
 [R][E])}%
   {cct}%
   {diode:
@@ -804,6 +824,7 @@ B|b|CR|D|G|L|LE[R]|P[R]|S|Sh|T|U|V|v|w|Z|chars,
    {\tt v}: varicap (curved plate)\\
    {\tt w}: varicap (reversed polarity)\\
    {\tt Z}: zener\\
+   {\tt z}: zener with angled centre bar\\
    appending {\tt K} to arg 2 draws open arrowheads;
    arg 3: {\tt R}: reversed polarity, {\tt E}: enclosure \seesect{Twoterminal:}}%
 %\macrodef{DIP}{DIP}{({\sl pin count, attributes})}%
@@ -1242,21 +1263,22 @@ B|b|CR|D|G|L|LE[R]|P[R]|S|Sh|T|U|V|v|w|Z|chars,
 \macrodef{hatchbox}{hatchbox}{({\sl boxspec,hashsep,hatchspec,angle})
   {\rm or} hatchbox({\sl keys})}%
   {gen}%
-% {Alternate invocation: {\tt hatchbox({\sl keys})}.
-  {Manhattan box hatched at a specified separation
-    and angle (default 45 degrees).
+  { If Arg1 contains keys then a box is drawn in the current direction
+    or as specified by {\tt boxdir}; otherwise the box is drawn to the right.
+    The hatch lines are at {\tt angle} with respect to the current direction
+    (default 45 degrees).
    Defined keys are:\\
     {\tt wid={\sl expr};}\\
     {\tt ht={\sl expr};}\\
     {\tt box={\sl attributes};} (e.g. {\tt dashed outline "{\sl color}"})\\
-    {\tt fillcolor="{\sl color}"|({\sl r,g,b});}\\
     {\tt hatchsep={\sl expr};}\\
     {\tt hatchspec={\sl attributes};}\\
-    {\tt angle={\sl expr};}
+    {\tt angle={\sl degrees};}\\
+    {\tt boxdir={\sl degrees};}\\
  e.g.,
    {\tt hatchbox(outlined "blue",{},dashed outlined "green" thick 0.4)};\\
    also
-   {\tt DefineRGBColor(mycolor,1,0.2,0.5);\\
+   {\tt define mycolor \lbr{}rgbstring(1,0.2,0.5)\rbr;\\ 
         hatchbox(box=dashed outlined mycolor)}}%
 \macrodef{Header}{Header}{(1|2,{\sl rows,wid,ht,box attributes})}%
   {log}%
@@ -1298,6 +1320,12 @@ n|e|s|w,{\sl length})}%
     {\tt box={\sl body attributes};}
       (e.g., {\tt dotted, dashed, outlined, shaded}).
     Args 3--5 are unused if any key is given}%
+\macrodef{heatsink}{heatsink}{(at {\sl position, keys,} U|D|L|R|{\sl degrees})}%
+  {cct}%
+  {Heatsink symbol drawn beside an element.
+   {\sl keys:} {\tt lgth={\sl expr;} hght={\sl expr;} fin={\sl attributes;}
+     base={\sl attributes;} fincount={\sl expr;}}
+     Arg3: drawing direction (default {\tt R}) }%
 \macrodef{hexadecimal\_}{hexadecimal_}{($n$, [$m$])}%
   {gen}%
   {hexadecimal representation of $n,$ left padded to $m$ digits if the second
@@ -2053,6 +2081,7 @@ degrees, attributes})}%
     {\tt H}: squared,\\
     {\tt N}: IEEE,\\
     {\tt B}: not burnable,\\
+    {\tt T}: thermistor,\\
     {\tt V}: varistor variant,\\
     {\tt R}: right-oriented;\\
     Arg4: {\sl cycle width} (default {\tt dimen\_}$/6$)
@@ -2086,7 +2115,11 @@ degrees, attributes})}%
    are fractions in the range $[0,1]$; For example, {\tt box outlined
    rgbstring(0.1,0.2,0.7) shaded rgbstring(0.75,0.5,0.25)}.  For those
    postprocessors that allow it, there can be one argument which is the
-   name of a defined color}%
+   name of a defined color.
+   This macro can be fragile when used as an m4 macro argument.
+   Then something like the following delays expansion:\\
+   {\tt define rgbpurp \lbr{}rgbstring(0.5,0,1)\rbr;}\\
+   {\tt curve(,{,},rail=outlined rgbpurp)} }%
 \macrodef{rgbtocmyk}{rgbtocmyk}{({\sl r, g, b, c, m, y, k})}%
   {dpictools}%
   {$\;\;$ rgb to cmyk values in the range 0 to 100.}%
@@ -2192,6 +2225,9 @@ degrees, attributes})}%
 \macrodef{rvec\_}{rvec_}{({\sl x},{\sl y})}%
   {gen}%
   {location relative to current direction}%
+\macrodef{rvec\_r}{rvec_r}{({\sl x},{\sl y})}%
+  {gen}%
+  {Robust location relative to current direction for use in dpic loops}%
 
 \Letter{S}%
 
@@ -2806,6 +2842,7 @@ justification},cw|ccw,
                {\tt i}: alternate current source;\\
                {\tt ii}: double arrow current source;\\
                {\tt ti}: truncated-bar alternate current source;\\
+               {\tt dci}: DC current source;\\
                {\tt L}: lamp;\\
                {\tt N}: neon;\\
                {\tt NA}: neon 2;\\
@@ -2819,9 +2856,10 @@ justification},cw|ccw,
                {\tt T}: triangle;\\
                {\tt U}: square-wave;\\
                {\tt V}: voltage source;\\
-               {\tt X}: interior X;\\
                {\tt v}: alternate voltage source;\\
                {\tt tv}: truncated-bar alternate voltage source;\\
+               {\tt dcv}: DC voltage source;\\
+               {\tt X}: interior X;\\
                other: custom interior label or waveform;\\
         arg 4: R: reversed polarity;\\
         arg 5 modifies the circle (body) with e.g., color or fill;\\
@@ -3108,6 +3146,10 @@ brushht})}%
 \macrodef{vec\_}{vec_}{({\sl x},{\sl y})}%
   {gen}%
   {position rotated with respect to current direction}%
+\macrodef{vec\_r}{vec_r}{({\sl x},{\sl y})}%
+  {gen}%
+  {Robust position rotated with respect to current direction for use in
+   dpic loops}%
 \macrodef{vec3}{vec3}{({\sl vector})}%
   {dpictools}%
   {$\;\;$ Expands to the threee components of the vector argument separated
@@ -3188,10 +3230,10 @@ brushht})}%
 
 \Letter{Y}%
 
-\macrodef{Ysymbol}{Ysymbol}{(at {\sl position},keys,
+\macrodef{Ysymbol}{Ysymbol}{(at {\sl position, keys,}
     U|D|L|R|{\sl degrees}) (default {\tt U} for up)}%
   {cct}%
-  {Y symbol for power-system diagrams
+  {Y symbol for power-system diagrams.
    {\sl keys:} {\tt size={\sl expression}; type=G}}%
 
 \Letter{Z}%

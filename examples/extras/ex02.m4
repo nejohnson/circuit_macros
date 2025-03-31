@@ -21,35 +21,35 @@ linewid = linewid*4/5
  leng = elen_
  define(`fromcentre',`move to C+(-elen_/2,-elen_*cosd(15)/(2*sind(15)))')
  C: dot
-  { fromcentre()
-     for i = 0 to 359 by 30 do {
-        Point_(i); inductor 
-        }
-     }
+ { fromcentre()
+   for i = 0 to 359 by 30 do { Point_(i); inductor }
+   }
   define(`elen_',leng*0.8)
   { fromcentre()
-     for i=0 to 359 by 30 do {
-        Point_(i); inductor(,W) 
-        }
-     }
+    for i=0 to 359 by 30 do { Point_(i); inductor(,W) }
+    }
   define(`elen_',leng*0.6)
   { fromcentre()
-     for i=0 to 359 by 30 do {
-        Point_(i); resistor 
-        }
-     }
+    for i=0 to 359 by 30 do { Point_(i); resistor }
+    }
   define(`elen_',leng*0.4)
   { fromcentre()
-     for i=0 to 359 by 30 do {
-        Point_(i); capacitor(,C)
-        }
-     }
+    for i=0 to 359 by 30 do { Point_(i); capacitor(,C) }
+    }
   define(`elen_',leng*0.2)
   { fromcentre()
-     for i=0 to 359 by 30 do {
-        Point_(i); diode 
-        }
-     }
+    for i=0 to 359 by 30 do { Point_(i); diode }
+    }
+  define(`elen_',`dimen_*3/2')
+  ] with .sw at last [].se+(linewid,0)
+
+[
+linewid *=1.5
+for ang=0 to 359 by 30 do {
+  ebox(from (0,0) to (Rect_(elen_,ang)))
+  hatchbox(boxdir=ang;angle=70;hatchspec=thick 0.4 outlined "red";
+    wid=dimen_/2; ht=dimen_/5; hatchsep=dimen_/2/5) at last []
+  }
   ] with .sw at last [].se+(linewid,0)
 
 .PE
