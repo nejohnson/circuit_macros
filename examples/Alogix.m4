@@ -62,10 +62,10 @@ G: [
   `"{\tt Autologix(SRff(And(x,y),Nand(x,y)),LRV)}"' wid 253pt__ ht 7pt__ \
     with .w at last [].sw+(0,-10pt__)
 
-undefine(`extras')
-#efine(`extras')
+undefine(`moreexamples')
+#efine(`moreexamples')
 
-ifdef(`extras',`
+ifdef(`moreexamples',`
   Q1: Autologix(Nor(Nor(A,And(B,C)),Nand(Not(B),D))) \
     with .nw at A.sw+(0,-61bp__)
   foreach_(`x',`"\sf x" at last [].In`'x above',A,B,C,D)

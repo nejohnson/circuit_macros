@@ -14,10 +14,6 @@ ifelse(1,1,`
 # This draws the symbolic chip with external circuitry
 svg_font(sans-serif,9bp__)
 
-define(`pinsep',`svg_baselineskip*2.5')
-define(`hght',`9*pinsep')
-define(`wdth',`0.6*hght')
-
 Q1: LT3757
 
   resistor(down_ dimen_*3/4 from Q1.VC); llabel(,22 k)

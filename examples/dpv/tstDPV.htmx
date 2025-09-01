@@ -130,7 +130,6 @@ There are other issues:
     <li>
       m4tt`'svg_font(</g>font-face,nominal size[:dptextratio],textoffset,
          dpic commands`'m4tt)</g>:
-         Change font face, size, textratio and dpic textoffset parameters.
          Change font face and dpic m4tt`'textht</g>, m4tt`'dptextratio</g>,
          and m4tt`'textoffset</g> parameters.
          If arg4 is blank, the font is changed and
@@ -258,6 +257,7 @@ There are other issues:
 </table>
 <table cellpadding="2" cellspacing="0" width="75%" >
 <tr>
+<td width="15%"> m4tt svg_amp</g> <td align="left"> changecom(,)&`#'38;changecom(`#')
 <td width="8%"> m4tt svg_emsp</g> <td width="50px" align="left"> |changecom(,)&`#'8195;changecom(`#')|
 <td width="8%"> m4tt svg_ensp</g> <td width="50px" align="left"> |changecom(,)&`#'8194;changecom(`#')|
 <td width="8%"> m4tt svg_thinsp</g> <td width="50px" align="left"> |changecom(,)&`#'8201;changecom(`#')|
@@ -274,10 +274,12 @@ There are other issues:
     but many more could be added and they should be customized for
     particular applications.  Adjustments may also have to be made to
     obtain the proper snap-to actions.
+<!--
   <li> Link experiments: Click on the resistor or source of quickDPV
     to go to external
    files in new windows.  Click on "n-port" in NportDPV to replace the diagram
    and then "back" to return.
+-->
   <li> Some of the assumptions used to create this draft may be
    na&`#'239;ve.
    Comments are welcome.

@@ -329,15 +329,15 @@ define(`LT3724',`[ pushkeys_(`$1',`pinsep:0.25; pincount:8;
    define LTtmpcolr {rgbstring(0.9,0.96,1)}
   Chip: box wid m4wdth ht m4hght m4box "`LT3724'" ; undefine LTtmpcolr
   foreach_(`m4hx',`ifelse(m4hx,nil,,
-   `patsubst(m4hx,^[^:]*:): Chip.nw-(0,m4Lx*hght/(m4pincount+1))
-   "patsubst(m4hx,:.*)" ljust at Chip.nw-(0,m4Lx*hght/(m4pincount+1))')',
+   `patsubst(m4hx,^[^:]*:): Chip.nw-(0,m4Lx*m4hght/(m4pincount+1))
+   "patsubst(m4hx,:.*)" ljust at Chip.nw-(0,m4Lx*m4hght/(m4pincount+1))')',
   V$_{\hbox{\tiny IN}}$:VIN, SHDN, C$_{\hbox{\tiny SS}}$:CSS,
   BURST\_EN:BURST_EN, V$_{\hbox{\tiny FB}}$:VFB, V$_{\hbox{\tiny C}}$:VC, SYNC,
   f$_{\hbox{\tiny SET}}$:FSET)
   line right_ 23bp__ from SHDN+(textoffset,textht/2+4bp__)
   foreach_(`m4hx',`ifelse(m4hx,nil,,
-   `patsubst(m4hx,^[^:]*:): Chip.se+(0,m4Lx*hght/(m4pincount+1))
-   "patsubst(m4hx,:.*)" rjust at Chip.se+(0,m4Lx*hght/(m4pincount+1))')',
+   `patsubst(m4hx,^[^:]*:): Chip.se+(0,m4Lx*m4hght/(m4pincount+1))
+   "patsubst(m4hx,:.*)" rjust at Chip.se+(0,m4Lx*m4hght/(m4pincount+1))')',
   SGND, SENSE$^-$:SENSEM, SENSE$^+$:SENSEP, PGND,
   V$_{\hbox{\tiny CC}}$:VCC, SW, TG, BOOST)
   `$2' popdef(`m4pinsep',`m4pincount',`m4hght',`m4wdth',`m4box') ]')
@@ -355,7 +355,7 @@ define(`LT3724',`[ pushkeys_(`$1',`pinsep:0.25; pincount:8;
                              bottom: VC, GND, INTVCC'
 define(`LT3757',`[ pushkeys_(`$1',`pinsep:0.25; pincount:8;
    hght:(m4`'pincount+1)*m4`'pinsep; wdth:0.6*m4`'hght')dnl
- Chip: box wid wdth ht hght shaded rgbstring(0.65,0.52,0.325) "`LT3757'" above
+ Chip: box wid m4wdth ht m4hght shaded rgbstring(0.9,0.96,1) "`LT3757'" above
   VIN: Chip.n; "$V_{\hbox{\tiny IN}}$" at VIN below
   foreach_(`LL',`m43757label(nw,sw,ljust, m4pincount, patsubst(LL,:,`,'))',
     SHU:2:"SHDN/UVLO", SYNC:5, RT:7, SS:8)

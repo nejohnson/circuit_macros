@@ -1,5 +1,5 @@
 
-* Circuit_macros Version 10.8, copyright (c) 2025 J. D. Aplevich under     *
+* Circuit_macros Version 10.9, copyright (c) 2025 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -192,8 +192,7 @@ EXAMPLES
   test the boundaries of the domain of application of dpic with m4
   macros. Read the manual Circuit_macros.pdf and view examples.pdf in the
   examples directory or make and view the html file in the examples/dpv
-  directory. For the curious, there are additional source files in
-  the examples/extras directory that are not shown in examples.pdf.
+  directory. Yet more examples are in the examples/extras directory.
   Try http://ece.uwaterloo.ca/~aplevich/Circuit_macros/ for the possibly
   unstable development version of these macros.
 

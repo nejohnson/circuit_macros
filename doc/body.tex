@@ -134,8 +134,8 @@ labeled circuits.
      Northwest:$\;$Origin+(0,elen\_)}) and circuit branches drawn between them;
      or absolute coordinates can be used (e.g., {\tt source(up\_
      from (0,0) to (0,0.75))} ).  Element sizes can be varied and
-     non-two-terminal elements included (\FR{QTrans}) as described in
-     later sections.\label{quick}}%
+     non-two-terminal elements included as described in later sections
+     (\FR{QTrans}).\label{quick}}%
    \end{figure}
 
 \subsubsection{\protect{Using \Mfour}%
@@ -752,8 +752,8 @@ operating-system commands, \pic macros, and external file inclusion.
 
 \xection{Two-terminal circuit elements\label{Basictwo:}}
 There is a fundamental difference between the two-terminal elements, each
-of which is drawn along an invisible straight-line segment,
-and other elements, which are generally compound objects
+of which is drawn along an invisible straight-line
+segment, and other elements, which are generally compound objects
 in {\tt[} {\tt]} blocks as described in \SR{Compoundobjects:}
 and \SR{Composite:}.
 The two-terminal element macros follow a
@@ -898,7 +898,7 @@ done by redefining {\tt dimen\_} globally as described in \SR{Circuitscaling:}.
 %{\tt resized(1.8,`diode',right\_ 0.4);}
 %{\tt resized(1.8,`reversed',`diode',right\_ 0.4)}
 
-\enlargethispage{\baselineskip}
+%\enlargethispage{\baselineskip}
 \FR{Resistors} shows some resistors with typical variants.
 The first macro argument specifies the
 \begin{figure}[H]
@@ -906,10 +906,13 @@ The first macro argument specifies the
    \caption{Resistors drawn by the macro
    {\tt resistor({\sl linespec, n}, {\sl chars}, {\sl cycle wid})}.
    The second argument is either an integer to specify number of cycles
-%  the letter {\tt E},
-   or blank. The third argument specifies the desired variant.
-   The default {\tt ebox} element designates a box resistor.}
-   \label{Resistors}
+   or blank for the default (3).
+   The third argument specifies the desired variant with {\tt R} added for
+   orientation to the right.
+   The default {\tt ebox} element designates a box resistor.
+   The alternative invocation is {\tt resistor({\sl linespec,
+    key}={\sl value sequence})} illustrated in the three bottom rows.
+   \label{Resistors}}%
    \end{figure}
 \noindent%
 invisible line segment along which the element is drawn.
@@ -917,7 +920,6 @@ If the argument is blank,
 the element is drawn from the current position in the current drawing
 direction along a default length.
 The other arguments produce variants of the default elements.
-
 Thus, for example,
 \par
 {\tt resistor(up\_ 1.25,7)}
@@ -937,6 +939,7 @@ See \SR{Composite:} for the {\tt variable} macro.
    \label{Capacitors}
     \end{figure}
 
+\pagebreak
 Inductors are illustrated in \FR{Inductors}.
 \begin{figure}[H]
    \input InductorsMan
@@ -970,7 +973,7 @@ More basic elements are in \FR{MoreTable}, and amplifiers in \FR{AmpTable}.
    \label{AmpTable}
    \end{figure}
 
-%\enlargethispage{\baselineskip}
+\pagebreak
 Diodes are shown in \FR{Diodes}.
 \begin{figure}[H]
    \input DiodesMan
@@ -987,6 +990,7 @@ at 45 degrees, for example:
 {\tt define(`myLED',`diode(`\$1'); em\_arrows(N,45)
  with .Tail at last [].ne')}
 
+\enlargethispage{\baselineskip}
 \FR{Sources} shows sources, many of which contain internal symbols,
 and of which the {\tt AC} and {\tt S} options illustrate the need
 to draw a single cycle of a sinusoid or approximate sinusoid.
@@ -997,23 +1001,24 @@ to draw a single cycle of a sinusoid or approximate sinusoid.
       macro is a wrapper for {\tt source}.}
    \label{Sources}
    \end{figure}
+\input{Symbols.tex}%
 As a convenience,
 the macro {\tt ACsymbol(at {\sl position, length, height,}
   [n:][A]U|D|L|R|{\sl degrees})} defines an interface to
 the {\tt sinusoid} macro.  For example, to add the symbol
-``\input{ACsymbol.tex}'' to an ebox:
+``\ACSymbol'' to an ebox:
 \par
 {\tt ebox; $\lbrace$\ ACsymbol(at last [],{,},dimen\_/8) $\rbrace$}
 
 \noindent
-For direct current (\input{DCsymbol.tex}), there is also
+For direct current (\DCSymbol), there is also
 {\tt DCsymbol(at {\sl position, length, height,} U|D|L|R|{\sl degrees})},
 and for power-system diagrams, macros
 {\tt Deltasymbol(at {\sl position, keys,} U|D|L|R|{\sl degrees})},
 and
-{\tt Ysymbol(at {\sl position, keys,} U|D|L|R|{\sl degrees})}.
+{\tt Ysymbol(at {\sl position, keys,} U|D|L|R|{\sl degrees})}
+that generate symbols ``\DeltaSymbol'' and ``\YSymbol'' respectively.
 
-\enlargethispage{\baselineskip}
 Fuses, breakers, and jumpers are in \FR{Fuses},
 and switches with numerous controls in \FR{Switches}.
 %Switches with numerous controls are in \FR{Switches},
@@ -1062,7 +1067,6 @@ of which the {\tt E} and {\tt S} types may be either 2-terminal or as
    \label{Arresters}
    \end{figure}
 
-\pagebreak
 \FR{Variable} shows some two-terminal elements with
 arrows or lines overlaid to indicate variability using the macro
 \par
@@ -1094,6 +1098,7 @@ thus, the following line draws the third resistor in \FR{Variable}:
    \label{Variable}
    \end{figure}
 
+\pagebreak
 \FR{Emarrows} contains radiation-effect arrows for embellishing two-terminal
 and other macros.
 \begin{figure}[H]
@@ -1157,6 +1162,7 @@ it begins with {\tt sprintf} or a double
 quote, in which case the argument is copied literally.
 The third argument specifies the separation from the element.
 
+\pagebreak
 \subsection{Labels\label{Labels:}}
    Arbitrary text labels
    can be positioned by any \pic\ placement method including the
@@ -1277,6 +1283,8 @@ to establish element length and direction.
 As shown in \FR{Oblique},
 ``{\tt Point\_(-30); resistor}'' draws a resistor
 along a line with slope of~-30 degrees,
+and ``{\tt rpoint\_(to Z)}'' sets
+the current direction cosines to point from the current location to location Z.
 \begin{figure}[hbt]
 \vspace{-\baselineskip}
    \parbox{4.5in}{\small \verbatiminput{Oblique.m4}}%
@@ -1285,8 +1293,6 @@ along a line with slope of~-30 degrees,
    \caption{Illustrating elements drawn at oblique angles.}
    \label{Oblique}
    \end{figure}
-and ``{\tt rpoint\_(to Z)}'' sets
-the current direction cosines to point from the current location to location Z.
 
 To implement rotations, macro {\tt vec\_(x,y)}
 evaluates to the position {\tt (x,y)} rotated as defined by the
@@ -1485,7 +1491,7 @@ direction.
    \label{Potentiometers}
    \end{figure}
 
-\pagebreak
+%\pagebreak
 The macro {\tt
     addtaps([{\sl arrowhd} | type={\sl arrowhd};name={\sl Name}],
     {\sl fraction, length, fraction, length,}
@@ -1562,6 +1568,7 @@ shown in \FR{Antennas} are similar to those of {\tt ground}.
    \label{Antennas}
    \end{figure}
 
+\pagebreak
 \FR{Opamp} illustrates the macro {\tt
  opamp({\sl\linespec, - label, + label, size, chars, attributes})\label{OPAMP}}.
 \begin{figure}[H]
@@ -1622,7 +1629,7 @@ Thus,
 places an upward-facing speaker with input {\sl In2} at the
 current location.
 
-\pagebreak
+%\pagebreak
 The {\tt nport({\sl box specs {\tt[;} other commands{\tt]},
   nw, nn, ne, ns, space ratio, pin lgth, style})}
 macro is shown in \FR{Nport}.
@@ -1793,22 +1800,6 @@ The {\tt tstrip} macro allows keys
    \label{Pconn}
    \end{figure}
 
-A basic winding macro for magnetic-circuit sketches and similar figures
-is shown in \FR{Windings}.
-For simplicity, the complete spline
-is first drawn and then blanked in appropriate places using the background
-(core) color (\verb!lightgray! for example, default \verb!white!).
-\begin{figure}[H]
-%  \vspace*{-\baselineskip}%
-   \input WindingsMan
-   \caption{The {\tt winding(L|R, diam, pitch, turns, core wid, core color)}
-     macro draws a coil with axis along the current drawing direction.
-     Terminals {\tt T1} and {\tt T2} are defined.
-     Setting the first argument to {\tt R} draws a right-hand winding.}
-   \label{Windings}
-   \end{figure}
-
-\enlargethispage{\baselineskip}
 A few compositie macros have no terminals at all. {\tt ACsymbol}
  and {\tt DCsymbol} have been mentioned; some others are {\tt Ysymbol,}
  {\tt Deltasymbol,} {\tt adjust,} and the {\tt heatsink} shown in \FR{heatsink}.
@@ -1821,7 +1812,27 @@ A few compositie macros have no terminals at all. {\tt ACsymbol}
    \label{heatsink}
    \end{figure}
 
-%\pagebreak
+A basic winding macro for magnetic-circuit sketches and similar figures
+is shown in \FR{Windings}.
+For simplicity, the complete spline
+is first drawn and then blanked in appropriate places using the background
+(core) color (\verb!lightgray! for example, default \verb!white!).
+\begin{figure}[H]
+%  \vspace*{-\baselineskip}%
+   \input WindingsMan
+   \caption{The {\tt winding({\sl L|R, winding diam, pitch, nturns, core wid,
+      {\tt"}core color{\tt"}})}
+     macro draws a coil with axis along the current drawing direction.
+     Terminals {\tt T1} and {\tt T2} are defined.
+     Setting the first argument to {\tt R} draws a right-hand winding.
+     Similarly, {\tt arcwinding({\sl winding diam, start degrees,
+      end degrees, nturns, core centre rad, core width,
+      {\tt"}core color{\tt"}})} 
+     draws curved windings.  Negative {\sl core centre rad} puts the terminals
+     on the outside.}
+   \label{Windings}
+   \end{figure}
+
 \subsection{Semiconductors\label{Semiconductors:}}%
 \FR{Bip} shows the variants of bipolar transistor macro
 {\tt bi\_tr(\linespec,L|R,P,E)}
@@ -1850,7 +1861,6 @@ fourth to {\tt E} draws an envelope around the device.
    \label{Darlington}
    \end{figure}
 
-\enlargethispage{\baselineskip}
 The code fragment example in \FR{bitr} places a bipolar transistor,
 connects a ground to the emitter, and connects a resistor to the collector.
 \begin{figure}[H]
@@ -1875,16 +1885,6 @@ specified as shown in \FR{bitrans}.
    \label{bitrans}
    \end{figure}
 
-\pagebreak
-A UJT macro with predefined internal locations {\sl B1,} {\sl B2,}
-and {\sl E} is shown in \FR{ujt}.
-\begin{figure}[H]
-   \input ujtMan
-   \caption{UJT devices, with current drawing direction {\tt up\_}. }
-   \label{ujt}
-   \end{figure}
-
-
 The 3 or 4-terminal thyristor macro with predefined internal locations
  {\sl G} and {\sl T1,} {\sl T2,} or
  {\sl A,} {\sl K,} {\sl G,} and {\sl Ga} 
@@ -1903,7 +1903,6 @@ is much like a two-terminal element.
     to the second argument to draw open arrowheads.}
    \label{thyristor}
    \end{figure}
-\enlargethispage{\baselineskip}
 The wrapper macro
 {\tt thyristor\_t({\sl linespec, chars, label})} and similar macros
 {\tt scr, scs, sus,} and {\tt sbs}
@@ -1916,39 +1915,54 @@ but require a third argument for the label for the compound block; thus,
 draws the element from position {\sl A} to position {\sl B} with label
 {\sl Q3}, and draws a line from {\sl G}.
 
-\pagebreak
+A UJT macro with predefined internal locations {\sl B1,} {\sl B2,}
+and {\sl E} is shown in \FR{ujt}.
+\begin{figure}[H]
+   \input ujtMan
+   \caption{UJT devices, with current drawing direction {\tt up\_}. }
+   \label{ujt}
+   \end{figure}
+
 Some FETs with predefined internal locations {\sl S,} {\sl D,} and {\sl G} are
 also included, with similar arguments to those of {\tt bi\_tr,} as shown in
-\FR{fet}.
+\FR{fetwrap}.
 \begin{figure}[H]
 \vspace*{-\baselineskip}
-   \input fetMan
+   \input fetwrapMan
    \caption{JFET, insulated-gate enhancement and depletion MOSFETs,
-     simplified versions, graphene, and ferroelectric fets. 
+     simplified versions, graphene, ferroelectric fets, and a custom component. 
      These macros are wrappers that invoke the {\tt mosfet}
-     macro as shown in the second and lower rows.
-     The bottom-row examples show custom devices, the first
-     defined by omitting the substrate connection, and the second
-     defined using a wrapper macro.}
-   \label{fet}
+     macro.}
+   \label{fetwrap}
    \end{figure}
 In all cases the first argument is a linespec,
 and entering
 {\tt R} as the second argument orients the {\sl G} terminal to the right of the
 current drawing direction.
-The macros in the top three rows of the figure are wrappers for the
+The macros in the figure are wrappers for the
 general macro {\tt mosfet(\linespec,R,{\sl characters},E)}.
 The third argument of this macro is a subset of the characters
-$\{${\tt BDEFGLMQRSTXZ}$\}$, each letter corresponding to
-a diagram component as shown in the bottom row of the figure. 
+{\tt BDEFGHKMPOQRSTXZ}, each letter corresponding to
+a diagram component as shown in the figure. 
 Preceding the characters {\tt B}, {\tt G}, and {\tt S} by {\tt u} or {\tt d}
 adds an up or down arrowhead to the pin, preceding {\tt T} by {\tt d}
 negates the pin, and preceding {\tt M} by {\tt u} or {\tt d} puts the pin
 at the drain or source end respectively of the gate.
-The obsolete letter {\tt L} is equivalent to {\tt dM} and has been kept
-temporarily for compatibility.
+%The obsolete letter {\tt L} is equivalent to {\tt dM} and has been kept
+%temporarily for compatibility.
 This system allows considerable freedom in choosing or customizing components,
-as illustrated in \FR{fet}.
+and \FR{fetcomp} shows the subcomponents defined in {\tt mosfet}
+together with some custom elements that could be put in wrappers
+if used often.
+\begin{figure}[H]
+%\vspace*{-\baselineskip}
+   \input fetcompMan
+   \caption{Subcomponents defined in the {\tt mosfet} macro with a reference
+     frame, showing some
+     effects of preceding the subcomponent letter by {\tt u} or {\tt d.}
+     The bottom-row contains custom devices.}
+   \label{fetcomp}
+   \end{figure}
 
 The number of possible semiconductor symbols is very
 large, so these macros must be regarded as prototypes.
@@ -1958,6 +1972,7 @@ The {\tt thyristor(\linespec, {\sl chars})} macro in
 Another example is the {\tt tgate} macro shown in \FR{Tgate}, which
 also shows a pass transistor.
 \begin{figure}[H]
+\vspace*{-\baselineskip}
    \input TgateMan
    \caption{The {\tt tgate({\sl linespec,} [B][R|L])} element, derived from
      a customized diode and {\tt ebox}, and the
@@ -1968,7 +1983,6 @@ also shows a pass transistor.
    \label{Tgate}
    \end{figure}
 
-\pagebreak
 Some other non-two-terminal macros are {\tt dot}, which has an
 optional argument ``{\tt at} {\sl location}'', the line-thickness
 macros, the {\tt fill\_} macro, and {\tt crossover}, which is a useful if
@@ -2034,7 +2048,6 @@ by half the line thickness (macro {\tt hlth}) as shown on the upper row
 of the figure,
 or a two-segment line can be overlaid at the corner to produce the same effect.
 
-\pagebreak
 \xection{Looping\label{Looping:}}
 Sequential actions can be performed using either the
  \dpic command
@@ -2071,7 +2084,6 @@ Repetitive actions can also be performed with the {\tt libgen} macro
 which evaluates {\sl actions} and increments counter {\tt m4Lx}
 for each instance of {\sl variable} set to {\sl value1, value2, $\ldots$}
 
-\enlargethispage{\baselineskip}
 \vspace*{-0.5\baselineskip}
 \xection{Logic gates\label{Logicgates:}}
 Library {\tt liblog.m4} contains a selection of basic and advanced logic
@@ -2113,7 +2125,6 @@ regardless of gate orientation, as in \FR{FF}.
    \label{FF}
    \end{figure}
 
-\pagebreak
 Beyond a default number (6) of inputs, the
 gates are given wings as in \FR{exVIII}.
 \begin{figure}[H]
@@ -2200,6 +2211,7 @@ but requires internal locations of the block to be referenced using
    \label{Buffer}
    \end{figure}
 
+\enlargethispage{\baselineskip}
 \FR{FlipFlops} shows
 the macro {\tt FlipFlop(D|T|RS|JK, {\sl label, boxspec, pinlength})},
 which is a
@@ -2227,7 +2239,6 @@ a label, use {\tt lg\_bartxt(}{\sl label}{\tt)}.
 The {\sl pinopts} are {\tt [L|M|I|O][N][E]} as for the \verb|lg_pin| macro.
 Optional argument 7 is the pin length in drawing units.
 
-\enlargethispage{\baselineskip}
 \FR{Multiplexer} shows a multiplexer block with variations, and
  \FR{Demultiplexer} shows
 the very similar demultiplexer.
@@ -2797,7 +2808,6 @@ can be defined as shown in \FR{Thermal}.
    \label{Thermal}
    \end{figure}
 
-\pagebreak
 \Example{2}
 In the following,
 two macros are defined to simplify the repeated drawing
@@ -2885,7 +2895,6 @@ $3,$4,$5)')
    \label{Sinus}
    \end{figure}
 
-\pagebreak
 \Example{5}
 Repeated subcircuits might appear only
 as the subcircuit and its mirror image, for example, so the
@@ -3017,36 +3026,40 @@ by entering them into specific arguments, and if an argument is blank then
 a default parameter is used.
 For the resistor macro, for example:
 
-{\tt resistor( {\sl linespec, cycles, chars, cycle wid} );}
+{\tt resistor( {\sl linespec, cycles, chars, cycle wid} )}
 
 \noindent
 an integer (3, say) in the second argument specifies the number of cycles.
-Arguments could be entered in a key--value style (for example,
-{\tt resistor(up\_ elen\_,style=N;cycles=8}) instead of by positional
-parameters, but it was decided early on
-to keep macro usage as close as possible to \pic\ conventions.
 
-More recently, a mixed style has been adopted by which some
-parameters are entered using keys.  Two macros assist this process.
+Recently for some macros, a mixed style has been adopted by which
+parameters can entered using keys.  
+The previous case becomes
+
+{\tt resistor( {\sl linespec,} cycles=3; )}
+
+\noindent
+and the allowable keys for {\tt resistor} are given in the macro
+definition, in this case on \PR{resistord}.
+
+Two macros assist this process.
 The first is
 
 {\tt pushkey\_({\sl string, key, default value, }[N])}
 
-%The first argument is a sequence of terms of the form
-%{\tt {\sl key}={\sl value}}.
-%The terms are separated by semicolon (;) characters.
-For example in a macro, the line
+\noindent
+so that in a macro, the line
 
 {\tt pushkey\_( `\$2', wdth, dimen\_*2 )}
 
 \noindent
-checks macro argument 2 for the substring {\tt wdth=}{\sl expression}
-and, if found, defines the macro {\tt m4wdth}, using {\tt pushdef()},
-to equal {\tt ({\sl expression})}; if the substring is not found, {\tt
-m4wdth} is given the default value {\tt (dimen\_*2).} The enclosing
-parentheses are omitted if the fourth argument of {\tt pushkey\_} is
+checks macro argument 2 for the substring {\tt wdth=}{\sl expression}.
+If found, the macro {\tt m4wdth} is defined, using {\tt pushdef},
+to equal {\tt ({\sl expression})} with enclosing
+parentheses omitted if the fourth argument of {\tt pushkey\_} is
 nonblank as would be required if {\tt m4wdth} were to be non-numeric.
-%Argument 1 can contain several such substrings separated by semicolons.
+If the substring {\tt wdth=} is not found, then
+{\tt m4wdth} is given the default value {\tt (dimen\_*2)}.
+The key {\tt wdth} normally should not be a macro name.
 
 In addition, the macro
 
@@ -3070,14 +3083,14 @@ For example, consider the elementary example of a custom box macro:
 
 \begin{verbatim}
 define(`custombox',
-`pushkeys_(`$1',wdth:boxwid:; hgt:boxht:; name::N; text::N)
- ifelse(m4name,,,m4name:) box wid m4wdth ht m4hgt ifelse(m4text,,,"m4text")
- popdef(`m4wdth',`m4hgt',`m4name',`m4text')')
+`pushkeys_(`$1',wdth:boxwid:; hght:boxht:; name::N; text::N)
+ ifelse(m4name,,,m4name:) box wid m4wdth ht m4hght ifelse(m4text,,,"m4text")
+ popdef(`m4wdth',`m4hght',`m4name',`m4text')')
 \end{verbatim}
 
 Then {\tt custombox(wdth=2; name=B1; text=Hello)}
-first causes the macros {\tt m4wdth, m4hgt, m4name,} and {\tt m4text}
-to be created, with values {\tt (2), (boxht), B1,} and {\tt Hello}
+first causes the macros {\tt m4wdth, m4hght, m4name,} and {\tt m4text}
+to be created with values {\tt (2), (boxht), B1,} and {\tt Hello}
 respectively, and {\tt custombox} evaluates to
 
 {\tt B1:\ box wid (2) ht (boxht) "Hello"}.

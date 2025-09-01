@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 10.8, copyright (c) 2025 J. D. Aplevich under     *
+* Circuit_macros Version 10.9, copyright (c) 2025 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -192,7 +192,7 @@ define(`latexcommand',
    `$2')')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 10.8: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 10.9: ifelse(m4picprocessor,gpic,`Gpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -1099,7 +1099,7 @@ define(`hatchbox',`[ pushkeys_(`$1',`wid:boxwid:N; ht:boxht:N; box::N;
   By: rotbox(B.wid,B.ht,ifinstr(`$1',=,patsubst(m4box,shaded[^;]*),`$1')) \
     with .C at B.c; `$5'
   resetdir_; popdef(`m4wid',`m4ht',`m4box',`m4hatchsep',`m4hatchspec',
-   `m4angle',`m4boxdir') undef m4ng ]' )
+   `m4angle',`m4boxdir') ]' )
 
                                 `lbox(wid,ht,attributes)
                                  box oriented in current direction;
@@ -1221,7 +1221,7 @@ define(`m4lstring',`ifelse(
  index(`$1',"),0,`$1',index(`$1',sprintf),0,`$1',`$2')')
 
                        `Dimensioning for diagrams:
-                        dimension_(linespec, vert offset, label,
+                        dimension_(linespec, sideways offset, label,
                                    D|H|W|blank width, tic offset, <-|->)
                         If arg 3 is s_box(...) or rs_box(...)
                         and arg4=D|H|W then arg4 means:
@@ -1257,13 +1257,13 @@ define(`dimension_',`rpoint_(`$1') ; {
     index(`$3',[),0,``$3' at rvec_(rp_len/2,0)',
     `m4lstring(`$3',"`$3'") at rvec_(rp_len/2,0)')
   }')
-                       `Dimensioning for arcs:
+                       `Dimensioning for angles:
                         arcdimension_(arcspec, outward radial offset, label,
                                    D|H|W|blank width, tic offset, <-|->)
                         Like dimension_ but arg1 defines the arc to be
-                        dimensioned as "arc invis $1" and arg2 is the
+                        drawn as "arc invis $1" and arg2 is the
                         outward radial distance, possibly negative, of the
-                        dimensioning arrow. If arg 3 is s_box(...)
+                        dimensioning arrow(s). If arg 3 is s_box(...)
                         or rs_box(...) and arg4=D|H|W then arg4 means:
                            D: blank width is the diagonal length of arg3
                            H: blank width is height of arg3 + textoffset*2
@@ -1950,8 +1950,8 @@ define(`ColoredV',`[NeedDpicTools pushdef(`m4obj',ifelse(`$1',,box,`$1'))
                                  The "1:" after rgb is a divisor for the values
                                  (xcolor manual p 16)'
                                  `This macro can be fragile when used as
-                                  an m4 macro argument.  Then something like
-                                  the following delays expansion:
+                                  an m4 macro argument. A pic macro will
+                                  delay expansion:
                                   define rgbpurp {rgbstring(0.5,0,1)}
                                   curve(,,,rail=outlined rgbpurp)'
 ifelse(

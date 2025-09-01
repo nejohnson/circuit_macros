@@ -3,6 +3,7 @@
 gen_init
 NeedDpicTools
 sinclude(tst.dim)
+sinclude(examples.dim)
 s_init(random)
 
 ################################################################

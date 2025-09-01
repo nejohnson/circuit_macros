@@ -1,5 +1,8 @@
 CHANGES
 
+Version 10.9: Macro resistor reworked to allow key=value parameters and
+  new options. KelvinR rewritten to remove dependence on side effects.
+  Examples added. Macros mosfet and winding tweaked. New macro arcwinding.
 Version 10.8: New macros vec_r, rvec_r, adjust, and heatsink.
   Small changes and additions to sarrow, arrester, Darlington, resistor,
   diode, hatchbox, transformer, source, consource.

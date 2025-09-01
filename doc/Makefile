@@ -5,13 +5,14 @@ DOC = Circuit_macros
 DOCSRC = Circuit_macros.tex body.tex defines.tex
 
 PICTEX = \
-  ACsymbol.tex AlogixMan.tex \
+  AlogixMan.tex \
   AmpTableMan.tex AntennasMan.tex ArrestersMan.tex AudioMan.tex \
   AutologixMan.tex Axes.tex \
   Buffer.tex BigResistor.tex BipMan.tex \
   CapacitorsMan.tex Composite.tex ConfigA.tex ConfigB.tex \
   ConfigC.tex ConnMan.tex Corners.tex ContactMan.tex ContactsMan.tex \
-  Dac.tex Darlington.tex DCsymbol.tex DemultiplexerMan.tex DiodesMan.tex \
+  Dac.tex Darlington.tex DemultiplexerMan.tex \
+  DiodesMan.tex \
   EmarrowsMan.tex FF.tex FlipFlop.tex Flowdiag.tex FusesMan.tex \
   GroundsMan.tex HeadersMan.tex HybridPi.tex InductorsMan.tex \
   JackMan.tex LogicMan.tex \
@@ -20,12 +21,12 @@ PICTEX = \
   Potentiometers.tex QTrans.tex \
   RelayMan.tex relaycoilMan.tex ResistorsMan.tex \
   Series.tex ShiftRMan.tex Sinus.tex SLDsMan.tex SourcesMan.tex \
-  SRffMan.tex SwitchesMan.tex \
+  SRffMan.tex SwitchesMan.tex Symbols.tex \
   Taps.tex TgateMan.tex Thermal.tex Tline.tex \
   VariableMan.tex WindingsMan.tex Workflow.tex XformMan.tex \
   arrowex.tex \
   bitr.tex bi_trans.tex bistableMan.tex \
-  currents.tex eboxdims.tex fbfilter.tex fetMan.tex \
+  currents.tex eboxdims.tex fbfilter.tex fetcompMan.tex fetwrapMan.tex \
   heaterMan.tex heatsinkMan.tex \
   lrarrows.tex MoreTableMan.tex mplex.tex opampex.tex quick.tex \
   sampleIC.tex stringdims.tex thyristorMan.tex ujtMan.tex \
@@ -40,7 +41,7 @@ BOXDIMS = AntennasMan.tex bi_trans.tex ConfigA.tex ConfigB.tex ConfigC.tex \
 # BOXDIMS = $(PICTEX)
 
 LATEX = latex
-LATEX = latex --quiet
+#LATEX = latex --quiet
 
 BIBTEX=BIBINPUTS=. bibtex
 
@@ -56,7 +57,8 @@ POST = ;printf '\\centerline{\\box\\graph}\n'
 PST =
 
 # For dpic; comment these to stick with gpic.
-MODE = pstricks
+#MODE = pstricks
+MODE = tikz
 PIC = dpic -p
 # PIC = $$HOME/dpic/test/dpic -p
 # PIC = $$HOME/dpic/p2c/ftp/dpic -p
@@ -79,7 +81,7 @@ $(DOC).pdf:
 	touch mode.tex
 	-if grep -q tikz mode.tex ; then true ; else \
            rm mode.tex; make MODE=tikz clean mode.tex ; fi
-	make MODE=pgf PIC="dpic -g" LATEX="pdflatex --quiet" SFX=pdf \
+	make MODE=pgf PIC="dpic -g" LATEX="pdflatex" SFX=pdf \
          POST="; printf '\\\\vspace*{-0.5\\\\baselineskip}\\n'" \
          $(DOC).pdf
 #  This breaks internal links:
@@ -88,7 +90,7 @@ $(DOC).pdf:
 	
 $(DOC).ps:
 	printf "\n $(DOC).ps:\n\n"
-	make MODE=pstricks PIC="dpic -p" LATEX="latex --quiet" \
+	make MODE=pstricks PIC="dpic -p" LATEX="latex" \
       SFX=dvi POST="" $(DOC).dvi
 	dvips -t letter $(DOC) -o
 
@@ -102,7 +104,7 @@ $(DOC).$(SFX): mode.tex citations $(PICTEX)
            @printf "\n No file $(DOC).$(SFX)\n\n" ; \
            $(LATEX) $(DOC) ; $(BIBTEX) $(DOC) ; fi
 
-ACsymbol.tex DCsymbol.tex:
+Symbols.tex:
 	touch $(DOC).dim
 	$(M4) $(M4LIBS) $(DOC).dim $*.m4 > $*.pic
 	$(PRE) $(PIC) $*.pic | sed -e '/end{tikzpicture}/s/$$/%/' > $*.tex

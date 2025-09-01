@@ -64,9 +64,9 @@ M4 = m4
 DOC = examples
 TEXPICS = \
   ABlogix.tex Adder.tex Alogix.tex AmpTable.tex Antennas.tex Arresters.tex \
-  Audio.tex Bip.tex Btree.tex Buttons.tex Byte.tex \
-  Capacitors.tex CanLogic.tex Chips.tex Conn.tex Connectors.tex \
-  Contacts.tex Contact.tex control.tex Crow.tex \
+  Audio.tex AudioAmp.tex Bip.tex Btree.tex Buttons.tex Byte.tex \
+  Capacitors.tex CanLogic.tex Chips.tex ColdControl1.tex Conn.tex \
+  Connectors.tex Contacts.tex Contact.tex control.tex Crow.tex \
   cbresistor.tex csc.tex Csource.tex Decoder.tex \
   Demultiplexer.tex diamond.tex Dini.tex Diodes.tex Drive.tex \
   EEP.tex Emarrows.tex Escher.tex EVplugs.tex \
@@ -91,8 +91,8 @@ TEXPICS = \
   UNO.tex ujt.tex Variable.tex Windings.tex worm.tex Xform.tex XOR.tex
 
 # Files that have to be processed twice:
-BOXDIMS = Btree.tex ex09.tex Crow.tex Incleps.tex Loglog.tex Opamp.tex \
- random.tex Windings.tex
+BOXDIMS = Btree.tex ex09.tex ColdControl1.tex Crow.tex Incleps.tex \
+ Loglog.tex Opamp.tex random.tex Windings.tex
 
 #########################################################################
 

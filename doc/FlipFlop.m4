@@ -21,7 +21,7 @@ right_
     FlipFlop(JK) with .w at last [].e+(0.5,0)
     s_box(``\tt FlipFlop(JK)'') with .n at last [].PinPR.end
     }
-  move down 1.5; right_
+  move down 1.4; right_
   { FlipFlopX(,,:D;E:CK,,:Q;:lg_bartxt(Q))
     s_box(``\shortstack[l]{\tt FlipFlopX(,{,}\\
        \tt\quad:D;E:CK,{,}:Q;:lg\_bartxt(Q))}'') at last [].Chip.s below

@@ -5,13 +5,15 @@ ifdef(`FlowchartDefs_',,
  `sinclude(FlowchartDefs.m4def)
   sinclude(../FlowchartDefs.m4def)')
 
-define(`Thistle',`rgbstring(0.85,0.75,0.85)')dnl
-define(`RubineRed',`rgbstring(0.81,0,0.35)')dnl
-define(`YellowGreen',`rgbstring(0.68,1,0.18)')dnl
-define(`SeaGreen',`rgbstring(0.13,0.70,0.67)')dnl
-define(`Goldenrod',`rgbstring(0.85,0.65,0.13)')dnl
-define(`Beaublue',`rgbstring(0.74,0.83,0.9)')dnl
-define(`Celadon',`rgbstring(0.67,0.88,0.69)')dnl
+# Pic macros for the colors (although m4 macros would work for these examples)
+define Thistle {rgbstring(0.85,0.75,0.85)}
+define RubineRed {rgbstring(0.81,0,0.35)}
+define YellowGreen {rgbstring(0.68,1,0.18)}
+define SeaGreen {rgbstring(0.13,0.70,0.67)}
+define Goldenrod {rgbstring(0.85,0.65,0.13)}
+define Beaublue {rgbstring(0.74,0.83,0.9)}
+define Celadon {rgbstring(0.67,0.88,0.69)}
+define Tan {rgbstring(0.9,0.8,0.7)}
 
   linethick_(1.0)
   arrowwid = 0.05
@@ -19,17 +21,16 @@ define(`Celadon',`rgbstring(0.67,0.88,0.69)')dnl
   fillval = 0.9
   maxpsht = 20
 
-define(`shad',`shaded rgbstring(0.9,0.8,0.7)')
 define(`Below',`with .nw at last [].sw+(0,-0.25)')
 TL: Here
 Simple: [
-  Fbox("\tt F{}box",,shad)
-  Ftest("\tt F{}test",,shad) Below
-  Fdata("\tt F{}data") Below
+  Fbox("\tt F{}box",,shaded Tan)
+  Ftest("\tt F{}test",,shaded Tan) Below
+  Fdata("\tt F{}data",,,shaded Tan) Below
   Fprep("\tt F{}prep",) Below
   Fkeying("\tt F{}keying") Below
   Fkeyboard("\tt F{}keyboard") Below
-  Fdocument("\tt F{}document",,shaded rgbstring(0.9,0.8,0.7)) Below
+  Fdocument("\tt F{}document",,shaded Tan) Below
   Fdelay("\tt F{}delay",,shaded Beaublue) Below
   Fdisplay("\tt F{}display",,shaded Celadon) Below
   Fstored("\tt F{}stored",,shaded Thistle) Below

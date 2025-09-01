@@ -2,10 +2,6 @@
 # Composite.m4
 log_init
 
-divert(-1)
-
-divert(0)dnl
-
   command "{\tt"
 [
   K1: KelvinR

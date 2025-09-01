@@ -5,7 +5,7 @@ M4LIBS = svg.m4 DPVconfig.m4
 M4LIBS = svg.m4
 M4 = m4
 PDFCONVERT = pdf2svg
-# The current dvisvgm outputs CRLF line endings
+# The current dvisvgm outputs CRLF line endings (requires MikTex)
 # PDFCONVERT = dvisvgm
 
 # To process a single file, copy it to test.m4 and type "make tst"
@@ -37,35 +37,36 @@ TR = | tr '!' '\134'
 	m4 $(M4LIBS) $*.m4 | sed -e '/^\%/d' | $(DPIC) -v > $*.svg
 #	m4 $(M4LIBS) $*.m4 | sed -e '/^\%/d' > $*.pic
 #	$(DPIC) -v $*.pic > $*.svg
-.m4.xsvg:
-	touch F_$*.dim
-	$(M4) pgf.m4 F_$*.dim $*.m4 > $*.pic
-	$(DPIC) -g $*.pic >> $*.tex
-	echo "!documentclass[tikz]{standalone}" $(TR)> F_$*.tex
-	echo "!usepackage{boxdims,siunitx,amssymb}" $(TR)>> F_$*.tex
-	echo "!begin{document}" $(TR)>> F_$*.tex
-	echo "!input $*.tex" $(TR)>> F_$*.tex
-	echo "!end{document}" $(TR)>> F_$*.tex
-	pdf$(QLATEX) F_$*
-	$(M4) pgf.m4 F_$*.dim $*.m4 > $*.pic
-	$(DPIC) -g $*.pic >> $*.tex
-	pdf$(QLATEX) F_$*
-	if test "$(PDFCONVERT)" = "pdf2svg" ; then \
-      echo "Using pdf2svg" ; \
-      pdf2svg F_$*.pdf $*.xsvg && cat $*.xsvg | tr -d '\r' > $*.svg ; \
-    else \
-      echo "Using dvisvgm" ; \
-      dvisvgm --pdf F_$*.pdf && cat F_$**.svg | tr -d '\r' > $*.svg ; \
-      cp $*.svg $*.xsvg ; \
-      fi
-	rm -f F_$**
+
+#.m4.xsvg:
+#	touch F_$*.dim
+#	$(M4) pgf.m4 F_$*.dim $*.m4 > $*.pic
+#	$(DPIC) -g $*.pic >> $*.tex
+#	echo "!documentclass[tikz]{standalone}" $(TR)> F_$*.tex
+#	echo "!usepackage{boxdims,siunitx,amssymb}" $(TR)>> F_$*.tex
+#	echo "!begin{document}" $(TR)>> F_$*.tex
+#	echo "!input $*.tex" $(TR)>> F_$*.tex
+#	echo "!end{document}" $(TR)>> F_$*.tex
+#	pdf$(QLATEX) F_$*
+#	$(M4) pgf.m4 F_$*.dim $*.m4 > $*.pic
+#	$(DPIC) -g $*.pic >> $*.tex
+#	pdf$(QLATEX) F_$*
+#	if test "$(PDFCONVERT)" = "pdf2svg" ; then \
+#      echo "Using pdf2svg" ; \
+#      pdf2svg F_$*.pdf $*.xsvg && cat $*.xsvg | tr -d '\r' > $*.svg ; \
+#    else \
+#      echo "Using dvisvgm" ; \
+#      dvisvgm --pdf F_$*.pdf && cat F_$**.svg | tr -d '\r' > $*.svg ; \
+#      cp $*.svg $*.xsvg ; \
+#      fi
+#	rm -f F_$**
 
 CCTDPV = \
  AdderDPV.svg AlogixDPV.svg ABlogixDPV.svg AmpTableDPV.svg AntennasDPV.svg \
- ArrestersDPV.svg AudioDPV.svg \
+ ArrestersDPV.svg AudioDPV.svg AudioAmpDPV.svg \
  BipDPV.svg BtreeDPV.svg ByteDPV.svg ButtonsDPV.svg \
- CanLogicDPV.svg CapacitorsDPV.svg ChipsDPV.svg ConnDPV.svg ConnectorsDPV.svg \
- ContactDPV.svg ContactsDPV.svg \
+ CanLogicDPV.svg CapacitorsDPV.svg ChipsDPV.svg ColdControlDPV.svg ConnDPV.svg \
+ ConnectorsDPV.svg ContactDPV.svg ContactsDPV.svg \
  CrowDPV.svg CsourceDPV.svg \
  DecoderDPV.svg DemultiplexerDPV.svg DiniDPV.svg DiodesDPV.svg DriveDPV.svg \
  EEPDPV.svg EmarrowsDPV.svg EscherDPV.svg EVplugsDPV.svg \
@@ -105,15 +106,17 @@ CCTDPVs = \
 
 examplesDPV.html: examplesDPV.htmx
 	cp ../quick.m4 .
-	make $(CCTDPV) quick.xsvg
+	make $(CCTDPV)
+#	make $(CCTDPV) quick.xsvg
 	Version=`sed -e 's/Version //' $(LIBDIR)/doc/Version.tex` ; \
       sed -e 's/Version XXX/Version '$$Version'/' examplesDPV.htmx \
       | m4 > examplesDPV.html
-	rm -f quick.xsvg
+#	rm -f quick.xsvg
 
 examplesDPVs.html: examplesDPVs.htmx
 	cp ../quick.m4 .
-	make $(CCTDPVs) quick.xsvg
+#	make $(CCTDPVs) quick.xsvg
+	make $(CCTDPVs)
 	Version=`sed -e 's/Version //' $(LIBDIR)/doc/Version.tex` ; \
       sed -e 's/Version XXX/Version '$$Version'/' examplesDPVs.htmx \
       | m4 > examplesDPVs.html
@@ -160,7 +163,7 @@ LoglogDPV.svg:
 	$(DPIC) -v $*.pic > $*.svg
 #	grep '<\!-- width' $*.svg | sed -e 's%<\!-- *%%' -e 's% *-->%%' > $*.siz
 
-ConnectorsDPV.svg cscDPV.svg SmithchartDPV.svg test.svg:
+ConnectorsDPV.svg ColdControlDPV.svg cscDPV.svg SmithchartDPV.svg test.svg:
 	m4 $(M4LIBS) $*.m4 | sed -e '/^\%/d' > $*.pic
 	$(DPIC) -v $*.pic > $*.svg
 	m4 $(M4LIBS) $*.m4 | sed -e '/^\%/d' > $*.pic

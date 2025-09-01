@@ -259,7 +259,7 @@ textoffset = textht/2
  S3: circle "+"
   { arrow <- from S3.w; "svg_it(T)svg_sub(ext)" above ljust }
   arrow from S3 to S1 chop
- Fc: box ht boxht*3/2 at Bv+(0,boxht*7/4)
+ Fc: box ht boxht*1.7 at Bv+(0,boxht*7/4)
   arrow from S2.n to (S2,Fc) then to Fc.e
   arrow from Fc.w to (S3,Fc) then to S3.n
   "svg_it(T)svg_sub(friction)" at (S3,Fc) above
@@ -268,10 +268,10 @@ textoffset = textht/2
     line thick 1.2 up Fc.ht/2 with .c at Orig
     spline 0.55 thick 1.2 down_ boxht/5 right_ boxht/9 \
       then right_ boxwid/9 then right_ boxwid/4 up_ boxwid/8 
-    { "svg_it(F)svg_sub(c)" above }
+    { "svg_it(F)svg_sub(c)svg_ensp" above }
     spline 0.55 thick 1.2 from last line.start up_ boxht/5 left_ boxht/9 \
       then left_ boxwid/9 then left_ boxwid/4 down_ boxwid/8 
-    { "svg_it(-F)svg_sub(c)" below }
+    { "svg_emsp`'svg_it(-F)svg_sub(c)" below }
     ] with .Orig at Fc
  Gl: box wid boxwid*7/4 with .e at GI.e+(0,-boxht*2)
   { "svg_omega`'svg_sub(g)svg_sup(2)" at Gl above

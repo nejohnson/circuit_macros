@@ -1,7 +1,7 @@
 divert(-1)
    svg.m4                       Initialization for svg output.
 
-* Circuit_macros Version 10.8, copyright (c) 2025 J. D. Aplevich under     *
+* Circuit_macros Version 10.9, copyright (c) 2025 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -173,6 +173,7 @@ define(`svg_Sigma',`svg_symbol(&`#'931;)')
 define(`svg_Theta',`svg_symbol(&`#'920;)')
 define(`svg_Xi',`svg_symbol(&`#'926;)')
 define(`svg_alpha',`svg_symbol(&`#'945;)')
+define(`svg_amp',`svg_symbol(&`#'38;)')
 define(`svg_backsl',`svg_symbol(&`#'92;)')
 define(`svg_beta',`svg_symbol(&`#'946;)')
 define(`svg_chi',`svg_symbol(&`#'967;)')
@@ -236,14 +237,16 @@ define(`svgLinkString',`"<a xlink:href=\"`$1'\"dnl
  `$2' dnl
   </a>"')
 
-#                           svg_rot_init(filename)
+#                          `svg_rot_init(filename)
+#                           rotation is about the bottom centre
 #                           filename is the basename of the output
-#                           produced by dpic -v filename.pic > filename.svg
+#                           produced by dpic -v filename.pic > filename.svg'
 define(`svg_rot_init',`
 `# svg_rot'_init begin
  NeedDpicTools
  define(`_file_',ifelse(`$1',,patsubst(__file__,.m4),`$1'))
- syscmd(touch _file_.svg _file_.cor; cp _file_.svg _file_.tmp)
+ syscmd( touch _file_.svg _file_.cor ; \
+    sed -e "s/^.*x=/x=/" _file_.svg > _file_.tmp )
 #                           Extract from the .svg file the x= y= coordinates
 #                           that appear after each transform="rotate(.." line
  retcode = ( sh "awk -e \"/transform=\\"rotate/ { r=1 }; dnl
@@ -263,8 +266,8 @@ define(`svg_rot_init',`
  svgrot_i = 0
 
  ifdef(`svg_rot_',,`
-#                          `svg_rot(degrees,"text",[at position]) 
-#                           Rotate text degrees ccw
+#                          `svg_rot(degrees,"text" or object,[at position]) 
+#                           Rotate text or object degrees ccw about its centre
 #                           Requires svg_rot_init(filename)
 #                           which uses both awk and sed.
 #                           The source must be processed twice by m4 and dpic.'
@@ -272,14 +275,12 @@ define(`svg_rot_init',`
   if "$`'1" != "" then { svg_rang = -($`'1) } else { svg_rang = -90 }
   if svgrot_k != 0 then { svgrot_i +=1
     command sprintf("<g transform=\"rotate(%g %g %g)\">",svg_rang,\
-      svg_rx[svgrot_i]+textht/2*sind(svg_rang),\
-      svg_ry[svgrot_i]+textht/2*(1-cosd(svg_rang))) }\
+      svg_rx[svgrot_i], svg_ry[svgrot_i]) }\
   else { command sprintf("<g transform=\"rotate(%g)\">",svg_rang) }
   if "$`'3"=="" then { $`'2 } \
   else { $`'2 $`'3 - (sind(svg_rang),(cosd(svg_rang)-1))*textht/2 }
  command "</g>" } }
- define(`svg_rot_')
- ')
+ define(`svg_rot_') ')
 `# svg_rot'_init end
  ')
 

@@ -26,11 +26,11 @@ Q1: bi_trans(,,BCdE2BU) with .C at Here
   line to V
 
   line left dimen_ from Q1.E2
-X1: dot; "$X1$" rjust above at last [].w
-X2: dot(at (X1,Q3.C)); "$X2$" rjust at last [].w
+X1: dot; "$X1$" rjust above at X1.w
+X2: dot(at (X1,Q3.C)); "$X2$" rjust at X2.w
    AA: line invis right dimen_ from X2
   line from X2 to Intersect_(AA,Q1.Em1) then to Q1.E1
-X3: dot(at 2 between X1 and X2); "$X3$" rjust below at last [].w
+X3: dot(at 2 between X1 and X2); "$X3$" rjust below at X3.w
    AA: line invis right dimen_ from X3
   line from X3 to Intersect_(AA,Q1.Em0) then to Q1.E0
 
@@ -38,7 +38,7 @@ W: X2+(dimen_/2,0)
 N: V+(0,dimen_/4)
 S: (N.x,N.y-2*(N.y-W.y))
   line from V to 2 between V and N
-Vcc:dot; "$+5\,\hbox{V}$" ljust at last [].e
+Vcc:dot; "$+5\,\hbox{V}$" ljust at Vcc.e
   line from G to (G,S)
   ground
   line from N to (W,N) then to (W,S) then to S

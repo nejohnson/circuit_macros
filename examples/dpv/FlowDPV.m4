@@ -3,13 +3,15 @@
 gen_init(svg_font(sans-serif,11bp__,2.5bp__))
 ifdef(`FlowchartDefs_',,`include(../FlowchartDefs.m4def)')
 
-define(`Thistle',`rgbstring(0.85,0.75,0.85)')dnl
-define(`RubineRed',`rgbstring(0.81,0,0.35)')dnl
-define(`YellowGreen',`rgbstring(0.68,1,0.18)')dnl
-define(`SeaGreen',`rgbstring(0.13,0.70,0.67)')dnl
-define(`Goldenrod',`rgbstring(0.85,0.65,0.13)')dnl
-define(`Beaublue',`rgbstring(0.74,0.83,0.9)')dnl
-define(`Celadon',`rgbstring(0.67,0.88,0.69)')dnl
+# Pic macros for the colors (although m4 macros would work for these examples)
+define Thistle {rgbstring(0.85,0.75,0.85)}
+define RubineRed {rgbstring(0.81,0,0.35)}
+define YellowGreen {rgbstring(0.68,1,0.18)}
+define SeaGreen {rgbstring(0.13,0.70,0.67)}
+define Goldenrod {rgbstring(0.85,0.65,0.13)}
+define Beaublue {rgbstring(0.74,0.83,0.9)}
+define Celadon {rgbstring(0.67,0.88,0.69)}
+define Tan {rgbstring(0.9,0.8,0.7)}
 
 # Accented characters
 define(`svg_ccedilla',`svg_symbol(&`#'231;)')dnl
@@ -21,17 +23,16 @@ define(`svg_atilde',`svg_symbol(&`#'227;)')dnl
   fillval = 0.9
   maxpsht = 20
 
-define(`shad',`shaded rgbstring(0.9,0.8,0.7)')
 define(`Below',`with .nw at last [].sw+(0,-0.25)')
 TL: Here
 Simple: [
-  Fbox("svg_tt(`Fbox')",,shad)
-  Ftest("svg_tt(``Ftest'')",,shad) Below
-  Fdata("svg_tt(``Fdata'')",,,shad) Below
+  Fbox("svg_tt(`Fbox')",,shaded Tan)
+  Ftest("svg_tt(``Ftest'')",,shaded Tan) Below
+  Fdata("svg_tt(``Fdata'')",,,shaded Tan) Below
   Fprep("svg_tt(``Fprep'')",) Below
   Fkeying("svg_tt(``Fkeying'')") Below
   Fkeyboard("svg_tt(``Fkeyboard'')") Below
-  Fdocument("svg_tt(``Fdocument'')",,shaded rgbstring(0.9,0.8,0.7)) Below
+  Fdocument("svg_tt(``Fdocument'')",,shaded Tan) Below
   Fdelay("svg_tt(``Fdelay'')",,shaded Beaublue) Below
   Fdisplay("svg_tt(``Fdisplay'')",,shaded Celadon) Below
   Fstored("svg_tt(``Fstored'')",,shaded Thistle) Below

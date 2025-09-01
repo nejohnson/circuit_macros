@@ -9,10 +9,6 @@ include(icsDPV.m4)
 
 svg_font(sans-serif,9bp__)
 
-define(`pinsep',`svg_baselineskip*2.5')
-define(`hght',`9*pinsep')
-define(`wdth',`0.6*hght')
-
 [
   Q: LT3724
 

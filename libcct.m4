@@ -1,7 +1,7 @@
 divert(-1)
   libcct.m4
 
-* Circuit_macros Version 10.8, copyright (c) 2025 J. D. Aplevich under     *
+* Circuit_macros Version 10.9, copyright (c) 2025 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -210,105 +210,133 @@ define(`capacitor',
                                  chars: AC: complex element
                                         E: ebox
                                         ES: ebox with slash
+                                        EX: ebox with full-size X
                                         F: FDNR (freq-dependent neg resistor)
                                         Q: offset
                                         H: squared
+                                        LD: light dependent
+                                        LDE: light dependent ebox
                                         N: IEEE (default)
                                         B: not burnable
                                         T: thermistor
                                         V: varistor variant
-                                        R: to right of drawing direction'
-define(`resistor',
-`eleminit_(`$1'); M4S: last line.start; M4E: last line.end
- define(`m4type',ifelse(`$3',,N,`$3',R,N,`$3')`')dnl
- define(`m4neg',sc_draw(`m4type',R,-))dnl
- define(`m4cycles',`ifelse(`$2',,3,(`$2'))')dnl
- define(`m4cwid',`ifelse(`$4',,(dimen_/6),`($4)')')dnl
- define(`m4lgth',`(m4cycles*m4cwid)')dnl
- ifelse(
-  `$2',E,  # This is obsolete but kept for now
-   `ebox(`$1',shift(shift($@)))',
- m4type,N,
-  `define(`m4nN',`eval(2*m4cycles)')dnl  Default resistor:
-   define(`m4v',2)dnl
-   if m4lgth > rp_len then { eleminit_(to rvec_(m4lgth,0)) }
-   tr_xy_init(last line.c, m4cwid/4, m4neg)dnl
-   { line from last line.start to tr_xy(-m4nN,0)\
+                                        R: to right of drawing direction
+                                 Alternative: resistor( linespec, keys )
+                                 keys:  type=chars; as above
+                                        wdth=expr; body width
+                                        cycles=expr;
+                                        lgth=expr; default cycles*wdth
+                                        body=attributes; box body
+                                        env=attributes; envelope '
+define(`resistor',`eleminit_(`$1')
+ pushkeys_(`$2',`type:ifelse(`$3',,N,`$3',R,N,`$3'):N;
+   wdth:ifelse(`$4',,(dimen_/6),`($4)');
+   cycles:ifinstr(`$2',=,3,ifelse(`$2',,3,(`$2')));
+   lgth:(m4`'cycles)*(m4`'wdth);
+   body::N; env::N;')
+ if m4lgth > rp_len then { eleminit_(to rvec_(m4lgth,0)) }
+ M4S: last line.start; M4E: last line.end; M4C: last line.c
+ pushdef(`m4ng',sc_draw(`m4type',R,-))dnl
+ifelse(
+ m4type,N, # Default resistor:
+  `pushdef(`m4nN',`eval(2*m4cycles)') m4Rh=m4lgth/m4nN/2
+   { line from M4S to M4C+vec_(-m4nN*m4Rh,0)\
      for_(2,m4nN,2,
-       `then to tr_xy(eval(2*m4x-3-m4nN), m4v) \
-        then to tr_xy(eval(2*m4x-1-m4nN),-m4v) \')dnl
-        then to tr_xy(m4nN, 0) \
-        then to last line.end   # This could be replaced for obtuse directions:
-     [box invis ht_ m4cwid*m4v/2 wid_ m4cwid*m4nN/2] at 2nd last line.c
-     }',
+       `then to M4C+vec_(eval(2*m4x-3-m4nN)*m4Rh, m4wdth/2) \
+        then to M4C+vec_(eval(2*m4x-1-m4nN)*m4Rh,-m4wdth/2) \')dnl
+        then to M4C+vec_(m4nN*m4Rh, 0) \
+        then to M4E   # Maybe replace for obtuse directions:
+     [box invis ht_ m4wdth wid_ m4lgth] at 2nd last line.c
+     popdef(`m4nN')}',
  m4type,Q,
-  `define(`m4nQ',`eval(2*m4cycles)') define(`m4v',2)dnl
-   if m4cwid*m4nQ/2 > rp_len then {
-     eleminit_(to rvec_(m4cwid*m4nQ/2,0)) }
-   tr_xy_init(last line.c, m4cwid/4, m4neg)dnl
-   { line from last line.start to tr_xy(-m4nQ,0)\
-     for_(2,m4nQ,2,
-      `then to tr_xy(eval(2*m4x-2-m4nQ), m4v*2) \
-       then to tr_xy(eval(2*m4x-m4nQ),0) \')dnl
-       then to tr_xy(m4nQ, 0) \
-       then to last line.end
-     [box invis ht_ m4cwid*m4v/2 wid_ m4cwid*m4nQ/2] \
-       at 2nd last line.c + ta_xy(0,m4v)
-     }',
+  `pushdef(`m4nN',`eval(2*m4cycles)') m4Rh=m4lgth/m4nN/2
+   { line from M4S to M4C+vec_(-m4nN*m4Rh,0)\
+     for_(2,m4nN,2,
+      `then to M4C+vec_(eval(2*m4x-2-m4nN)*m4Rh, m4ng`'m4wdth) \
+       then to M4C+vec_(eval(2*m4x-m4nN)*m4Rh,0) \')dnl
+       then to M4C+vec_(m4nN*m4Rh, 0) \
+       then to M4E
+     [box invis ht_ m4wdth wid_ m4lgth] at M4C + vec_(0,m4ng`'m4wdth/2)
+     popdef(`m4nN')}',
  m4type,ES,
-  `ebox(`$1',m4lgth,dimen_/5)
-   {line from last line.c+vec_( dimen_/2*0.3, dimen_/5/2) \
-           to last line.c+vec_(-dimen_/2*0.3,-dimen_/5/2)}',
+  `ebox(`$1',lgth=m4lgth;wdth=ifinstr(`$2',wdth=,m4wdth,dimen_/5);body=m4body)
+   {line from last line.c+vec_( dimen_/2*0.3, m4ng`'dimen_/5/2) \
+           to last line.c+vec_(-dimen_/2*0.3,ifelse(m4ng,-,,-)dimen_/5/2)}',
+ m4type,EX,
+  `ebox(`$1',lgth=m4lgth;wdth=ifinstr(`$2',wdth=,m4wdth,dimen_/5);body=m4body)
+   {line from last line.c+vec_( m4lgth/2, m4wdth/2) \
+           to last line.c+vec_(-m4lgth/2,-m4wdth/2)}
+   {line from last line.c+vec_(-m4lgth/2, m4wdth/2) \
+           to last line.c+vec_( m4lgth/2,-m4wdth/2)}',
  m4type,F,
-  `define(`m4cht',`dimen_/3') define(`m4cwd',`m4cht*0.9')dnl
+  `pushdef(`m4cht',ifinstr(`$2',hght=,m4hght,dimen_/3))dnl
+   pushdef(`m4cwd',ifinstr(`$2',wdth=,m4wdth,m4cht*0.9))dnl
    {line to rvec_(rp_len/2-m4cwd/2,0)
      {[for i=0 to m4cycles do {line from vec_(i*m4cwd/m4cycles,0) \
-         to vec_(i*m4cwd/m4cycles,m4cht)}] at rvec_(m4cwd/2,0)}
-     line from rvec_(m4cwd,0) to rvec_(rp_len/2+m4cwd/2,0)}',
+         to vec_(i*m4cwd/m4cycles,m4cht)}] at M4C}
+     line from rvec_(m4cwd,0) to rvec_(rp_len/2+m4cwd/2,0)
+   popdef(`m4cht',`m4cwd')}',
  m4type,H,
-  `define(`m4nH',`eval(2*m4cycles-1)')dnl
-   define(`m4hh',`m4cwid*6/5/4') define(`m4v',7/3)dnl
-   if m4hh*m4nH/2 > rp_len then { eleminit_(to rvec_(m4hh*m4nH/2,0)) }
-   tr_xy_init(last line.c, m4hh, m4neg)dnl
-   { line from last line.start to tr_xy(-m4nH,0)\
-     for_(-m4nH,m4nH,2,
-      `ifelse(eval(((m4x+m4nH)/2)%2),0,
-        `then to tr_xy(m4x,m4v) \
-         then to tr_xy(eval(m4x+2),m4v) \',
-        `then to tr_xy(m4x,0) \
-         ifelse(m4x,m4nH,,`then to tr_xy(eval(m4x+2),0)')\')')dnl
-     then to last line.end
-     [move from tr_xy(-m4nH,0) to tr_xy(m4nH,0) \
-       then to tr_xy(m4nH,m4v) then to tr_xy(-m4nH,m4v)] \
-       at 2nd last line.c+vec_(0,m4neg`'m4hh*m4v/2) }',
+  `pushdef(`m4nH',`eval(2*m4cycles-1)') m4Rh=m4lgth/m4nH
+   pushdef(`m4v',m4ng`'ifinstr(`$2',hght=,m4hght,m4Rh*7/6))dnl
+   { line from M4S to M4C+vec_(-m4nH/2*m4Rh,0)\
+     for_(1,m4cycles,1,
+      `then to M4C+vec_(((m4x-1)*2-m4nH/2)*m4Rh,m4v) \
+       then to M4C+vec_(((m4x-1)*2+1-m4nH/2)*m4Rh,m4v) \
+       then to M4C+vec_(((m4x-1)*2+1-m4nH/2)*m4Rh,0) \
+       ifelse(m4x,m4cycles,,
+        `then to M4C+vec_((m4x*2-m4nH/2)*m4Rh,0)') \') then to M4E
+     [move from M4C+vec_(-m4nH/2*m4Rh,0) to M4C+vec_(m4nH/2*m4Rh,m4v) \
+       then to M4C+vec_(m4nH/2*m4Rh,m4v) then to M4C+vec_(-m4nH/2*m4Rh,0)] \
+       at M4C+vec_(0,m4v/2) popdef(`m4nH',`m4v') }',
+ m4type,LD,
+  `Circle: circle diam m4lgth at M4C m4env
+   em_arrows(N,rp_ang*rtod_-45 ifelse(m4ng,-,+90),Circle.rad) \
+    with .Head at M4C+vec_(Rect_(Circle.rad,135 ifelse(m4ng,-,+90)))
+   resistor(from M4S to M4E,wdth=m4wdth*3/4)
+   [box invis wid Circle.diam ht Circle.diam] at Circle ',
+ m4type,LDE,
+  `Circle: circle diam m4lgth at M4C m4env
+   em_arrows(N,rp_ang*rtod_-45 ifelse(m4ng,-,+90),Circle.rad) \
+    with .Head at M4C+vec_(Rect_(Circle.rad,135 ifelse(m4ng,-,+90)))
+   ebox(from M4S to M4E,lgth=Circle.diam*3/4;wdth=Circle.diam*3/8;body=m4body)
+   [box invis wid Circle.diam ht Circle.diam] at Circle ',
  m4type,T,
-  `resistor(`$1',`$2',sc_draw(`m4type',T),`$4')
-   [ tl=m4lgth/2+m4cwid
-     spline ifdpic(ctension_) from rvec_(ifdpic(0,-tl*3/40),m4cwid*4/3)\
-     to rvec_( tl/3,m4cwid*4/3) then to rvec_( tl,m4cwid*8/9) \
-     then to rvec_( tl,-m4cwid*8/9) then to rvec_( tl/3,-m4cwid*4/3) \
-     then to rvec_(-tl/3,-m4cwid*4/3) then to rvec_(-tl,-m4cwid*8/9) \
-     then to rvec_(-tl,m4cwid*8/9) then to rvec_(-tl/3,m4cwid*4/3) \
-     then to rvec_(ifdpic(0,tl*3/40),m4cwid*4/3) `$4'
-     ] with .c at last line.c ',
+  `{ tl=m4lgth/2+m4wdth; move to M4C
+     Env: spline ifdpic(ctension_) from rvec_(ifdpic(0,-tl*3/40),m4wdth*4/3)\
+     to rvec_( tl/3,m4wdth*4/3) then to rvec_( tl,m4wdth*8/9) \
+     then to rvec_( tl,-m4wdth*8/9) then to rvec_( tl/3,-m4wdth*4/3) \
+     then to rvec_(-tl/3,-m4wdth*4/3) then to rvec_(-tl,-m4wdth*8/9) \
+     then to rvec_(-tl,m4wdth*8/9) then to rvec_(-tl/3,m4wdth*4/3) \
+     then to rvec_(ifdpic(0,tl*3/40),m4wdth*4/3) m4env }
+   ifinstr(`$2',=,
+    `resistor(`$1',patsubst(`$2',type=T),`$3',`$4')',
+    `resistor(`$1',`$2',patsubst(`$3',T),`$4')')
+   [box invis wid_ 2*tl ht_ m4wdth*8/3] at M4C ',
  m4type,V,
-  `define(`m4ht',`(m4lgth/2)')dnl
-   {line to rvec_(max(0,rp_len/2-m4lgth/2),0)
-     {[m4fshade(m4fill,line to rvec_(0,ifinstr(`$3',R,,-)m4ht/2) \
-        then to rvec_(m4lgth,ifinstr(`$3',R,-)m4ht/2) \
-        then to rvec_(m4lgth,0) then to Here)] at rvec_(m4lgth/2,0) }
-    line from rvec_(m4lgth,0) to rvec_(max(0,rp_len/2+m4lgth/2),0) } ',
+  `{line to rvec_(max(0,rp_len/2-m4lgth/2),0)
+    pushdef(`m4Vline',line to rvec_(0,ifelse(m4ng,-,,-)`'m4lgth/4) \
+        then to rvec_(m4lgth,m4ng`'m4lgth/4) \
+        then to rvec_(m4lgth,0) then to Here)dnl
+     {[ifelse(m4body,,`m4fshade(m4fill,m4Vline)',`m4Vline m4body')] at M4C }
+    line from rvec_(m4lgth,0) to rvec_(max(0,rp_len/2+m4lgth/2),0)
+    popdef(`m4Vline') } ',
  m4type,B,
-  `resistor(`$1',`$2',sc_draw(`m4type',B),`$4'); M4LBC: last line.c
+  `ifinstr(`$2',=,
+    `resistor(`$1',patsubst(`$2',type=B),`$3',`$4')',
+    `resistor(`$1',`$2',patsubst(`$3',B),`$4')')
    m4lbwd = last [].wid_+lthick*2; m4lbht = last [].ht_+lthick*2
-   [lbox(m4lbwd,m4lbht,thick 0.4)] with .c at M4LBC
-   [lbox(m4lbwd+lthick*4,m4lbht+lthick*4,thick linethick/2)] with .c at M4LBC',
+   [lbox(m4lbwd+lthick*4,m4lbht+lthick*4,thick linethick/2) m4body] at M4C
+   [lbox(m4lbwd,m4lbht,thick 0.4 m4body)] at M4C',
  m4type,AC,
-  `ebox(`$1')
-   { ACsymbol(at last [],m4cwid*3.5/4,m4cwid/2,R)
+  `ebox(`$1',lgth=m4lgth;wdth=ifinstr(`$2',wdth=,m4wdth,dimen_/5);body=m4body)
+   { ACsymbol(at last [],m4wdth*3.5/4,m4wdth/2,R)
      [] wid 2nd last [].wid ht 2nd last [].ht at 2nd last [] } ')
- ifelse(m4type,E,`ebox(`$1')',
-  `line invis from M4S to M4E') ')
+ ifelse(m4type,E, 
+  `ebox(`$1',lgth=m4lgth;wdth=ifinstr(`$2',wdth=,m4wdth,dimen_/5);body=m4body)')
+ line invis from M4S to M4E')
+ popdef(`m4type',`m4wdth',`m4cycles',`m4body',`m4env',`m4lgth',`m4ng')dnl
+ ')
 
                          `potentiometer(linespec, cycles,
                             fractional pos, length, fractional pos, length,...)
@@ -327,19 +355,22 @@ define(`m4pot_arrows',`ifelse(`$2',,,`FrP: C+vec_((`$2'-0.5)*m4n*dimen_/6,0)
   m4pot_arrows(incr($1),shift(shift(shift($@))))')')
 
                          `KelvinR(cycles,[R],cycle wid)
-                          IEEE resistor with kelvin taps added
-                          if arg1 is blank then a [] block is used
-                          Uses m4nN and tr_xy from resistor'
+                          IEEE resistor with kelvin taps added'
 define(`KelvinR',`[
-  M4R: resistor(,`$1',,`$3') define(`m4KRm',`ifinstr(`$2',R,-,+)')
-  { dot(at tr_xy(-m4nN,0),lthick)
-    line to tr_xy(-m4nN-1,m4KRm`'2) then to tr_xy(-m4nN-1,m4KRm`'4)
+  M4R: resistor(,`$1',,`$3')
+  Start: M4S; End: M4E; C: M4C
+  pushdef(`m4ng',`ifinstr(`$2',R,-)')dnl
+  m4Kelw = ifelse(`$3',,dimen_/6,`($3)')
+  m4KelN = 2*ifelse(`$1',,3,(`$1'))
+  { dot(at C+vec_(-m4KelN*m4Kelw/4,0),lthick)
+    line to C+vec_((-m4KelN-1)*m4Kelw/4,m4ng`'m4Kelw/2) \
+     then to C+vec_((-m4KelN-1)*m4Kelw/4,m4ng`'m4Kelw)
     T1: Here
-    dot(at tr_xy(m4nN,0),lthick)
-    line to tr_xy(m4nN+1,m4KRm`'2) then to tr_xy(m4nN+1,m4KRm`'4)
+    dot(at C+vec_(m4KelN*m4Kelw/4,0),lthick)
+    line to C+vec_((m4KelN+1)*m4Kelw/4,m4ng`'m4Kelw/2) \
+     then to C+vec_((m4KelN+1)*m4Kelw/4,m4ng`'m4Kelw)
     T2: Here }
-  Start: M4R.start; End: M4R.end; C: M4R.c
-  `$4' ]') ')
+  `$4' popdef(`m4ng') ]') ')
 
                          `FTcap(chars)
                           Feed-through capacitor; composite element
@@ -961,12 +992,13 @@ define(`battery',`ifelse(`$3',R,
                                  keys:
                                    lgth=expr; wdth=expr;
                                    text="centered text";
-                                   box=box attributes, e.g. shaded "green"'
+                                   box=box attributes; e.g. shaded "green"
+                                   body=box attributes; as above'
 define(`ebox',`eleminit_(`$1')
  {ifinstr(`$2',=,
-   `pushkeys_(`$2',`lgth:dimen_/2; wdth:dimen_/5; text::N; box::N;')
+   `pushkeys_(`$2',`lgth:dimen_/2; wdth:dimen_/5; text::N; box::N; body::N')
     line to rvec_(max(0,rp_len/2-m4lgth/2),0); M4ebC: rvec_(m4lgth/2,0)
-    lbox(m4lgth,m4wdth,m4box)
+    lbox(m4lgth,m4wdth,m4box m4body)
     ifelse(m4text,,,`{m4text at M4ebC};')',
    `pushdef(`m4lgth',`ifelse(`$2',,dimen_/2,`$2')')dnl
     pushdef(`m4wdth',`ifelse(`$3',,dimen_/5,`$3')')dnl
@@ -975,7 +1007,8 @@ define(`ebox',`eleminit_(`$1')
                  `m4fshade(`$4',lbox(m4lgth,m4wdth,`$5'))')')
   line to rvec_(max(0,rp_len/2-m4lgth/2),0)}
  {[ box invis ht_ m4wdth wid_ m4lgth ] at rvec_(rp_len/2,0)}
-  popdef(`m4wdth',`m4lgth')ifinstr(`$2',=,`popdef(`m4text',`m4box')')dnl
+  popdef(`m4wdth',`m4lgth')dnl
+  ifinstr(`$2',=,`popdef(`m4text',`m4box',`m4body')')dnl
   line to rvec_(rp_len,0) invis ')
 
                                 `fuse( linespec, chars, wid, ht, attributes )
@@ -1619,7 +1652,7 @@ define(`lswitch',`eleminit_(`$1') dnl
                                  Comprehensive IEEE-IEC single-pole switch:
                                  arg2=R: orient to the right of drawing dir
                                  arg4 is a key-value sequence for the body of
-                                 GC and GX options;
+                                 GC and GX attributes in arg4:
                                    GC keys: diam, circle
                                    GX keys: lgth, wdth, box, text
                                  arg 3:
@@ -1629,9 +1662,9 @@ define(`lswitch',`eleminit_(`$1') dnl
                                    Bm= mirror blade
                                    Bo=contact blade more widely open
                                    dB=contact blade to the right of direction
+                                   C = external operating mechanism
                                    Cb = circuit breaker function (IEC S00219)
                                    Co = contactor function (IEC S00218)
-                                   C = external operating mechanism
                                    D = circle at contact and hinge (dD = hinge
                                        only, uD = contact only)
                                    DI = Disconnector; isolator (IEC S00288)
@@ -2667,7 +2700,7 @@ define(`Fe_fet',`mosfet(`$1',`$2',ifelse(`$3',,SDFT,`$3'),,
   variable(,NN,60,dimen_/3,
     at (0.5 between S and D)+vec_(0,ifelse(`$2',R,-)4*m4_U)); `$4')')
 
- ` The comprehensive mosfet(linespec,R,BDEFGLQRSTXZ,E)
+ ` The comprehensive mosfet(linespec,R,BDEFGHKLMPOQRSTXZ,E)
    Every drawn component is controlled by a letter or letter pair in arg 3;
    adding or changing elements is easily done by adding a test for a letter
    or letter sequence. The modifiers u and d are optional:
@@ -2683,8 +2716,9 @@ define(`Fe_fet',`mosfet(`$1',`$2',ifelse(`$3',,SDFT,`$3'),,
                                udM: G pin to channel center or
                                     u: pin at drain end, d: pin at source end
                                udMn: gates G0 to Gn as above
-                                Py: parallel diode
-                                Pz: parallel zener diode
+                               dPy: parallel diode, d=reverse direction
+                               dPz: parallel zener diode, d=reverse direction
+                                 O: connection dots on parallel diode
                                  Q: connect B pin to S pin
                                  R: thick channel
                                udS: S pin and lead; u or d arrow
@@ -2703,7 +2737,7 @@ define(`mosfet',
    `tr_xy_init(,m4_U,m4R); ifinstr(dna_,K,
      `S: tr_xy(-m4hs,0); D: tr_xy(m4hs,0); W: S; E: D
       tr_xy_init(tr_xy(0,m4hhx/2-m4s),m4_U,m4R)',
-     `S: tr_xy(-2,0); D: tr_xy(2,0)')',
+     `S: tr_xy(-2,0); D: tr_xy(2,0)') ',
    `eleminit_(`$1'); tr_xy_init(last line.c,m4_U,m4R)
     ifinstr(dna_,K,
      `S: last line.start; D: last line.end;
@@ -2790,6 +2824,7 @@ define(`mosfet',
     Diode: diode(ifelse(m4q,d,to,from) tr_xy(-2,-2) \
                  ifelse(m4q,d,from,to) tr_xy( 2,-2),m4pdd_mosfet)
     ifelse(m4q,d,rp_ang = rp_ang + pi_)
+    sc_draw(`dna_',O,`{dot(at tr_xy(-2,0)); dot(at tr_xy(2,0))}') 
     line from tr_xy(-2,0) \
           to tr_xy(-2,-2) \
       then to tr_xy(2,-2) \
@@ -3577,7 +3612,7 @@ define(`m4pcrpin',`[ifinstr(`$2',F,`circle diam `$1'',
 
                                 `m4fshade(gray value,closed curve) internal'
 ifelse(m4picprocessor,gpic,
- `define`m4fshade',`shade(ifelse(`$1',,0,`$1'),`$2')')',
+ `define(`m4fshade',`shade(ifelse(`$1',,0,`$1'),`$2')')',
 m4postprocessor,xfig,
  `define(`m4fshade',``$2' fill ifelse(`$1',,0,`$1')')',
 `define(`m4fshade',``$2' dnl
@@ -4059,36 +4094,78 @@ define(`m4sfgselfcurve',`spline `$2' m4c_l from rvec_(Rect_(sfg_rad,`$1'30)) \
   then to rvec_(d,`$1'0.2*d) \
       then to rvec_(d,0)')
 
-                     `winding(L|R,diam, pitch, nturns, core wid, core color )
-                      The complete spline is drawn, then parts of it are
-                      overwritten with the background color (default
-                      white).  Arg 1 contains R for right-handed winding.
-                      Arg 4 must be an integer.
-                      Arg 6 must be compatible with the postprocessor.'
-define(`winding',`[ define(`m4rt',`ifinstr(`$1',R,-)')
-  d = ifelse(`$2',,`dimen_',`$2')
-  p = ifelse(`$3',,d/4,`$3')
-  define(`m4n0',`ifelse(`$4',,1,`eval(`$4'-1)')')dnl
-  w = ifelse(`$5',,d*3/4,`$5')
-  W: spline from (0,0) to (0,0) dnl
-  for_(0,m4n0,1,
-   `then to vec_(m4rt`'(m4x*p),d) \
-    then to vec_(m4rt`'(m4x*p+p/2),d) \
-    then to vec_(m4rt`'(m4x*p+p/2),0)`'ifelse(m4x,m4n0,,` \
-    then to vec_(m4rt`'(m4x*p+p),0) \')')
-  if w > 0 then {
-    dx = sign(p)*(linethick+0.5)/2 bp__
-    vx = p*min(w/d/8+dx/p,0.25)
-    for i=0 to m4n0 do {
-      line color ifelse(`$6',,rgbstring(1,1,1),m4lstring(`$6',"`$6'")) \
-        thick max(w/(1bp__)-linethick,0) \
-        from vec_(m4rt`'(i*p-dx),d/2) \
-          to vec_(m4rt`'(i*p+vx),d/2)
+                     `winding( L|R, winding diam, pitch, nturns,
+                        core wid, "core color")
+                      The complete spline is drawn in the current drawing
+                      direction, then parts of it are overwritten with the
+                      background color (default white).
+                      Arg 1 contains R for right-handed winding.'
+define(`winding',`[ pushdef(`m4rt',`ifinstr(`$1',R,-)')
+  w_diam = ifelse(`$2',,`dimen_',`$2')
+  pitch = abs(ifelse(`$3',,w_diam/4,`$3'))
+  nturns = int(abs(ifelse(`$4',,2,`$4')))
+  core_w = ifelse(`$5',,w_diam*3/4,`$5')
+  W: spline from (0,0) to vec_(0,w_diam) \
+    then to vec_(m4rt`'pitch/2,w_diam) \
+    then to vec_(m4rt`'pitch/2,0)
+  for i=1 to nturns-1 do {
+    continue to vec_(m4rt`'i*pitch,0) \
+    then to vec_(m4rt`'i*pitch,w_diam) \
+    then to vec_(m4rt`'(i+1/2)*pitch,w_diam) \
+    then to vec_(m4rt`'(i+1/2)*pitch,0) \
+    }
+  if core_w > 0 then {
+    dx = sign(pitch)*(linethick+0.5)/2 bp__
+    vx = pitch*min(core_w/w_diam/8+dx/pitch,0.25)
+    for i=0 to nturns-1 do {
+      line color ifelse(`$6',,rgbstring(1,1,1),`$6') \
+        thick max(core_w/(1bp__)-linethick,0) \
+        from vec_(m4rt`'(i*pitch-dx),w_diam/2) \
+          to vec_(m4rt`'(i*pitch+vx),w_diam/2)
       dx = vx }
     }
-  T1: W.ifinstr(`$1',R,end,start)
-  T2: W.ifinstr(`$1',R,start,end)
-  `$7']')
+  T1: W.ifinstr(`$1',R,end,start); Start: T1
+  T2: W.ifinstr(`$1',R,start,end); End: T2
+  `$7' popdef(`m4rt') ]')
+
+                     `arcwinding( winding diam, startdeg, enddeg, nturns,
+                        core centre rad, core wdth, "core color")
+                      The complete spline is drawn, then parts of it are
+                      overwritten with the background color (default
+                      white). Negative arg5 puts winding ends at the outside.
+                      Ex: W: arcwinding(1.2,-20,20,8, -1,0.8)'
+define(`arcwinding',`[ C: Here
+  start_ang = ifelse(`$2',,67.5,`$2')
+  end_ang = ifelse(`$3',,112.5,`$3')
+  nturns = int(abs(ifelse(`$4',,(end_ang-start_ang)/10,`$4')))
+  rad_ctr = ifelse(`$5',,`dimen_',`$5')
+  core_w = abs(ifelse(`$6',,rad_ctr/2,`$6'))
+  if rad_ctr < 0 then { start_ang += 180; end_ang += 180 }
+  w_diam = ifelse(`$1',,`core_w*3/2',`$1')
+  w_i=(rad_ctr-w_diam/2)
+  w_o=(rad_ctr+w_diam/2)
+  d_ang = (end_ang-start_ang)/(nturns-1/2)
+  W: spline from (Rect_(w_i,start_ang)) to (Rect_(w_o,start_ang)) \
+    then to (Rect_(w_o,start_ang+d_ang/2)) \
+    then to (Rect_(w_i,start_ang+d_ang/2))
+  for i=1 to nturns-1 do {
+    continue to (Rect_(w_i,start_ang+i*d_ang)) \
+    then to (Rect_(w_o,start_ang+i*d_ang)) \
+    then to (Rect_(w_o,start_ang+(i+1/2)*d_ang)) \
+    then to (Rect_(w_i,start_ang+(i+1/2)*d_ang))
+    }
+  if core_w > 0 then {
+    da = abs(d_ang)/4
+    for i=1 to nturns do {
+      arc color ifelse(`$7',,rgbstring(1,1,1),`$7') \
+        thick max(core_w/(1bp__)-2*linethick,0) \
+        from (Rect_(rad_ctr,start_ang+(i-1/2)*d_ang-da)) \
+          to (Rect_(rad_ctr,start_ang+(i-1/2)*d_ang+da)) \
+        with .c at C }
+    }
+  T1: W.start; Start: T1
+  T2: W.end; End: T2
+  `$8' ]')
 
                      `tstrip(U|D|L|R|degrees, n, chars)
                       Terminal strip

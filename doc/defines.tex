@@ -157,24 +157,28 @@
   {gen}%
   {Arc definition (see {\tt arcr}), angles in degrees
     \seesect{Positions:}}%
-\macrodef{arcdimension\_}{arcdimension_}{({\sl arcspec},{\sl offset},%
-{\sl label},
-    D|H|W|{\sl blank width},{\sl tic offset},{\sl arrowhead })}%
+\macrodef{arcdimension\_}{arcdimension_}{({\sl arcspec}, {\sl offset},
+    {\sl label}, D|H|W|{\sl blank width}, {\sl tic offset}, {\tt -> | <-})}%
   {gen}%
-  {like {\tt dimension\_}, for drawing arcs for dimensioning diagrams;
-      {\sl arrowhead=}{\tt -> | <-}. Uses the first argument as the attributes
-      of an invisible arc: {\tt arc invis }{\sl arg1}.  {\sl Arg2} is the
-      radial displacement (possibly negative) of the dimension arrows.
-      If {\sl arg3} is {\tt s\_box(\ldots)} or {\sl rs\_box(\ldots)} and
-      {\sl arg4=}{\tt D|H|W} then {\sl arg4} means:
-      {\tt D:} blank width is the diagonal length of {\sl arg3};
-      {\tt H:} blank width is the height of {\sl arg3} + {\tt textoffset*2};
-      {\tt W:} blank width is the width of {\sl arg3} + {\tt textoffset*2};
-      otherwise {\sl arg4} is the absolute blank width}%
+  {arcs with arrowheads for dimensioning an angle in a technical drawing,
+    similar to {\tt dimension\_};
+      Arg1 defines the attributes of an invisible arc: {\tt arc invis }arg1.\\
+      Arg2 is the radial displacement (possibly negative) of the
+      dimension arrows from the arc.\\
+      Arg3: label, normally a number or number with unit symbol.\\
+      Arg4: if arg3 is {\tt s\_box(\ldots)} or {\tt rs\_box(\ldots)} and
+      arg4 is one of {\tt D,H,W} then arg4 means:\\
+      {\tt D:} blank width is the diagonal length of arg3;\\
+      {\tt H:} blank width is the height of arg3 + {\tt textoffset*2};\\
+      {\tt W:} blank width is the width of arg3 + {\tt textoffset*2};\\
+      otherwise arg4 is the absolute blank width.\\
+      Arg5 is {\tt -> | <-} to designate a single arrowhead
+      at the end or start of the reference arc; otherwise both arrowheads
+      are drawn by default.}%
 \macrodef{arcr}{arcr}{({\sl center},{\sl radius},{\sl start angle},{\sl
     end angle,modifiers,ht}) }%
   {gen}%
-  {Arc definition.  If arg5 contains {\tt <-} or {\tt ->} then a midpoint
+  {Arc definition. If arg5 contains {\tt <-} or {\tt ->} then a midpoint
     arrowhead of height equal to arg6 is added. Arg5 can contain modifiers
     (e.g. outlined "red"), for the arc and arrowhead.  Modifiers following
     the macro affect the arc only,
@@ -184,6 +188,15 @@
     {\sl radius}, [dashed|dotted])}%
   {gen}%
   {line toward position 1 with rounded corner toward position 2}%
+\macrodef{arcwinding}{arcwinding}{({\sl
+    winding diam, start degrees, end degrees, nturns, core centre rad,
+    core width, {\tt "}core color{\tt "}})}%
+  {cct}%
+  {winding drawn on an arc. The complete spline is drawn, then parts of it
+   are overwritten with the background color (default white).  Negative
+   arg5 (default {\tt dimen\_} puts winding terminals at the outside.\\
+   Example: {\tt W: arcwinding(1.2,-20,20,8, -1,0.8)}\\
+   \seesect{Composite:}}%
 \macrodef{array}{array}{({\sl variable, expr1, expr2, \ldots})}%
   {dpictools}%
   {$\;\;$  Populate a singly-subscripted array:
@@ -799,10 +812,25 @@
 \macrodef{dimen\_}{dimen_}{}%
   {cct}%
   {size parameter for scaling circuit element bodies \seesect{Circuitscaling:}}%
-\macrodef{dimension\_}{dimension_}{(\linespec,{\sl offset},{\sl label},
-    D|H|W|{\sl blank width},{\sl tic offset},{\sl arrowhead })}%
+\macrodef{dimension\_}{dimension_}{(\linespec, {\sl offset}, {\sl label},
+    D|H|W|{\sl blank width}, {\sl tic offset}, {\tt <- | ->})}%
   {gen}%
-  {macro for dimensioning diagrams; {\sl arrowhead=}{\tt -> | <-}}%
+  {macro for dimensioning technical drawings;
+      Arg1 defines the attributes
+      of an invisible line: {\tt line invis }arg1.\\
+      Arg2 is the sideways displacement (possibly negative) of the
+      dimension arrows from the line.\\
+      Arg3: label, normally a number or number with unit symbol but
+        if arg3 begins with {\tt [} then it is copied verbatim.\\
+      Arg4: if arg3 is {\tt s\_box(\ldots)} or {\tt rs\_box(\ldots)} and
+      arg4 is one of {\tt D,H,W} then arg4 means:\\
+      {\tt D:} blank width is the diagonal length of arg3;\\
+      {\tt H:} blank width is the height of arg3 + {\tt textoffset*2};\\
+      {\tt W:} blank width is the width of arg3 + {\tt textoffset*2};\\
+      otherwise arg4 is the absolute blank width.\\
+      Arg5 is {\tt -> | <-} to designate a single arrowhead
+      at the end or start of the reference line; otherwise both arrowheads
+      are drawn by default.}%
 \macrodef{diode}{diode}{(\linespec,
 B|b|CR|D|G|L|LE[R]|P[R]|S|Sh|T|U|V|v|w|Z|z|chars,
 [R][E])}%
@@ -949,13 +977,13 @@ B|b|CR|D|G|L|LE[R]|P[R]|S|Sh|T|U|V|v|w|Z|z|chars,
   {
                                  Comprehensive IEEE-IEC single-pole switch:
                                  arg2={\tt R}: orient to the right of
-                                     drawing dir
+                                     drawing dir\\
                                  arg4 is a key-value sequence for the body of
                                  {\tt GC} and {\tt GX} options:
                                    {\tt GC} keys: {\tt diam, circle;}%
                                    {\tt GX} keys: {\tt lgth, wdth, box, text}.
 \par
-                                 Arg 3:
+                                 arg 3:
                                    blank means {\tt WB} by default\\
                                    {\tt B}: contact blade open\\
                                    {\tt Bc}: contact blade closed\\
@@ -1695,8 +1723,9 @@ n|e|s|w,{\sl length})}%
    {\tt L:} G pin to channel (obsolete)\\
    {\tt [u][d]M:} G pin to channel, u: at drain end, d: at source end\\
    {\tt [u][d]M{\sl n}:} multiple gates G0 to G{\sl n}\\
-   {\tt Py:} parallel diode\\
-   {\tt Pz:} parallel zener diode\\
+   {\tt [d]Py:} parallel diode, d=reversed\\
+   {\tt [d]Pz:} parallel zener diode, d=reversed\\
+   {\tt O:} diode connection dots\\
    {\tt Q:} connect B pin to S pin\\
    {\tt R:} thick channel\\
    {\tt [u][d]S:} S pin and lead u: arrow up, d: arrow down\\
@@ -1820,14 +1849,14 @@ nw,nn,ne,ns,pin lgth,style, other commands})}%
 
 \Letter{O}%
 
-\macrodef{opamp}{opamp}{\tt (\linespec,{\sl label, label, size|keys, chars,
-  other commands})}%
+\macrodef{opamp}{opamp}{\tt (\linespec,{\sl label, label, size}|{\sl keys,
+  chars, other commands})}%
   {cct}%
   {operational amplifier with $-,$ $+$ or other internal labels and
     specified size, drawn in a {\tt [ ]} block.
-    {\sl chars:} {\tt P} add power connections, {\tt
-    R} swap {\sl In1, In2 labels,} {\tt T} truncated point.  The internally
-    defined positions are {\sl W, N, E, S, Out, NE, SE, In, In2}, and
+    {\sl chars:} {\tt P} add power connections {\sl V1} and {\sl V2},
+    {\tt R} swap {\sl In1, In2 labels,} {\tt T} truncated point.  The internally
+    defined positions are {\sl W, N, E, S, C, Out, NE, SE, In, In2}, and
     the (obsolete) positions {\sl E1 = NE, E2 = SE}. Instead of a size
     value, arg4 can be a key-value sequence.  The keys are:
     {\tt lgth={\sl expr};}, 
@@ -2070,22 +2099,36 @@ degrees, attributes})}%
 \macrodef{resetrgb}{resetrgb}{}%
   {gen}%
   {cancel {\tt r\_, g\_, b\_} color definitions}%
-\macrodef{resistor}{resistor}{(\linespec, n, {\sl chars}, {\sl cycle wid})}%
+\macrodef{resistor}{resistor}{(\linespec, cycles, {\sl chars},
+    {\sl cycle wid})}%
   {cct}%
-  {resistor, n cycles (default 3), {\sl chars:}\\
+  {resistor, number of cycles given by arg2 (default 3), {\sl chars:}\\
     {\tt AC}: general complex element,\\
     {\tt E}: {\tt ebox},\\
     {\tt ES}: {\tt ebox} with slash,\\
+    {\tt EX}: {\tt ebox} with full-size X,\\
     {\tt F}: FDNR (frequency-dependent negative resistor),\\
     {\tt Q}: offset,\\
     {\tt H}: squared,\\
-    {\tt N}: IEEE,\\
+    {\tt LD}: light-dependent,\\
+    {\tt LDE}: light-dependent ebox,\\
+    {\tt N}: IEEE (default),\\
     {\tt B}: not burnable,\\
     {\tt T}: thermistor,\\
     {\tt V}: varistor variant,\\
-    {\tt R}: right-oriented;\\
-    Arg4: {\sl cycle width} (default {\tt dimen\_}$/6$)
-   \seesect{Twoterminal:}}%
+    {\tt R}: right-oriented with respect to drawing direction;\\
+    Arg4: {\sl cycle width} (default {\tt dimen\_}$/6$.)\\
+    Alternative invocation:\\
+      {\tt resistor(\linespec, {\sl keys})}\\
+    The {\sl keys} are: semicolon (;)-separated sequence of
+      {\sl key}{\tt=}{\sl value} pairs.  Allowable keys are:\\
+    {\tt type={\sl chars};} as above,\\
+    {\tt wdth={\sl expression};} body width,\\
+    {\tt cycles={\sl integer expression};} (default 3),\\
+    {\tt lgth={\sl expression};} body length (default {\tt (cycles)*(wdth)}),\\
+    {\tt body={\sl attributes};} for a box body (types {\tt E, ES, AC}),\\
+    {\tt env={\sl attributes};} for the envelope (types {\tt T, LD}).
+   \label{resistord}\seesect{Twoterminal:}\seesect{Macroarguments:}}%
 \macrodef{resized}{resized}{({\sl factor},`{\sl macro name}',args)}%
   {cct}%
   {scale the element body size by {\sl factor}}%
@@ -3189,10 +3232,13 @@ brushht})}%
 \macrodef{wid\_}{wid_}{}%
   {gen}%
   {width with respect to current direction}%
-\macrodef{winding}{winding}{(L|R, {\sl diam, pitch, turns, core wid,
-   core color})}%
+\macrodef{winding}{winding}{(L|R, {\sl winding diam, pitch, nturns, core wid,
+   {\tt "}core color{\tt "}})}%
   {cct}%
   {core winding drawn in the current direction; {\tt R}: right-handed
+   The complete spline is drawn in the current drawing direction, then
+   parts of it are overwritten with the background core color (default white).
+   Arg 1 contains R for right-handed winding.
    \seesect{Composite:}}%
 \macrodef{w\_}{w_}{}%
   {gen}%

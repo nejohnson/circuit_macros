@@ -310,30 +310,32 @@ define(`DIP',`[ pinct= ifelse(`$1',,8,`$1')
 
                            `There is more than one way to draw an IC and
                             label its pins; here is one:'
-
                            `LT3724( keys ) IC in a [] block
                             keys: pinsep=expr; (svg_baselineskip*2.5)
                                   pincount=expr; (8 per side)
                                   hght=expr; ((pincount+1)*pinsep)
                                   wdth=expr; (0.6*hght)'
+                                  box=attributes; (shaded light blue)
                             `8 pins per side; pin labels
                              VIN, SHDN, CSS, BURST_EN, VFB, VC, SYNC, FSET,
                              SGND, SENSEM, SENSEP, PGND, VCC, SW, TG, BOOST' 
 define(`LT3724',`[ pushkeys_(`$1',`pinsep:svg_baselineskip*2.5; pincount:8;
-   hght:(m4`'m4pincount+1)*m4`'pinsep; wdth:0.6*m4`'hght')dnl
-  Chip: box wid wdth ht hght shaded rgbstring(.94,.68,.76) "`LT3724'"
+   hght:(m4`'m4pincount+1)*m4`'pinsep; wdth:0.6*m4`'hght;
+   box:shaded LTtmpcolr:N')dnl
+   define LTtmpcolr {rgbstring(0.9,0.96,1)} # Note: dpic macro
+  Chip: box wid m4wdth ht m4hght m4box "`LT3724'" ; undefine LTtmpcolr
   foreach_(`m4hx',`ifelse(m4hx,nil,,
-   `patsubst(m4hx,^[^:]*:): Chip.nw-(0,m4Lx*hght/(m4pincount+1))
-   "patsubst(m4hx,:.*)" ljust at Chip.nw-(0,m4Lx*hght/(m4pincount+1))')',
+   `patsubst(m4hx,^[^:]*:): Chip.nw-(0,m4Lx*m4hght/(m4pincount+1))
+   "patsubst(m4hx,:.*)" ljust at Chip.nw-(0,m4Lx*m4hght/(m4pincount+1))')',
   V`'svg_sub(IN):VIN, SHDN, C`'svg_sub(SS):CSS, BURST_EN,
   V`'svg_sub(FB):VFB, V`'svg_sub(C):VC, SYNC, f`'svg_sub(SET):FSET)
   line right_ textht*4 from SHDN+(textoffset,textht/2+2bp__)
   foreach_(`m4hx',`ifelse(m4hx,nil,,
-   `patsubst(m4hx,^[^:]*:): Chip.se+(0,m4Lx*hght/(m4pincount+1))
-   "patsubst(m4hx,:.*)" rjust at Chip.se+(0,m4Lx*hght/(m4pincount+1))')',
+   `patsubst(m4hx,^[^:]*:): Chip.se+(0,m4Lx*m4hght/(m4pincount+1))
+   "patsubst(m4hx,:.*)" rjust at Chip.se+(0,m4Lx*m4hght/(m4pincount+1))')',
   SGND, SENSE`'svg_sup(-):SENSEM, SENSE`'svg_sup(+):SENSEP, PGND,
   V`'svg_sub(CC):VCC, SW, TG, BOOST)
-  `$2' popdef(`m4pinsep',`m4pincount',`m4hght',`m4wdth') ]')
+  `$2' popdef(`m4pinsep',`m4pincount',`m4hght',`m4wdth',`m4box') ]')
 
 
                            `Here is another way to draw an IC and
@@ -348,9 +350,13 @@ define(`LT3724',`[ pushkeys_(`$1',`pinsep:svg_baselineskip*2.5; pincount:8;
                              top: VIN; left: SHU, SYNC, RT, SS;
                              right: GATE, SENSE, FBX;
                              bottom: VC, GND, INTVCC'
-define(`LT3757',`[ pushkeys_(`$1',`pinsep:svg_baselineskip*2.5; pincount:8;
-   hght:(m4`'pincount+1)*m4`'pinsep; wdth:0.6*m4`'hght')dnl
- Chip: box wid wdth ht hght shaded rgbstring(0.65,0.52,0.325) "`LT3757'" above
+define(`LT3757',`[ pushkeys_(`$1',
+  `pinsep:svg_baselineskip*2.5;
+   pincount:8;
+   hght:(m4`'pincount+1)*m4`'pinsep;
+   wdth:0.6*m4`'hght';)dnl
+ Chip: box wid m4wdth ht m4hght shaded rgbstring(0.9,0.96,1) \
+   "`LT3757'" above
   VIN: Chip.n; "V`'svg_sub(IN)" at VIN below
   foreach_(`LL',`m43757label(nw,sw,ljust,patsubst(LL,:,`,'))',
     SHU:2:"SHDN/UVLO", SYNC:5, RT:7, SS:8)

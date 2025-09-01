@@ -3,7 +3,7 @@
 # m4 macro NeedDpicTools or the pic statement copy "HOMELIB_/dpictools.pic"
 # when HOMELIB_ is defined or, generically, copy "<path>dpictools.pic"
 
-# Circuit_macros Version 10.8, copyright (c) 2025 J. D. Aplevich under     #
+# Circuit_macros Version 10.9, copyright (c) 2025 J. D. Aplevich under     #
 # the LaTeX Project Public Licence in file Licence.txt. The files of       #
 # this distribution may be redistributed or modified provided that this    #
 # copyright notice is included and provided that modifications are clearly #
@@ -373,20 +373,22 @@ define DefineCMYKColor { cmyktorgb($2,$3,$4,r_CMYKRGB,g_CMYKRGB,b_CMYKRGB)
 #                               colorseq = frac0,r0,g0,b0,
 #                                          frac1,r1,g1,b1,
 #                                          ...
-#                                          fracn,rn,gn,bn
-#                                 with 0 <= frac0 < frac1 < ... < fracn <= 1
-#                                 (Often frac0 = 0 and fracn = 1)
+#                                          fracm,rm,gm,bm
+#                                 with 0 <= frac0 < frac1 < ... < fracm <= 1
+#                                 (Often frac0 = 0 and fracm = 1)
 #
 #                               calls DrawRoutineName(frac,r,g,b)
 #                                 n+1 times for frac =
-#                                    frac0, frac0+1/n*(fracn-frac0),
-#                                    frac0+2/n*(fracn-frac0), ... fracn 
+#                                    frac0, frac0+1/n*(fracm-frac0),
+#                                      frac0+2/n*(fracm-frac0), ... fracm 
 #                               (i.e., often frac = 0, 1/n, 2/n, ... 1)
-#                                 with rgb args interpolated (in hsv space)
+#                                 with rgb args interpolated in hsv space
 #                                 between colorseq points
-# eg B: box; define HorizShade { line right B.wid thick B.ht/100/(1bp__) \
-#         from (0,-($1)*B.ht) outlined rgbstring($2,$3,$4) }
-# ShadeObject(HorizShade, 100, 0,1,0,0, 1,0,0,1) at B
+# eg B: box
+#   define HorizShade { line right B.wid thick B.ht/100/(1bp__) \
+#     from (0,-($1)*B.ht) outlined rgbstring($2,$3,$4) }
+#   ShadeObject(HorizShade, 100, 0,1,0,0, 1,0,0,1) at B
+#    i.e., 101 lines, starting at red, finishing at blue, overlaying box B
 #
 define ShadeObject { [ Origin: Here; nSteps = max(abs($2),1)
   nextF = $3; nextR = $4; nextG = $5; nextB = $6; lastF = nextF; frac0 = nextF

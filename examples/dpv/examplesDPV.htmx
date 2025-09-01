@@ -6,15 +6,15 @@
 <!--meta http-equiv="Content-Script-Type" content="text/javascript"-->
 <TITLE>SVG Examples: Circuit_macros Version XXX</TITLE>
 <meta name="keywords" content="HTML"
-content='Circuit elements, basic circuits, logic circuits and other diagrams,
-electric circuits, resistor, capacitor, inductor, diode, sources, amplifier,
+`content="Circuit elements, basic circuits, logic circuits, diagrams,
+electric circuits, resistor, capacitor, inductor, diode, source, amplifier,
 integrator, fuse, switch, antenna, opamp, transformer, relay, contact, jack,
 plug, FET, UJT, thyristor, bipolar transistor, nport, windings, timer,
 optical isolator, rectifier, bistable, oscillator, CMOS, MOSFET, power supply,
 NAND gate, controlled source, synchronous machine, digital circuit, signal-flow
 graph, latch, decoder, flipflop, full adder, logic diagram, crossbar switch,
 dimensioning, control system, graph, RGB colors, recursion, binary tree,
-flowcharts, picture overlay, ASME Y14.5' >
+flowcharts, picture overlay, ASME Y14.5"'>
 
 <style type="text/css">
 </style>
@@ -127,7 +127,6 @@ There are other issues:
     <li>
       m4tt`'svg_font(</g>font-face,nominal size[:dptextratio],textoffset,
          dpic commands`'m4tt)</g>:
-         Change font face, size, textratio and dpic textoffset parameters.
          Change font face and dpic m4tt`'textht</g>, m4tt`'dptextratio</g>,
          and m4tt`'textoffset</g> parameters.
          If arg4 is blank, the font is changed and
@@ -257,6 +256,7 @@ There are other issues:
 </table>
 <table cellpadding="2" cellspacing="0" width="75%" >
 <tr>
+<td width="10%"> m4tt svg_amp</g> <td width="25px"> changecom(,)&`#'38;changecom(`#')
 <td width="8%"> m4tt svg_emsp</g> <td width="50px" align="left"> |changecom(,)&`#'8195;changecom(`#')|
 <td width="8%"> m4tt svg_ensp</g> <td width="50px" align="left"> |changecom(,)&`#'8194;changecom(`#')|
 <td width="8%"> m4tt svg_thinsp</g> <td width="50px" align="left"> |changecom(,)&`#'8201;changecom(`#')|
@@ -270,10 +270,12 @@ There are other issues:
     but many more could be added and they should be customized for
     particular applications.  Adjustments may also have to be made to
     obtain the proper snap-to actions.
+<!--
   <li> Link experiments: Click on the resistor or source of quickDPV
     to go to external
    files in new windows.  Click on "n-port" in NportDPV to replace the diagram
    and then "back" to return.
+-->
   <li> Some of the assumptions used to create this draft may be
    na&`#'239;ve.
    Comments are welcome.
@@ -285,6 +287,9 @@ There are other issues:
 
 <hr>
 
+<!-- Comparison removed because many installations
+  do not have dvipdfm or pdf2svg -->
+ifelse(0,1,`
 <table>
 <tr>
 <td width="50%">
@@ -307,8 +312,13 @@ SVG produced from quick.pdf by dvisvgm or pdf2svg
 </p>
 </td>
 </table>
+',`cfig(quickDPV,
+  The quick.m4 example from the manual)
+')
 
+<!--
 <hr>
+-->
 
 cfig(ResistorsDPV,
   Resistors`,' showing some variations and the ebox)
@@ -428,8 +438,10 @@ cfig(NLGDPV,
   Some customizations of m4tt`'nport</g>)
 
 cfig(WindingsDPV,
-  The macro
-       m4tt`'winding(L|R`,'diam`,'pitch`,'turns`,'core wid`,'core color)</g>)
+  The macros
+       m4tt`'winding(L|R`,'diam`,'pitch`,'turns`,'core wid`,'"core color")</g>
+  and
+       m4tt`'arcwinding(diam`,'pitch`,'turns`,'core centre rad`,'core wid`,'"core color")</g>)
 
 cfig(Spec555DPV,
   A 555 timer example)
@@ -450,7 +462,7 @@ cfig(PushPullDPV,
   A push-pull mixer`,' showing FETs with multiple gates)
 
 cfig(QuantumDPV,
-  A quantum circuit)
+  Quantum circuits)
 
 cfig(SixpoleDPV,
   A six-pole filter)
@@ -500,6 +512,9 @@ cfig(CsourceDPV,
   Realization of a controlled source
         (illustrating stacked element labels))
 
+cfig(AudioAmpDPV,
+  A 50 W audio amplifier)
+
 cfig(DriveDPV,
   Synchronous machine driven by variable-speed drive and rectifier)
 
@@ -537,6 +552,9 @@ cfig(LT3757DPV,
 
 cfig(UNODPV,
   An Arduino UNO circuit adapted and redrawn)
+
+cfig(ColdControlDPV,
+  Cold room control with custom sensors)
 
 cfig(sfgDPV,
   Signal-flow graphs)

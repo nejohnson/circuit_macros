@@ -8,9 +8,9 @@ divert(-1)
                             hght=expr; (default boxht)
                             wdth=expr; (default hght*3.3/5.85) 
                             slant=fraction; top is skewed slant fraction of ht
-                            segwid=expr; segment width
-                            gap=expr; gap between segments
-                            bevel=fraction; corner truncation 
+                            segwid=expr; segment width (0.75/3.2*wdth)
+                            gap=expr; gap between segments (0.12/3.2*wdth)
+                            bevel=fraction; corner truncation (0.4)
                             on=attributes; "on" segment attributes
                             off=attributes; "off" segment attributes
                             code=[0-8][.]; displayed number .=decimal point

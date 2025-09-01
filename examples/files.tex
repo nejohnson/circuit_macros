@@ -236,8 +236,10 @@
 
 \bfig{
     \centerline{\getpic{Windings}}
-    \caption{The macro
-       {\tt winding(L|R,diam,pitch,turns,core wid,core color)}
+    \caption{The macros
+       {\tt winding(L|R,winding diam,pitch,nturns,core wid, "core color")}
+       and
+       {\tt arcwinding(winding diam, start deg, enddeg, nturns, core centre rad, core wid, "core color")}
     \src{Windings.m4}.}
   }
 
@@ -286,8 +288,7 @@
 
 \bfig{
     \centerline{\getpic{Quantum}}
-    \caption{A quantum circuit and a
-     superconducting quantum interface device (drawing direction down)
+    \caption{Quantum circuits
     \src{Quantum.m4}.}
   }
 
@@ -381,6 +382,12 @@
   }
 
 \bfig{
+    \centerline{\getpic{AudioAmp}}
+    \caption{A 50 W audio amplifier
+    \src{AudioAmp.m4}.}
+  }
+
+\bfig{
     \centerline{\getpic{ex16}}
     \caption{A rate $1/2$ binary convolutional coder and its state diagram
     \src{ex16.m4}.}
@@ -396,12 +403,6 @@
     \centerline{\getpic{MotorControl}}
     \caption{Motor control connections
     \src{MotorControl.m4}.}
-  }
-
-\bfig{
-    \centerline{\getpic{OneLine}}
-    \caption{Single line distribution diagram
-    \src{OneLine.m4}.}
   }
 
 \begin{sidewaysfigure} %\rotatebox{90}{% \begin{landscape} %ignore%
@@ -430,6 +431,12 @@
     \caption{An Arduino UNO circuit adapted and redrawn
     \src{UNO.m4}.}
   }\fi
+
+\bfig{
+    \centerline{\getpic{ColdControl1}}
+    \caption{Part of a cold room controller, with some custom sensors
+    \src{ColdControl1.m4}.}
+  }
 
 \bfig{
     \centerline{\getpic{Tubediags}}
@@ -529,9 +536,15 @@
     \src{XOR.m4}.}
   }
 
+\bfig{
+    \centerline{\getpic{OneLine}}
+    \caption{A single-line distribution diagram
+    \src{OneLine.m4}.}
+  }
+
 \ifmpost\else\ifpostscript\else\bfig{
     \centerline{\getpic{EEP}}
-    \caption{A test of single-line diagram macros
+    \caption{A further test of single-line diagram macros
     \src{EEP.m4}.}
   }\fi\fi
 

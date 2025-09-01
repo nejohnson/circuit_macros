@@ -19,6 +19,7 @@ define Eggshape { (0.78*cos(($2)/4)*sin($2),-cos($2))*($1) } # -pi < arg2 < pi
 define(`Orange',`1,   0.5, 0')
 define(`Gray',  `0.5, 0.5, 0.5')
 define(`White', `1,   1,   1')
+
 define(`eggblend',
  `sum3D(sprod3D($1,Orange),
   sum3D(sprod3D($2,White),
